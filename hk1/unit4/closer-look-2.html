@@ -89,6 +89,9 @@ textarea{max-width:none;min-height:170px}
 .scol.over,.sortpool.over{background:linear-gradient(#FFF6C8,#FFE992);transform:scale(1.02);border-color:var(--o)}.sortpool{border-radius:18px;padding:6px;min-height:70px;background:rgba(255,255,255,.6);border:3px dashed var(--line)}
 .chip.dr{touch-action:none;cursor:grab;user-select:none}.chip.lift{opacity:.3}.ghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-50%) scale(1.15) rotate(-4deg);box-shadow:0 12px 24px rgba(0,0,0,.3)}
 .mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.mc{min-height:92px;border:3px solid var(--g6);border-radius:20px;background:linear-gradient(#fff,#EAFBF4);font:inherit;font-weight:800;font-size:1em;color:var(--g8);cursor:pointer;padding:8px;box-shadow:0 5px 0 #BFE5D8}.mc.up{background:linear-gradient(#FFF6C8,#FFE48A);transform:rotateY(8deg)}.mc.hit{background:linear-gradient(#E6FFEE,#C9F5D6);border-color:var(--ok);cursor:default}
+/* ----- câu bấm vào để máy đọc ----- */
+.say{cursor:pointer;border-radius:8px;padding:0 3px;border-bottom:3px dotted var(--g6);transition:background .15s}.say::after{content:" 🔊";font-size:.65em;opacity:.55}.say:hover{background:rgba(255,214,70,.4)}
+.say.now{background:linear-gradient(90deg,#FFF1A8,#D6F8E8);color:var(--bold);border-bottom-color:var(--bold)}
 /* ----- chant (đọc đến đâu đổi màu đến đó) ----- */
 .chant{background:linear-gradient(135deg,#FFFBEA,#EAFBF4);border:4px solid var(--gold);border-radius:28px;padding:20px 26px;margin:10px 0}
 .chant .cl{font-size:1.55em;font-weight:800;line-height:1.5;padding:2px 14px;border-radius:16px;cursor:pointer;color:var(--g9);transition:background .2s,transform .2s}.chant .cl:hover{background:rgba(255,214,70,.25)}
@@ -170,6 +173,26 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let chantTok = 0;
 const speak = t => { try { chantTok++; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
+
+/* ---------- bấm câu để máy đọc, có nút đọc cả hội thoại ---------- */
+const VIET = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+const sayText = el => el.textContent.replace(/[…_]+/g, " ").replace(/\b[AB]:\s*/g, " ").replace(/\s+/g, " ").trim();
+function speakHL(el, then) { document.querySelectorAll(".say.now").forEach(x => x.classList.remove("now")); el.classList.add("now");
+  try { chantTok++; const u = new SpeechSynthesisUtterance(sayText(el)); u.lang = "en-GB"; u.rate = .85; u.onend = u.onerror = () => { el.classList.remove("now"); if (then) then(); }; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { el.classList.remove("now"); if (then) then(); } }
+function readAll(els, btn, label) { if (btn._on) { btn._on = false; try { speechSynthesis.cancel(); } catch (e) {} document.querySelectorAll(".say.now").forEach(x => x.classList.remove("now")); btn.textContent = label; return; }
+  btn._on = true; btn.textContent = "■ Stop"; let i = 0; const next = () => { if (!btn._on || i >= els.length) { btn._on = false; btn.textContent = label; return; } speakHL(els[i++], () => setTimeout(next, 350)); }; next(); }
+function makeSpeakable(card, secTitle) { let n = 0, first = null;
+  const wrapSeg = seg => { const txt = seg.replace(/<[^>]*>/g, "").trim(); if (!/[A-Za-z]{2}/.test(txt) || VIET.test(txt) || /[+→]|_{2}/.test(txt)) return seg; n++;
+    return seg.split(/(\s\/\s)/).map(p => (p === " / " || !p.replace(/<[^>]*>/g, "").trim()) ? p : '<span class="say">' + p + "</span>").join(""); };
+  card.querySelectorAll("table.kl").forEach(t => { const h0 = ((t.querySelector("th") || {}).textContent || "").trim().toLowerCase(); if (!["function", "question", "part"].includes(h0)) return; const skipFirst = h0 !== "question";
+    t.querySelectorAll("tr").forEach(tr => [...tr.children].forEach((td, ci) => { if (td.tagName !== "TD" || (skipFirst && ci === 0)) return; td.innerHTML = td.innerHTML.split(/<br\s*\/?>/i).map(wrapSeg).join("<br>"); })); first = first || t; });
+  card.querySelectorAll(".info.t").forEach(f => { if (f.querySelector("a,button,audio,video,input,textarea")) return; const dlg = /<b>(A|B|Mai|Man|Tom|Nick|Girl):<\/b>/.test(f.innerHTML);
+    if (!dlg && secTitle !== "Practice") return;
+    f.innerHTML = f.innerHTML.split(/<br\s*\/?>/i).map(l => { const m = l.match(/^(\s*<b>[^<]+:<\/b>\s*)([\s\S]*)$/); if (dlg && m && m[2].trim()) { n++; return m[1] + '<span class="say">' + m[2] + "</span>"; } return dlg ? l : wrapSeg(l); }).join("<br>");
+    if (dlg) { const btn = h("button", { class: "btn sec sm", type: "button", style: "margin-top:8px", onclick: () => readAll([...f.querySelectorAll(".say")], btn, "🔊 Read the dialogue") }, "🔊 Read the dialogue"); f.append(h("div", null, btn)); }
+    if (f.querySelector(".say")) first = first || f; });
+  if (first) first.insertAdjacentHTML("beforebegin", '<p class="vi">🔊 Bấm vào từng câu để máy đọc, rồi em đọc theo nhé! (Click a sentence to hear it, then say it.)</p>'); return n; }
+document.addEventListener("click", e => { const t = e.target.closest(".say"); if (t && !e.target.closest(".zoomov")) speakHL(t); });
 
 /* ---------- âm thanh (tự tạo bằng WebAudio, không cần file) ---------- */
 const SFX = (() => { let ctx = null, on = true; try { on = localStorage.getItem("ms-sfx") !== "0"; } catch (e) {}
@@ -271,7 +294,10 @@ const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\
 const BLOCKS = {
   html: b => h("div", { html: b.html }),
   audio: b => h("div", { class: "info t" }, h("div", { html: b.caption || "" }), h("audio", { controls: true, preload: "none", src: A(b.src), style: "width:100%;margin-top:8px" })),
-  video: b => { const id = b.url && ytId(b.url);
+  video: b => { if (b.src) { let slow = false; const v = h("video", { controls: true, playsinline: true, preload: "metadata", src: A(b.src), style: "width:100%;border-radius:22px;border:4px solid var(--gold);background:#000" });
+      const sl = h("button", { class: "btn sec sm", type: "button", onclick: () => { slow = !slow; v.playbackRate = slow ? .5 : 1; sl.textContent = "🐢 Slow: " + (slow ? "on" : "off"); } }, "🐢 Slow: off");
+      return h("div", null, b.title && h("h3", null, b.title), b.caption && h("p", { class: "vi", html: b.caption }), v, h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin:12px 0" }, h("button", { class: "btn", type: "button", onclick: () => { v.currentTime = 0; v.playbackRate = slow ? .5 : 1; v.play(); SFX.pop(); } }, "↻ Play again"), sl)); }
+    const id = b.url && ytId(b.url);
     if (!b.url) return h("div", { class: "vph" }, h("div", { style: "font-size:2.4em" }, "🎬"), h("div", null, h("b", null, b.title || "Video"), " – video sẽ được thêm sau."));
     return h("div", null, b.title && h("h3", null, b.title), id ? h("div", { class: "vid" }, h("iframe", { src: "https://www.youtube-nocookie.com/embed/" + id, title: b.title || "video", allowfullscreen: true, allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture" })) : h("a", { class: "btn", href: b.url, target: "_blank", rel: "noopener" }, "▶ Open video")); },
   vocab: b => { const g = h("div", { class: "vocab" }); b.items.forEach(v => { const m = h("div", { class: "mean" }, "👆 tap");
@@ -294,9 +320,10 @@ const BLOCKS = {
   dialogue: b => { const cols = {}, pal = ["#0E7C66", "#F5A800", "#8B5CF6", "#EC4899", "#3B82F6"]; let n = 0;
     const list = h("div", { class: "dlg" }); let viOn = false, hiOn = true; const vis = [];
     b.lines.forEach(l => { const c = cols[l.who] || (cols[l.who] = pal[n++ % pal.length]); const vi = h("em", { style: "display:none" }, l.vi || "");
-      const tx = h("div", { class: "tx" }, h("span", { html: l.text }), vi); vis.push(vi); list.append(h("div", { class: "ln" }, h("div", { class: "who", style: "background:" + c }, l.who), tx)); });
+      const tx = h("div", { class: "tx" }, h("span", { class: "say", html: l.text }), vi); vis.push(vi); list.append(h("div", { class: "ln" }, h("div", { class: "who", style: "background:" + c }, l.who), tx)); });
     const bar = h("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin:10px 0" },
       h("button", { class: "btn sec sm", type: "button", onclick: e => { viOn = !viOn; vis.forEach(v => v.style.display = viOn ? "" : "none"); e.target.textContent = viOn ? "🇻🇳 Hide Vietnamese" : "🇻🇳 Show Vietnamese"; } }, "🇻🇳 Show Vietnamese"),
+      h("button", { class: "btn sec sm", type: "button", onclick: function () { readAll([...list.querySelectorAll(".say")], this, "🔊 Read the dialogue"); } }, "🔊 Read the dialogue"),
       h("button", { class: "btn sec sm", type: "button", onclick: e => { hiOn = !hiOn; list.querySelectorAll("mark").forEach(m => m.style.background = hiOn ? "" : "transparent"); e.target.textContent = hiOn ? "🖍 Hide colours" : "🖍 Show colours"; } }, "🖍 Hide colours"));
     return h("div", null, b.audio && h("div", { class: "info t" }, "🎧 Listen and read.", h("audio", { controls: true, preload: "none", src: A(b.audio), style: "width:100%;margin-top:8px" })),
       h("div", { class: "legend" }, h("span", null, h("mark", { class: "s" }, "suggestions"), " gợi ý"), h("span", null, h("mark", { class: "d" }, "directions"), " chỉ đường")), bar, list); },
@@ -396,6 +423,7 @@ document.getElementById("kicker").textContent = L.kicker; document.getElementByI
 function show(i) { cur = i; seen.add(i); const s = L.sections[i]; stage.innerHTML = "";
   const card = h("section", { class: "card" }, h("h2", null, s.icon + " " + (i + 1) + ". " + s.title), h("div", { class: "vi" }, s.vi || ""));
   s.blocks.forEach(b => { if (b.title && b.t !== "vocab" && b.t !== "video") card.append(h("h3", null, b.title)); if (b.instruction) card.append(h("p", { class: "vi", html: b.instruction })); card.append(BLOCKS[b.t](b)); });
+  makeSpeakable(card, s.title);
   card.querySelectorAll(".warm").forEach(w => { w.innerHTML = w.textContent.trim().split(/\s+/).map(x => '<span class="zm">' + x + "</span>").join(" "); });
   stage.append(card);
   [...steps.children].forEach((e, k) => { e.classList.toggle("on", k === i); e.classList.toggle("done", seen.has(k) && k !== i); });
