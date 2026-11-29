@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--ms-lesson-page-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 – Skills 2 (bài học + check-up)</title>
+<style>
+:root{--g:#0A5240;--g2:#0E7C66;--y:#FFD646;--o:#F5A800;--cream:#FFF8E1;--ink:#1f2d2a;--mu:#5d6b66;--bad:#D64532;--ok:#1B9B5A;--line:#E8DDB8;--sug:#FFE1A8;--dir:#BDEFE6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#FFF1C2,#FFF8E1 240px)}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 90px}
+header.top{background:var(--g);color:#fff;border-radius:22px;padding:16px 20px;margin-bottom:12px}
+header.top small{color:var(--y);font-weight:700;letter-spacing:.04em}
+header.top h1{margin:2px 0 0;font-size:28px;line-height:1.15}
+.bars{display:flex;gap:6px;margin-top:10px}.bars i{display:block;height:6px;border-radius:3px}
+nav.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}
+nav.steps button{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;color:var(--g);cursor:pointer;white-space:nowrap}
+nav.steps button.on{background:var(--g);color:#fff;border-color:var(--g)}
+nav.steps button.done::after{content:" ✓";color:var(--ok)}nav.steps button.on.done::after{color:var(--y)}
+.status{font-size:14px;margin:0 0 10px;color:var(--mu)}.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+section.card{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 6px 16px rgba(120,80,0,.12);margin-bottom:14px}
+h2{margin:0 0 4px;color:var(--g);font-size:26px}h3{margin:18px 0 6px;color:var(--g2);font-size:20px}
+.vi{color:var(--mu);font-size:14px;font-weight:600}
+.btn{border:0;background:var(--o);color:#3B2A00;font:inherit;font-weight:800;border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 3px 0 #C98600}
+.btn:active{transform:translateY(2px);box-shadow:none}.btn.sec{background:#fff;border:2px solid var(--g);color:var(--g);box-shadow:none}.btn.sm{padding:5px 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.info{background:var(--cream);border-left:6px solid var(--o);border-radius:12px;padding:10px 14px;margin:10px 0}
+.info.t{border-color:var(--g2);background:#E7F8F3}
+table.kl{border-collapse:collapse;width:100%;margin:8px 0}table.kl th,table.kl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}table.kl th{background:var(--cream);color:var(--g)}
+mark.s{background:var(--sug);border-radius:6px;padding:0 4px}mark.d{background:var(--dir);border-radius:6px;padding:0 4px}
+.legend span{font-size:13px;margin-right:8px}
+.q{margin:14px 0;padding:12px 14px;border:2px solid var(--line);border-radius:16px}
+.q .qt{font-weight:800;white-space:pre-line}.q.ok{border-color:var(--ok);background:#F2FBF6}.q.no{border-color:var(--bad);background:#FFF4F2}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--o)}.opt.sel{border-color:var(--g2);background:#E7F8F3}.opt.right{border-color:var(--ok);background:#E5F7EC}.opt.wrong{border-color:var(--bad);background:#FFE9E5}
+.explain{margin-top:8px;font-size:14px;color:var(--mu)}.explain b{color:var(--g)}
+input.gap,textarea{font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;max-width:420px}
+textarea{max-width:none;min-height:130px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{border:2px solid var(--g2);background:#fff;color:var(--g);border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
+.chip.used{opacity:.25}.line{min-height:46px;border-bottom:3px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
+.scorebar{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:800;color:var(--g)}.scorebar i{flex:1;height:10px;border-radius:5px;background:#EEE5C6;overflow:hidden;display:block}.scorebar i b{display:block;height:100%;background:var(--ok);width:0}
+.dlg{display:grid;gap:8px;margin:10px 0}.ln{display:flex;gap:10px;align-items:flex-start}.who{flex:0 0 96px;font-weight:800;border-radius:12px;padding:4px 8px;text-align:center;font-size:14px;color:#fff}
+.ln .tx{flex:1;background:#fff;border:2px solid var(--line);border-radius:14px;padding:7px 12px}.ln .tx em{display:block;color:var(--mu);font-size:14px;font-style:normal;margin-top:2px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.vc{border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;background:#fff}
+.vc b{color:var(--g);font-size:18px}.vc .ipa{color:var(--mu);font-size:13px}.vc .mean{margin-top:4px;color:var(--bad);font-weight:700;min-height:20px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs .col{display:grid;gap:8px;align-content:start}.pairs .opt{text-align:center}
+.pairs .opt.done{border-color:var(--ok);background:#E5F7EC;opacity:.75}.pairs svg{width:100%;max-width:84px;height:auto;display:block;margin:0 auto}
+.ol{display:grid;gap:6px;margin:8px 0}.ol .it{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px}.ol .it span{flex:1}
+.map{width:100%;height:auto;background:#fff;border-radius:16px;border:2px solid var(--line)}
+.map .pl{cursor:pointer}.map .pl rect{fill:#FFD646;stroke:#C98600;stroke-width:2}.map .pl:hover rect{fill:#FFE98A}.map .pl.ok rect{fill:#8BE0A9;stroke:#1B9B5A}.map .pl.no rect{fill:#FFB3A8;stroke:#D64532}.map .pl text{pointer-events:none;font-family:inherit}
+.big{font-size:20px;font-weight:800;color:var(--g);margin:6px 0}
+.res{background:var(--cream);border-radius:16px;padding:14px;margin:12px 0}.res h3{margin-top:0}
+.warm{font-size:48px;text-align:center;margin:6px 0}
+.scols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}.scol{border:3px dashed var(--g2);border-radius:16px;padding:8px 10px;cursor:pointer;background:#F6FFFC}.scol b{color:var(--g)}.sortcol{min-height:64px;border-bottom:0}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.mc{min-height:68px;border:2px solid var(--g2);border-radius:14px;background:#fff;font:inherit;font-weight:700;color:var(--g);cursor:pointer;padding:6px}.mc.up{background:#FFF1C2}.mc.hit{background:#E5F7EC;border-color:var(--ok);cursor:default}
+@media(max-width:560px){.who{flex-basis:70px}.pairs{grid-template-columns:1fr}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><small id="kicker"></small><h1 id="htitle"></h1><div class="bars"><i style="width:60px;background:#FFD646"></i><i style="width:44px;background:#4FD1C5"></i><i style="width:28px;background:#F28B7A"></i></div></header>
+  <p class="status" id="status">ℹ️ Practice mode: score is shown here only.</p>
+  <nav class="steps" id="steps"></nav>
+  <div id="stage"></div>
+  <div class="foot"><button class="btn sec" id="prev">← Back</button><button class="btn" id="next">Next →</button></div>
+</div>
+<script>
+/* ===== Cầu nối Tiếng Anh cùng cô Thủy (protocol v1) ===== */
+(function () {
+  var q = new URLSearchParams(location.search), PO = q.get('po') || '', PARENT = window.parent;
+  var embedded = PARENT && PARENT !== window && /^https?:\/\//.test(PO);
+  var AID = '', pending = {};
+  function post(m) { if (embedded) PARENT.postMessage(Object.assign({ v: 1 }, m), PO); }
+  window.__bridgeSend = function (payload, statusEl) {
+    var set = function (t, c) { if (statusEl) { statusEl.textContent = t; statusEl.className = 'status ' + (c || ''); } };
+    if (!embedded || !AID) { set('ℹ️ Practice mode: score is not sent to your teacher.', ''); return; }
+    var sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tries = 0;
+    pending[sid] = { set: set };
+    set('⏳ Saving your score…');
+    (function go() {
+      if (!pending[sid]) return;
+      if (++tries > 6) { set('⚠️ Could not send yet. Check your internet and stay on this page.', 'bad'); return; }
+      post({ type: 'GAME_SUBMIT', attemptId: AID, submitId: sid, payload: { taskId: payload.taskId, level: payload.level, score: payload.score, max: payload.max, seconds: payload.seconds, answers: payload.answers, wrong: payload.wrong } });
+      setTimeout(go, 4000 * tries);
+    })();
+  };
+  window.addEventListener('message', function (e) {
+    if (!embedded || e.source !== PARENT || e.origin !== PO) return;
+    var m = e.data; if (!m || m.v !== 1 || typeof m.type !== 'string') return;
+    if (m.type === 'GAME_INIT') { AID = String(m.attemptId || ''); window.__bridgeInit(m.student || {}); }
+    if (m.type === 'GAME_ACK' && pending[m.submitId]) {
+      var p = pending[m.submitId];
+      if (m.ok) { delete pending[m.submitId]; p.set('✅ Score saved for your teacher' + (m.late ? ' (late)' : ''), 'ok'); }
+      else if (m.retry) { p.set('⏳ Waiting for connection… will retry automatically', ''); }
+      else { delete pending[m.submitId]; p.set('⚠️ ' + (m.message || 'Not accepted'), 'bad'); }
+    }
+  });
+  window.__bridgeEmbedded = embedded; window.__bridgePostReady = function () { post({ type: 'GAME_READY', game: 'listening-quest' }); };
+})();
+</script>
+<script>
+const LESSON = {"id":"sgk6-u4-skills-2","file":"skills-2.html","kicker":"TIẾNG ANH 6 / GLOBAL SUCCESS · UNIT 4 · LESSON 6","title":"Skills 2 – Vy's neighbourhood: listening and writing","meta":{"title":"Unit 4 – Skills 2 (bài học + check-up)","lessonName":"Lesson 6 – Skills 2","skills":["listening","writing","vocabulary"]},"sections":[{"icon":"🔥","short":"Warm-up","title":"Warm-up","vi":"Khởi động","blocks":[{"t":"html","html":"<div class=\"warm\">👂 📝 🏙️</div><p class=\"big\">Do you like or dislike these things in a neighbourhood?</p><p class=\"vi\">Hôm nay em nghe bạn Vy nói về khu phố và viết một đoạn văn về nơi em sống. Trước hết, phân loại điều thường được thích / không được thích.</p>"},{"t":"sort","title":"A. Likes or dislikes?","instruction":"Bấm một cụm từ, rồi bấm vào cột đúng.","columns":["LIKES 👍","DISLIKES 👎"],"items":[{"w":"sandy beaches","c":0},{"w":"peaceful streets","c":0},{"w":"good restaurants and cafés","c":0},{"w":"helpful and friendly people","c":0},{"w":"heavy traffic","c":1},{"w":"dirty air","c":1},{"w":"noisy streets","c":1},{"w":"schools that are too far away","c":1}],"explain":"Những điều thường được thích: bãi biển, phố yên bình, nhà hàng, người thân thiện. Thường không được thích: giao thông đông đúc, không khí bẩn, ồn ào, trường quá xa."}]},{"icon":"🔍","short":"Discover","title":"Discover","vi":"Khám phá","blocks":[{"t":"audio","caption":"🎧 <b>Listen to the conversation between Khang and Vy.</b> (Nghe cuộc trò chuyện giữa Khang và Vy.)","src":"assets/track-29.wav"},{"t":"vocab","title":"Words you will hear","instruction":"Bấm vào thẻ để xem nghĩa và nghe đọc.","items":[{"en":"suburbs","ipa":"/ˈsʌbɜːbz/","vi":"ngoại ô"},{"en":"art gallery","ipa":"/ɑːt ˈɡæləri/","vi":"phòng trưng bày"},{"en":"wide","ipa":"/waɪd/","vi":"rộng"},{"en":"narrow","ipa":"/ˈnærəʊ/","vi":"hẹp"},{"en":"helpful","ipa":"/ˈhelpfl/","vi":"hay giúp đỡ"},{"en":"far away","ipa":"/fɑːr əˈweɪ/","vi":"ở xa"},{"en":"factory","ipa":"/ˈfæktri/","vi":"nhà máy"},{"en":"air","ipa":"/eə(r)/","vi":"không khí"},{"en":"noisy","ipa":"/ˈnɔɪzi/","vi":"ồn ào"},{"en":"crowded","ipa":"/ˈkraʊdɪd/","vi":"đông đúc"}]},{"t":"html","html":"<h3>Writing model · Đoạn văn mẫu</h3><div class=\"info\"><b>I live in</b> the suburbs of Da Nang City. <b>There are many things I like about my neighbourhood.</b> It has beautiful parks and sandy beaches. The people are friendly and the food is good.<br><b>However, there are two things I dislike about it.</b> There are many modern buildings, and the streets are busy and crowded.</div><p class=\"vi\">Cấu trúc đoạn văn: <b>(1)</b> nói em sống ở đâu → <b>(2)</b> những điều em thích → <b>(3)</b> <i>However</i> + những điều em không thích.</p>"}]},{"icon":"💡","short":"Understand","title":"Understand","vi":"Hiểu bài (nghe)","blocks":[{"t":"quiz","title":"A. Listening: True or False?","instruction":"Bấm nút phát và nghe. Em có thể nghe nhiều lần.","items":[{"type":"tf","q":"Vy lives in the centre of Ho Chi Minh City.","audio":"assets/track-29.wav","answer":1,"explain":"Sai: Vy sống ở ngoại ô (suburbs) của TP. Hồ Chí Minh."},{"type":"tf","q":"There is a big market near her house.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng: “There's a big market near my house.”"},{"type":"tf","q":"The streets are narrow.","audio":"assets/track-29.wav","answer":1,"explain":"Sai: “The streets are wide.”"},{"type":"tf","q":"The schools are far away.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng: “The schools are too far away.”"},{"type":"tf","q":"There are some factories near her neighbourhood.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng: “There are also some factories near here.”"}]},{"t":"quiz","title":"B. Listening: Fill the blanks","instruction":"Nghe lại và điền từ còn thiếu.","items":[{"type":"gap","q":"What Vy likes: many shops, restaurants and ____ in her neighbourhood.","audio":"assets/track-30.wav","answer":["art galleries","art gallery"],"explain":"Audio: “many shops, restaurants and art galleries here.”"},{"type":"gap","q":"What Vy likes: ____ streets.","audio":"assets/track-30.wav","answer":["wide"],"explain":"Audio: “The streets are wide.”"},{"type":"gap","q":"What Vy likes: helpful and ____ people.","audio":"assets/track-30.wav","answer":["friendly"],"explain":"Audio: “helpful and friendly.”"},{"type":"gap","q":"What Vy dislikes: too ____ schools.","audio":"assets/track-30.wav","answer":["far","far away","faraway"],"explain":"Audio: “The schools are too far away.”"},{"type":"gap","q":"What Vy dislikes: noisy and ____ streets.","audio":"assets/track-30.wav","answer":["crowded"],"explain":"Audio: “the streets are noisy and crowded.”"}]}]},{"icon":"🛠","short":"Practice","title":"Practice","vi":"Thực hành (viết)","blocks":[{"t":"html","html":"<h3>Key language · Ngôn ngữ trọng tâm</h3><table class=\"kl\"><tr><th>Part</th><th>Useful language</th></tr>\n        <tr><td>Introduction</td><td>I live in … / My neighbourhood is …<br>There are many / some things I like about my neighbourhood.</td></tr>\n        <tr><td>Likes</td><td>It has … (parks / beaches / shops) · The people are friendly and helpful. · The food is good.</td></tr>\n        <tr><td>Dislikes</td><td><b>However</b>, there are two things I dislike about it. · The streets are noisy and crowded. · The air isn't very clean.</td></tr></table>"},{"t":"quiz","title":"A. Linking words","items":[{"type":"mcq","q":"I like my neighbourhood ____ the people are friendly.","options":["because","but","so","or"],"answer":0,"explain":"because + lí do."},{"type":"mcq","q":"My neighbourhood is quiet. ____, the streets are narrow.","options":["However","Because","And","So"],"answer":0,"explain":"However = tuy nhiên."},{"type":"mcq","q":"The food is delicious ____ cheap.","options":["and","but","because","so"],"answer":0,"explain":"and nối hai ý cùng chiều tốt."},{"type":"mcq","q":"The streets are wide ____ crowded.","options":["but","so","because","and"],"answer":0,"explain":"but nối hai ý trái chiều."}]},{"t":"words","title":"B. Make sentences","instruction":"Bấm các từ theo đúng thứ tự.","items":[{"words":["I","live","in","the","suburbs","of","Da","Nang","City","."],"answer":"I live in the suburbs of Da Nang City."},{"words":["The","people","here","are","helpful","and","friendly","."],"answer":"The people here are helpful and friendly."},{"words":["However",",","there","are","two","things","I","dislike","about","it","."],"answer":"However, there are two things I dislike about it."}]},{"t":"pick","title":"C. Which sentences can open the paragraph?","instruction":"Chọn <b>tất cả</b> câu có thể dùng để mở đầu đoạn văn về khu phố.","options":[{"t":"I live in Da Nang. There are many things I like about my neighbourhood.","c":true},{"t":"Thank you very much.","c":false},{"t":"My neighbourhood is a wonderful place to live.","c":true},{"t":"Goodbye, see you soon.","c":false}],"explain":"Câu mở đầu giới thiệu em sống ở đâu và khu phố như thế nào."}]},{"icon":"✏️","short":"Exercises","title":"Exercises","vi":"Luyện tập (15 câu)","blocks":[{"t":"quiz","task":"LT","instruction":"Làm hết 15 câu. Em sẽ biết đúng/sai ngay sau mỗi câu.","items":[{"type":"tf","q":"Listen. Vy lives in the suburbs of Ho Chi Minh City.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng."},{"type":"tf","q":"Listen. The streets near Vy's house are narrow.","audio":"assets/track-29.wav","answer":1,"explain":"Sai: wide."},{"type":"tf","q":"Listen. The air near Vy's house is very clean.","audio":"assets/track-29.wav","answer":1,"explain":"Sai: “the air isn't very clean”."},{"type":"gap","q":"Listen. Vy likes the people because they are helpful and ____.","audio":"assets/track-30.wav","answer":["friendly"],"explain":"helpful and friendly."},{"type":"gap","q":"Listen. The streets are noisy and ____.","audio":"assets/track-30.wav","answer":["crowded"],"explain":"noisy and crowded."},{"type":"mcq","q":"Which one is usually a LIKE?","options":["peaceful streets","heavy traffic","dirty air","noisy streets"],"answer":0,"explain":"peaceful streets = điều thích."},{"type":"mcq","q":"Which one is usually a DISLIKE?","options":["sandy beaches","fine weather","dirty air","friendly people"],"answer":2,"explain":"dirty air = không khí bẩn."},{"type":"mcq","q":"I like it ____ it is quiet.","options":["because","but","so","or"],"answer":0,"explain":"because + lí do."},{"type":"mcq","q":"My neighbourhood is convenient. ____, it is noisy.","options":["However","Because","And","Or"],"answer":0,"explain":"However = tuy nhiên."},{"type":"mcq","q":"There ____ many shops in my neighbourhood.","options":["is","are","am","be"],"answer":1,"explain":"many shops: số nhiều → are."},{"type":"mcq","q":"The people here ____ friendly.","options":["is","are","am","be"],"answer":1,"explain":"The people là số nhiều → are."},{"type":"gap","q":"The schools are too ____ from my house. (xa)","answer":["far"],"explain":"far from."},{"type":"mcq","q":"The opposite of “wide” is ____.","options":["narrow","crowded","noisy","modern"],"answer":0,"explain":"wide ↔ narrow."},{"type":"words","q":"Make a sentence:","words":["The","air","isn't","very","clean","."],"answer":"The air isn't very clean.","explain":"The air isn't very clean."},{"type":"mcq","q":"Which sentence best begins a paragraph about your neighbourhood?","options":["I live in Da Nang. There are many things I like about my neighbourhood.","Thank you very much.","Goodbye, see you soon.","Please close the window."],"answer":0,"explain":"Mở đoạn: nói em sống ở đâu và giới thiệu chung."}]}]},{"icon":"📝","short":"Tasks","title":"Practical tasks","vi":"Bài tập thực hành: viết","blocks":[{"t":"html","html":"<h3>Task · Write a paragraph ✍️</h3><p class=\"vi\">Viết khoảng <b>50 từ</b> về khu phố của em: em thích và không thích điều gì. Dùng đoạn văn của Khang làm mẫu.</p>\n        <div class=\"info t\"><b>Frame:</b><br>I live in ____ . There are many / some things I like about my neighbourhood. ____ , ____ and ____ .<br>However, there are some / many / one thing(s) I dislike about it. ____ .</div>"},{"t":"write","placeholder":"I live in … There are many things I like about my neighbourhood. …","keywords":[{"k":"i live in","label":"I live in …"},{"k":"like about","label":"There are many things I like about my neighbourhood"},{"k":"however","label":"However, … (dislikes)"},{"k":"dislike","label":"… I dislike about it"}],"model":"I live in the suburbs of Da Nang City. There are many things I like about my neighbourhood. It has beautiful parks and sandy beaches. The people are friendly and the food is good. However, there are two things I dislike about it. There are many modern buildings, and the streets are busy and crowded."},{"t":"link","text":"<b>Luyện viết có chấm điểm ✍️</b> – Writing 6 · Unit 4. Chọn <b>Part A · Basic</b> (Task 1: My neighbourhood hoặc Task 2: Vy's neighbourhood). Part B là bài nâng cao buổi chiều.","items":[{"label":"✍️ Writing 6 · Unit 4","url":"https://nguyenthuthuythbt.github.io/writing6/hk1/unit4.html"}]}]},{"icon":"🎮","short":"Game","title":"Game: Like or dislike?","vi":"Trò chơi: Thích hay không thích?","blocks":[{"t":"speed","task":"GM","seconds":60,"items":[{"type":"mcq","q":"sandy beaches","options":["like 👍","dislike 👎"],"answer":0},{"type":"mcq","q":"heavy traffic","options":["like 👍","dislike 👎"],"answer":1},{"type":"mcq","q":"peaceful streets","options":["like 👍","dislike 👎"],"answer":0},{"type":"mcq","q":"dirty air","options":["like 👍","dislike 👎"],"answer":1},{"type":"mcq","q":"helpful people","options":["like 👍","dislike 👎"],"answer":0},{"type":"mcq","q":"noisy streets","options":["like 👍","dislike 👎"],"answer":1},{"type":"mcq","q":"many shops and markets","options":["like 👍","dislike 👎"],"answer":0},{"type":"mcq","q":"schools far away","options":["like 👍","dislike 👎"],"answer":1},{"type":"mcq","q":"fine weather","options":["like 👍","dislike 👎"],"answer":0},{"type":"mcq","q":"crowded roads","options":["like 👍","dislike 👎"],"answer":1},{"type":"mcq","q":"good restaurants","options":["like 👍","dislike 👎"],"answer":0},{"type":"mcq","q":"wide streets","options":["like 👍","dislike 👎"],"answer":0}]}]},{"icon":"✅","short":"Check-up","title":"Check-up","vi":"Kiểm tra cuối bài (25 câu)","blocks":[{"t":"html","html":"<p class=\"vi\">Làm hết các câu rồi bấm <b>Submit</b> ở cuối trang. Em có thể làm lại nhiều lần; điểm cao nhất sẽ được ghi.</p>"},{"t":"checkup","task":"CK","parts":[{"title":"I. Listening","instruction":"Nghe cuộc trò chuyện giữa Khang và Vy rồi trả lời.","items":[{"type":"tf","q":"Vy lives in the centre of Ho Chi Minh City.","audio":"assets/track-29.wav","answer":1,"explain":"Sai: suburbs."},{"type":"tf","q":"There is a big market near her house.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng."},{"type":"tf","q":"The streets are narrow.","audio":"assets/track-29.wav","answer":1,"explain":"Sai: wide."},{"type":"tf","q":"The schools are far away.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng."},{"type":"tf","q":"There are some factories near her neighbourhood.","audio":"assets/track-29.wav","answer":0,"explain":"Đúng."},{"type":"gap","q":"Vy likes many shops, restaurants and ____ in her neighbourhood.","audio":"assets/track-30.wav","answer":["art galleries","art gallery"],"explain":"art galleries."},{"type":"gap","q":"Vy thinks the people are helpful and ____.","audio":"assets/track-30.wav","answer":["friendly"],"explain":"helpful and friendly."}]},{"title":"II. Likes and dislikes","instruction":"Chọn đáp án đúng.","items":[{"type":"mcq","q":"Which one is usually a DISLIKE?","options":["sandy beaches","heavy traffic","fine weather","friendly people"],"answer":1,"explain":"heavy traffic."},{"type":"mcq","q":"Which one is usually a LIKE?","options":["dirty air","noisy streets","peaceful streets","crowded roads"],"answer":2,"explain":"peaceful streets."},{"type":"mcq","q":"The opposite of “wide” is ____.","options":["narrow","crowded","noisy","modern"],"answer":0,"explain":"wide ↔ narrow."},{"type":"mcq","q":"The opposite of “like” is ____.","options":["love","dislike","enjoy","want"],"answer":1,"explain":"like ↔ dislike."}]},{"title":"III. Linking words and structures","instruction":"Chọn đáp án đúng.","items":[{"type":"mcq","q":"I like my neighbourhood ____ the people are friendly.","options":["because","but","so","or"],"answer":0,"explain":"because + lí do."},{"type":"mcq","q":"My neighbourhood is quiet. ____, the streets are narrow.","options":["However","Because","And","So"],"answer":0,"explain":"However = tuy nhiên."},{"type":"mcq","q":"The food is delicious ____ cheap.","options":["and","but","because","so"],"answer":0,"explain":"and."},{"type":"mcq","q":"There ____ many shops in my neighbourhood.","options":["is","are","am","be"],"answer":1,"explain":"many shops → are."},{"type":"mcq","q":"Which sentence best begins a paragraph about your neighbourhood?","options":["I live in Da Nang. There are many things I like about my neighbourhood.","Thank you very much.","Goodbye, see you soon.","Please close the window."],"answer":0,"explain":"Câu mở đầu giới thiệu khu phố."}]},{"title":"IV. Put the sentences in order","instruction":"Sắp xếp các câu thành đoạn văn hoàn chỉnh.","items":[{"type":"mcq","q":"Arrange the sentences.\na. Secondly, the people here are friendly and helpful.\nb. My neighbourhood is a wonderful place to live.\nc. Finally, I like it because it is quiet and convenient.\nd. Firstly, there are many shops, cafes and a beautiful park.\ne. However, the roads are sometimes crowded in the morning.","options":["b - d - a - e - c","d - b - a - c - e","b - a - d - e - c","a - b - d - c - e"],"answer":0,"explain":"Mở bài (b) → Firstly (d) → Secondly (a) → However (e) → Finally (c)."},{"type":"mcq","q":"Arrange the sentences to make a letter.\na. It is smaller than the city centre, but it is more peaceful.\nb. How are you? I want to tell you about my neighbourhood.\nc. There is a park near my house, and the supermarket is opposite the bank.\nd. I hope you can visit me next month.\ne. I live in the suburbs of Da Nang City.","options":["b - e - a - c - d","e - b - c - a - d","b - a - e - d - c","a - b - e - c - d"],"answer":0,"explain":"Chào (b) → nơi ở (e) → mô tả (a) → chi tiết (c) → lời mời (d)."}]},{"title":"V. Writing","instruction":"Sắp xếp từ thành câu hoặc viết câu.","items":[{"type":"words","q":"Make a sentence:","words":["I","live","in","the","suburbs","of","Da","Nang","City","."],"answer":"I live in the suburbs of Da Nang City.","explain":"I live in the suburbs of Da Nang City."},{"type":"words","q":"Make a sentence:","words":["There","are","many","things","I","like","about","my","neighbourhood","."],"answer":"There are many things I like about my neighbourhood.","explain":"There are many things I like about my neighbourhood."},{"type":"words","q":"Make a sentence:","words":["However",",","there","are","two","things","I","dislike","about","it","."],"answer":"However, there are two things I dislike about it.","explain":"However, there are two things I dislike about it."},{"type":"gap","q":"Correct the sentence (type the whole sentence):\nThere is many shops in my neighbourhood.","answer":["There are many shops in my neighbourhood"],"explain":"many shops → There are."},{"type":"gap","q":"Correct the sentence (type the whole sentence):\nThe people here is very friendly.","answer":["The people here are very friendly"],"explain":"The people → are."},{"type":"gap","q":"Correct the sentence (type the whole sentence):\nThe cafe is at your left.","answer":["The cafe is on your left"],"explain":"on your left."},{"type":"gap","q":"Complete: I like it ____ the streets are clean. (because / but)","answer":["because"],"explain":"because + lí do."}]}]}]}]};
+</script>
+<script>
+(function () {
+"use strict";
+const L = LESSON, T0 = Date.now(), statusEl = document.getElementById("status");
+const h = (tag, attrs, ...kids) => { const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v === true ? "" : v); }
+  for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k))); return e; };
+const A = s => (window.ASSETS && window.ASSETS[s]) || s;
+const norm = s => String(s == null ? "" : s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+([.,?!;:])/g, "$1").replace(/[.,?!;:]+$/g, "").replace(/\s+/g, " ").trim();
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const speak = t => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
+
+/* ---------- gửi điểm về app (cầu nối) ---------- */
+window.__bridgeInit = function () {};
+function report(task, score, max, answers, wrong) {
+  if (typeof window.__bridgeSend === "function") window.__bridgeSend({ taskId: task, level: "", score, max, seconds: Math.round((Date.now() - T0) / 1000), answers: answers || "", wrong: wrong || "" }, statusEl);
+  else { statusEl.textContent = "ℹ️ Practice mode: " + task + " score " + score + "/" + max + " (not sent to your teacher)."; statusEl.className = "status"; }
+}
+
+/* ---------- hình minh hoạ chỉ đường (SVG tự vẽ) ---------- */
+const ROAD = "#9aa5a0", ARROW = "#0E7C66";
+const arrowHead = (x, y, dir) => { const p = { up: `${x-9},${y+12} ${x},${y-6} ${x+9},${y+12}`, left: `${x+12},${y-9} ${x-6},${y} ${x+12},${y+9}`, right: `${x-12},${y-9} ${x+6},${y} ${x-12},${y+9}` }[dir]; return `<polygon points="${p}" fill="${ARROW}"/>`; };
+const ICON = {
+  straight: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="10" fill="#E9EEEB"/><rect x="34" y="0" width="32" height="100" fill="${ROAD}"/><line x1="50" y1="84" x2="50" y2="22" stroke="${ARROW}" stroke-width="7"/>${arrowHead(50, 20, "up")}</svg>`,
+  right: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="10" fill="#E9EEEB"/><rect x="34" y="40" width="32" height="60" fill="${ROAD}"/><rect x="34" y="34" width="66" height="30" fill="${ROAD}"/><polyline points="50,90 50,50 76,50" fill="none" stroke="${ARROW}" stroke-width="7"/>${arrowHead(80, 50, "right")}</svg>`,
+  left: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="10" fill="#E9EEEB"/><rect x="34" y="40" width="32" height="60" fill="${ROAD}"/><rect x="0" y="34" width="66" height="30" fill="${ROAD}"/><polyline points="50,90 50,50 24,50" fill="none" stroke="${ARROW}" stroke-width="7"/>${arrowHead(20, 50, "left")}</svg>`,
+  cross: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="10" fill="#E9EEEB"/><rect x="0" y="36" width="100" height="30" fill="${ROAD}"/><g stroke="#fff" stroke-width="3"><line x1="30" y1="36" x2="30" y2="66"/><line x1="42" y1="36" x2="42" y2="66"/><line x1="54" y1="36" x2="54" y2="66"/><line x1="66" y1="36" x2="66" y2="66"/></g><line x1="50" y1="92" x2="50" y2="14" stroke="${ARROW}" stroke-width="7"/>${arrowHead(50, 12, "up")}</svg>`,
+  second: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="10" fill="#E9EEEB"/><rect x="40" y="0" width="28" height="100" fill="${ROAD}"/><rect x="0" y="62" width="40" height="18" fill="${ROAD}"/><rect x="0" y="24" width="40" height="18" fill="${ROAD}"/><text x="4" y="58" font-size="13" font-weight="700" fill="#555">1</text><text x="4" y="21" font-size="13" font-weight="700" fill="#555">2</text><polyline points="54,92 54,33 20,33" fill="none" stroke="${ARROW}" stroke-width="6"/>${arrowHead(16, 33, "left")}</svg>`
+};
+
+/* ---------- câu hỏi dùng chung (luyện tập: chấm ngay; check-up: chấm khi nộp) ---------- */
+function makeItem(it, no, live, onDone) {
+  const box = h("div", { class: "q" }), ex = h("div", { class: "explain", style: "display:none" });
+  box.append(h("div", { class: "qt", html: (no ? no + ". " : "") + (it.q || "Make a sentence:").replace(/\{\{icon:(\w+)\}\}/g, (m, k) => '<span style="display:inline-block;width:76px;vertical-align:middle">' + ICON[k] + "</span> ") }));
+  if (it.audio) box.append(h("audio", { controls: true, preload: "none", src: A(it.audio), style: "width:100%;margin-top:6px" }));
+  if (it.say) box.append(h("button", { class: "btn sec sm", type: "button", onclick: () => speak(it.say) }, "🔊 Listen"));
+  let value = null, locked = false, buttons = [], getValue, show;
+  const finish = (ok) => { box.classList.add(ok ? "ok" : "no"); ex.style.display = ""; ex.innerHTML = (ok ? "✅ " : "❌ ") + (it.explain ? "<b>" + (ok ? "Great!" : "Answer: " + correctText()) + "</b> " + it.explain : (ok ? "<b>Great!</b>" : "<b>Answer: " + correctText() + "</b>")); };
+  const correctText = () => it.type === "gap" || it.type === "words" ? [].concat(it.answer)[0] : it.options[it.answer];
+  const isOk = v => it.type === "gap" || it.type === "words" ? [].concat(it.answer).some(a => norm(a) === norm(v)) : v === it.answer;
+  if (it.type === "mcq" || it.type === "tf") {
+    const opts = it.type === "tf" ? ["True", "False"] : it.options;
+    const wrap = h("div", { class: "opts" });
+    opts.forEach((o, i) => { const b = h("button", { class: "opt", type: "button", onclick: () => { if (locked) return; value = i; buttons.forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        if (live) { locked = true; show(); if (onDone) onDone(isOk(i)); } } }, String.fromCharCode(65 + i) + ". " + o); buttons.push(b); wrap.append(b); });
+    box.append(wrap);
+    getValue = () => value;
+    show = () => { locked = true; buttons.forEach((b, i) => { b.disabled = true; if (i === it.answer) b.classList.add("right"); else if (i === value) b.classList.add("wrong"); }); finish(isOk(value)); };
+  } else if (it.type === "gap") {
+    const inp = h("input", { class: "gap", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "answer" });
+    const row = h("div", { style: "margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center" }, inp);
+    box.append(row); getValue = () => inp.value;
+    show = () => { locked = true; inp.disabled = true; finish(isOk(inp.value)); };
+    if (live) { const b = h("button", { class: "btn sm", type: "button", onclick: () => { if (locked || !inp.value.trim()) return; show(); if (onDone) onDone(isOk(inp.value)); } }, "Check"); row.append(b);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") b.click(); }); }
+  } else if (it.type === "words") {
+    const pool = h("div", { class: "chips" }), line = h("div", { class: "line" }), picked = [];
+    const sentence = () => picked.map(x => x.w).join(" ");
+    const chips = shuffle(it.words.map((w, i) => ({ w, i }))).map(o => { const c = h("button", { class: "chip", type: "button", onclick: () => { if (locked || c.classList.contains("used")) return; c.classList.add("used"); picked.push(o);
+        const t = h("button", { class: "chip", type: "button", onclick: () => { if (locked) return; picked.splice(picked.indexOf(o), 1); t.remove(); c.classList.remove("used"); } }, o.w); line.append(t); } }, o.w); return c; });
+    pool.append(...chips); box.append(line, pool); getValue = sentence;
+    show = () => { locked = true; finish(isOk(sentence())); };
+    if (live) box.append(h("button", { class: "btn sm", type: "button", onclick: () => { if (locked || !picked.length) return; show(); if (onDone) onDone(isOk(sentence())); } }, "Check"));
+  }
+  box.append(ex);
+  return { el: box, ok: () => isOk(getValue()), answered: () => { const v = getValue(); return v != null && String(v).trim() !== ""; }, show, value: () => getValue(), correct: correctText };
+}
+
+/* ---------- các khối nội dung ---------- */
+const BLOCKS = {
+  html: b => h("div", { html: b.html }),
+  audio: b => h("div", { class: "info t" }, h("div", { html: b.caption || "" }), h("audio", { controls: true, preload: "none", src: A(b.src), style: "width:100%;margin-top:6px" })),
+  vocab: b => { const g = h("div", { class: "vocab" }); b.items.forEach(v => { const m = h("div", { class: "mean" }, "👆 tap"); g.append(h("div", { class: "vc", onclick: () => { m.textContent = v.vi; m.style.color = "var(--bad)"; if (v.say !== false) speak(v.en); } }, h("b", null, v.en), v.ipa && h("div", { class: "ipa" }, v.ipa), m)); }); return h("div", null, b.title && h("h3", null, b.title), g); },
+  dialogue: b => { const cols = {}, pal = ["#0E7C66", "#F5A800", "#8B5CF6", "#EC4899", "#3B82F6"]; let n = 0;
+    const list = h("div", { class: "dlg" }); let viOn = false, hiOn = true; const vis = []; const hl = [];
+    b.lines.forEach(l => { const c = cols[l.who] || (cols[l.who] = pal[n++ % pal.length]); const vi = h("em", { style: "display:none" }, l.vi || "");
+      const tx = h("div", { class: "tx" }, h("span", { html: l.text }), vi); vis.push(vi); list.append(h("div", { class: "ln" }, h("div", { class: "who", style: "background:" + c }, l.who), tx)); });
+    const bar = h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin:8px 0" },
+      h("button", { class: "btn sec sm", type: "button", onclick: e => { viOn = !viOn; vis.forEach(v => v.style.display = viOn ? "" : "none"); e.target.textContent = viOn ? "🇻🇳 Hide Vietnamese" : "🇻🇳 Show Vietnamese"; } }, "🇻🇳 Show Vietnamese"),
+      h("button", { class: "btn sec sm", type: "button", onclick: e => { hiOn = !hiOn; list.classList.toggle("nohl", !hiOn); list.querySelectorAll("mark").forEach(m => m.style.background = hiOn ? "" : "transparent"); e.target.textContent = hiOn ? "🖍 Hide colours" : "🖍 Show colours"; } }, "🖍 Hide colours"));
+    return h("div", null, b.audio && h("div", { class: "info t" }, "🎧 Listen and read.", h("audio", { controls: true, preload: "none", src: A(b.audio), style: "width:100%;margin-top:6px" })),
+      h("div", { class: "legend" }, h("span", null, h("mark", { class: "s" }, "suggestions"), " gợi ý"), h("span", null, h("mark", { class: "d" }, "directions"), " chỉ đường")), bar, list); },
+  match: b => { const box = h("div"), sc = h("div", { class: "big" }, ""); let selL = null, done = 0, tries = 0;
+    const Ls = b.pairs.map((p, i) => ({ i, html: String(p.a).replace(/^@icon:(\w+)$/, (m, k) => ICON[k]) })), Rs = shuffle(b.pairs.map((p, i) => ({ i, t: p.b })));
+    const lb = Ls.map(o => { const e = h("button", { class: "opt", type: "button", onclick: () => { if (e.classList.contains("done")) return; selL = o; lb.forEach(x => x.classList.remove("sel")); e.classList.add("sel"); } }); e.innerHTML = o.html; return e; });
+    const rb = Rs.map(o => { const e = h("button", { class: "opt", type: "button", onclick: () => { if (!selL || e.classList.contains("done")) return; tries++;
+        if (selL.i === o.i) { e.classList.add("done"); lb[selL.i].classList.add("done"); lb[selL.i].classList.remove("sel"); done++; selL = null; if (done === b.pairs.length) sc.textContent = "🎉 All matched! (" + tries + " tries)"; }
+        else { e.classList.add("wrong"); setTimeout(() => e.classList.remove("wrong"), 500); } } }, o.t); return e; });
+    box.append(h("div", { class: "pairs" }, h("div", { class: "col" }, lb), h("div", { class: "col" }, rb)), sc); return box; },
+  pick: b => { const box = h("div"), chosen = new Set(), res = h("div", { class: "explain" }); const btns = b.options.map((o, i) => h("button", { class: "opt", type: "button", onclick: e => { if (e.currentTarget.disabled) return; chosen.has(i) ? chosen.delete(i) : chosen.add(i); e.currentTarget.classList.toggle("sel"); } }, o.t));
+    const go = h("button", { class: "btn sm", type: "button", onclick: () => { let ok = true; btns.forEach((x, i) => { x.disabled = true; const want = !!b.options[i].c, got = chosen.has(i); if (want) x.classList.add("right"); else if (got) x.classList.add("wrong"); if (want !== got) ok = false; }); go.remove(); res.innerHTML = ok ? "✅ <b>Great!</b> " + (b.explain || "") : "❌ <b>Check the green answers.</b> " + (b.explain || ""); } }, "Check");
+    box.append(h("div", { class: "opts" }, btns), h("div", { style: "margin-top:8px" }, go), res); return box; },
+  order: b => { let cur = shuffle(b.items.map((t, i) => ({ t, i }))); const list = h("div", { class: "ol" }), res = h("div", { class: "explain" }); const draw = () => { list.innerHTML = ""; cur.forEach((o, k) => list.append(h("div", { class: "it" }, h("span", null, o.t),
+      h("button", { class: "btn sec sm", type: "button", onclick: () => { if (k > 0) { [cur[k - 1], cur[k]] = [cur[k], cur[k - 1]]; draw(); } } }, "↑"), h("button", { class: "btn sec sm", type: "button", onclick: () => { if (k < cur.length - 1) { [cur[k + 1], cur[k]] = [cur[k], cur[k + 1]]; draw(); } } }, "↓")))); }; draw();
+    const go = h("button", { class: "btn sm", type: "button", onclick: () => { const ok = cur.every((o, k) => o.i === k); res.innerHTML = ok ? "✅ <b>Perfect order!</b> " + (b.explain || "") : "❌ <b>Not yet.</b> Move the lines with ↑ ↓ and check again."; } }, "Check order");
+    return h("div", null, list, go, res); },
+  quiz: b => { const box = h("div"), sc = h("div", { class: "scorebar" }, h("span", null, "Score: 0/" + b.items.length), h("i", null, h("b"))); let right = 0, done = 0; const upd = () => { sc.firstChild.textContent = "Score: " + right + "/" + b.items.length; sc.querySelector("b").style.width = (100 * done / b.items.length) + "%"; };
+    const items = b.items.map((it, i) => makeItem(it, i + 1, true, ok => { done++; if (ok) right++; upd(); if (done === b.items.length) { sc.append(" 🎉"); if (b.task) report(b.task, right, b.items.length, "", ""); } }));
+    box.append(sc, ...items.map(x => x.el)); return box; },
+  words: b => { const box = h("div"); b.items.forEach((it, i) => box.append(makeItem(Object.assign({ type: "words" }, it), i + 1, true).el)); return box; },
+  write: b => { const ta = h("textarea", { placeholder: b.placeholder || "Write here…" }), fb = h("div", { class: "explain" }), mdl = h("div", { class: "info", style: "display:none", html: "<b>Model answer:</b><br>" + b.model });
+    const wc = h("div", { class: "vi" }, "0 words"); ta.addEventListener("input", () => wc.textContent = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) + " words");
+    const chk = h("button", { class: "btn sm", type: "button", onclick: () => { const t = norm(ta.value); fb.innerHTML = "<b>Self-check:</b><br>" + b.keywords.map(k => (t.includes(norm(k.k)) ? "✅ " : "⬜ ") + k.label).join("<br>"); } }, "Check my writing");
+    const sh = h("button", { class: "btn sec sm", type: "button", onclick: () => mdl.style.display = "" }, "Show model answer");
+    return h("div", null, ta, wc, h("div", { style: "display:flex;gap:8px;margin:8px 0" }, chk, sh), fb, mdl); },
+  link: b => h("div", { class: "info t" }, h("div", { html: b.text || "" }), h("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin-top:8px" }, b.items.map(it => it.url ? h("a", { class: "btn", href: it.url, target: "_blank", rel: "noopener" }, it.label) : h("button", { class: "btn", type: "button", disabled: true, title: "Link coming soon" }, it.label + " (link soon)")))),
+  sort: b => { const box = h("div"), pool = h("div", { class: "chips" }), res = h("div", { class: "explain" }); let sel = null, locked = false;
+    const S = b.items.map((o, i) => ({ o, i, col: -1 })); S.forEach(s => { s.el = h("button", { class: "chip", type: "button", onclick: () => { if (locked) return; sel = s; S.forEach(x => x.el.style.outline = ""); s.el.style.outline = "3px solid var(--o)"; } }, s.o.w); });
+    const cols = b.columns.map((c, ci) => { const body = h("div", { class: "line sortcol" }); const wrap = h("div", { class: "scol", onclick: () => { if (locked || !sel) return; sel.col = ci; body.append(sel.el); sel.el.style.outline = ""; sel = null; } }, h("b", null, c), body); return wrap; });
+    pool.addEventListener("click", e => { if (locked || !sel || e.target !== pool) return; sel.col = -1; pool.append(sel.el); sel.el.style.outline = ""; sel = null; });
+    pool.append(...shuffle(S).map(s => s.el));
+    const go = h("button", { class: "btn sm", type: "button", onclick: () => { if (locked) return; locked = true; let ok = 0; S.forEach(s => { const good = s.col === s.o.c; if (good) ok++; s.el.style.outline = ""; s.el.style.borderColor = good ? "var(--ok)" : "var(--bad)"; s.el.style.background = good ? "#E5F7EC" : "#FFE9E5"; if (!good) s.el.title = "Correct: " + b.columns[s.o.c]; });
+      res.innerHTML = (ok === S.length ? "🎉 <b>Perfect!</b> " : "<b>" + ok + "/" + S.length + " correct.</b> Red words are in the wrong column. ") + (b.explain || ""); if (b.task) report(b.task, ok, S.length, "", ""); go.remove(); } }, "Check");
+    box.append(h("p", { class: "vi" }, "Bấm một từ, rồi bấm vào cột đúng (bấm vào vùng trống phía trên để đưa từ về lại)."), pool, h("div", { class: "scols" }, cols), h("div", { style: "margin-top:10px" }, go), res); return box; },
+  memory: b => { const n = b.pairs.length, cards = shuffle(b.pairs.flatMap((p, i) => [{ id: i, t: p.a }, { id: i, t: p.b }])), grid = h("div", { class: "mem" }), info = h("div", { class: "scorebar" }, h("span", null, "Pairs: 0/" + n)); let first = null, lock = false, found = 0, wrong = 0;
+    cards.forEach(c => { c.el = h("button", { class: "mc", type: "button", onclick: () => { if (lock || c.el.classList.contains("up") || c.el.classList.contains("hit")) return; c.el.classList.add("up"); c.el.textContent = c.t;
+      if (!first) { first = c; return; } if (first.id === c.id) { first.el.classList.add("hit"); c.el.classList.add("hit"); found++; first = null; info.firstChild.textContent = "Pairs: " + found + "/" + n; if (found === n) { const sc = Math.max(1, n - Math.max(0, Math.floor((wrong - n) / 2))); info.append(" 🎉 Score " + sc + "/" + n + " (" + wrong + " wrong tries)"); if (b.task) report(b.task, sc, n, "", ""); } }
+      else { wrong++; lock = true; const a = first; first = null; setTimeout(() => { a.el.classList.remove("up"); c.el.classList.remove("up"); a.el.textContent = "❓"; c.el.textContent = "❓"; lock = false; }, 800); } } }, "❓"); grid.append(c.el); });
+    return h("div", null, h("p", { class: "vi" }, "Lật hai thẻ để tìm các cặp từ – nghĩa (hoặc từ – hình). Ít lần lật sai thì điểm cao hơn!"), info, grid); },
+  speed: b => { const box = h("div"), pool = shuffle(b.items), N = pool.length, secs = b.seconds || 90; let k = 0, right = 0, left = secs, timer = null, over = false; const stage = h("div"), bar = h("div", { class: "scorebar" }, h("span", null, "⏱ " + secs + "s · Score 0/" + N));
+    const end = () => { if (over) return; over = true; clearInterval(timer); stage.innerHTML = ""; stage.append(h("div", { class: "res" }, h("h3", null, "Time! Score " + right + "/" + N), h("p", null, right >= N * .8 ? "🌟 Wow, super fast!" : right >= N * .5 ? "👍 Good job!" : "💪 Try again to beat your score."), h("button", { class: "btn", type: "button", onclick: begin }, "Play again ↻"))); if (b.task) report(b.task, right, N, "", ""); };
+    const upd = () => bar.firstChild.textContent = "⏱ " + left + "s · Score " + right + "/" + N;
+    const ask = () => { stage.innerHTML = ""; if (k >= N) return end(); const it = pool[k], opts = it.type === "tf" ? ["True", "False"] : it.options; stage.append(h("div", { class: "q" }, h("div", { class: "qt", html: it.q }), h("div", { class: "opts" }, opts.map((o, i) => h("button", { class: "opt", type: "button", onclick: e => { if (over) return; const ok = i === it.answer; e.currentTarget.classList.add(ok ? "right" : "wrong"); if (ok) right++; k++; upd(); setTimeout(ask, 350); } }, String.fromCharCode(65 + i) + ". " + o))))); };
+    function begin() { over = false; k = 0; right = 0; left = secs; pool.sort(() => Math.random() - .5); upd(); clearInterval(timer); timer = setInterval(() => { left--; upd(); if (left <= 0) end(); }, 1000); ask(); }
+    stage.append(h("button", { class: "btn", type: "button", onclick: begin }, "▶ Start (" + secs + " seconds)")); box.append(h("p", { class: "vi" }, "Trả lời thật nhanh! Mỗi câu đúng được 1 điểm."), bar, stage); return box; },
+  map: b => mapGame(b),
+  checkup: b => checkup(b)
+};
+
+/* ---------- trò chơi bản đồ ---------- */
+function mapGame(b) {
+  const PL = { rail: { x: 20, y: 10, w: 250, h: 86, e: "🚉", n: "Railway station" }, bus: { x: 360, y: 10, w: 250, h: 86, e: "🚌", n: "Bus stop" }, cinema: { x: 20, y: 150, w: 250, h: 82, e: "🎬", n: "Cinema" },
+    park: { x: 360, y: 150, w: 120, h: 82, e: "🌳", n: "Park" }, cafe: { x: 490, y: 150, w: 120, h: 82, e: "☕", n: "Café" }, temple: { x: 20, y: 270, w: 250, h: 82, e: "🛕", n: "Temple" },
+    gym: { x: 360, y: 270, w: 120, h: 82, e: "🏋️", n: "Gym" }, bank: { x: 490, y: 270, w: 120, h: 82, e: "🏦", n: "Bank" } };
+  const ST = '<rect x="0" y="0" width="632" height="402" fill="#E9EEEB"/><rect x="290" y="0" width="60" height="402" fill="#aeb8b3"/><rect x="0" y="100" width="632" height="42" fill="#aeb8b3"/><rect x="0" y="236" width="632" height="38" fill="#aeb8b3"/><rect x="0" y="358" width="632" height="40" fill="#aeb8b3"/>';
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 632 402"); svg.setAttribute("class", "map");
+  svg.innerHTML = ST + '<g font-size="13" font-weight="700" fill="#35423d"><text x="8" y="126">LE LOI STREET</text><text x="8" y="260">QUANG TRUNG STREET</text><text x="8" y="383">LE HOAN STREET</text><text transform="translate(325,60) rotate(-90)" y="0" x="-140" text-anchor="middle">LY THUONG KIET STREET</text></g>';
+  const g = {}; Object.entries(PL).forEach(([k, p]) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "g"); e.setAttribute("class", "pl");
+    e.innerHTML = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="14"/><text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 - 2}" text-anchor="middle" font-size="26">${p.e}</text><text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 + 22}" text-anchor="middle" font-size="14" font-weight="800" fill="#3B2A00">${p.n}</text>`; g[k] = e; svg.append(e); });
+  svg.insertAdjacentHTML("beforeend", '<g><circle cx="320" cy="318" r="14" fill="#D64532" stroke="#fff" stroke-width="3"/><text x="320" y="323" text-anchor="middle" font-size="14" fill="#fff">●</text><text x="320" y="345" text-anchor="middle" font-size="10" font-weight="800" fill="#D64532">You are here</text></g>');
+  const route = document.createElementNS("http://www.w3.org/2000/svg", "polyline"); route.setAttribute("fill", "none"); route.setAttribute("stroke", "#0E7C66"); route.setAttribute("stroke-width", "6"); route.setAttribute("stroke-dasharray", "10 7"); svg.append(route);
+  const box = h("div"), q = h("div", { class: "info", style: "font-size:18px;font-weight:800" }), sc = h("div", { class: "scorebar" }, h("span", null, "Score: 0/" + b.puzzles.length), h("i", null, h("b"))), fb = h("div", { class: "explain", style: "min-height:22px" });
+  let k = 0, right = 0, locked = false; const next = h("button", { class: "btn", type: "button", style: "display:none" }, "Next place →");
+  const upd = () => { sc.firstChild.textContent = "Score: " + right + "/" + b.puzzles.length; sc.querySelector("b").style.width = (100 * Math.min(k + (locked ? 1 : 0), b.puzzles.length) / b.puzzles.length) + "%"; };
+  const ask = () => { locked = false; next.style.display = "none"; route.setAttribute("points", ""); Object.values(g).forEach(e => e.setAttribute("class", "pl")); fb.textContent = "";
+    const p = b.puzzles[k]; q.innerHTML = "🧭 <span style='color:var(--mu);font-size:14px'>Place " + (k + 1) + "/" + b.puzzles.length + "</span><br>" + p.say + " <button class='btn sec sm' type='button' id='sp'>🔊</button>"; q.querySelector("#sp").onclick = () => speak(p.say); upd(); };
+  Object.entries(g).forEach(([id, e]) => e.addEventListener("click", () => { if (locked) return; locked = true; const p = b.puzzles[k], ok = id === p.to; e.setAttribute("class", "pl " + (ok ? "ok" : "no")); if (!ok) g[p.to].setAttribute("class", "pl ok");
+    if (ok) right++; route.setAttribute("points", p.route); fb.innerHTML = ok ? "✅ <b>Yes!</b> " + PL[p.to].n + "." : "❌ <b>Not quite.</b> It's the " + PL[p.to].n + " (see the green place and the route)."; upd();
+    if (k === b.puzzles.length - 1) { fb.innerHTML += "<br>🎉 <b>Finished! Score " + right + "/" + b.puzzles.length + "</b>"; if (b.task) report(b.task, right, b.puzzles.length, "", ""); next.textContent = "Play again ↻"; } next.style.display = ""; }));
+  next.onclick = () => { if (k === b.puzzles.length - 1) { k = 0; right = 0; } else k++; ask(); };
+  box.append(sc, q, svg, fb, next); ask(); return box;
+}
+
+/* ---------- Check-up (chấm khi nộp) ---------- */
+function checkup(b) {
+  const box = h("div"), items = []; let no = 0;
+  b.parts.forEach(p => { box.append(h("h3", null, p.title)); if (p.instruction) box.append(h("p", { class: "vi", html: p.instruction })); if (p.passage) box.append(h("div", { class: "info", html: p.passage }));
+    p.items.forEach(it => { no++; const x = makeItem(it, no, false); x.no = no; x.it = it; items.push(x); box.append(x.el); }); });
+  const res = h("div"), submit = h("button", { class: "btn", type: "button" }, "✅ Submit check-up");
+  submit.onclick = () => { const left = items.filter(x => !x.answered()).length; if (left && !confirm(left + " question(s) not answered. Submit anyway?")) return; let ok = 0; const wrong = [];
+    items.forEach(x => { x.show(); if (x.ok()) ok++; else wrong.push(x.no); }); submit.disabled = true;
+    const pct = Math.round(100 * ok / items.length), lvl = pct >= 85 ? "🌟 Excellent!" : pct >= 65 ? "👍 Good job!" : "💪 Keep practising — review the lesson and try again.";
+    res.innerHTML = ""; res.append(h("div", { class: "res" }, h("h3", null, "Your result: " + ok + "/" + items.length + " (" + pct + "%)"), h("p", null, lvl), wrong.length ? h("p", null, "Review questions: " + wrong.join(", ")) : null,
+      h("button", { class: "btn sec", type: "button", onclick: () => { show(cur); } }, "Try again ↻")));
+    report(b.task || "CK", ok, items.length, items.map(x => x.value() == null ? "-" : x.value()).join("|"), wrong.join(","));
+    res.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  box.append(h("div", { style: "margin-top:16px" }, submit), res); return box;
+}
+
+/* ---------- khung điều hướng ---------- */
+const stage = document.getElementById("stage"), steps = document.getElementById("steps"); let cur = 0; const seen = new Set([0]);
+document.getElementById("kicker").textContent = L.kicker; document.getElementById("htitle").textContent = L.title;
+function show(i) { cur = i; seen.add(i); const s = L.sections[i]; stage.innerHTML = "";
+  const card = h("section", { class: "card" }, h("h2", null, s.icon + " " + (i + 1) + ". " + s.title), h("div", { class: "vi" }, s.vi || ""));
+  s.blocks.forEach(b => { if (b.title && b.t !== "vocab") card.append(h("h3", null, b.title)); if (b.instruction) card.append(h("p", { class: "vi", html: b.instruction })); card.append(BLOCKS[b.t](b)); });
+  stage.append(card);
+  [...steps.children].forEach((e, k) => { e.classList.toggle("on", k === i); e.classList.toggle("done", seen.has(k) && k !== i); });
+  document.getElementById("prev").style.visibility = i === 0 ? "hidden" : ""; const nx = document.getElementById("next"); nx.style.visibility = i === L.sections.length - 1 ? "hidden" : "";
+  window.scrollTo({ top: 0, behavior: "smooth" }); try { localStorage.setItem("lesson-" + L.id, String(i)); } catch (e) {} }
+L.sections.forEach((s, i) => steps.append(h("button", { type: "button", onclick: () => show(i) }, s.icon + " " + s.short)));
+document.getElementById("prev").onclick = () => show(Math.max(0, cur - 1)); document.getElementById("next").onclick = () => show(Math.min(L.sections.length - 1, cur + 1));
+let start = 0; try { start = Math.min(L.sections.length - 1, Number(localStorage.getItem("lesson-" + L.id)) || 0); } catch (e) {}
+window.ICON = ICON; show(start);
+/* kết nối app (nếu được nhúng) */
+if (window.__bridgeEmbedded && window.__bridgePostReady) window.__bridgePostReady();
+})();
+</script>
+</body>
+</html>
