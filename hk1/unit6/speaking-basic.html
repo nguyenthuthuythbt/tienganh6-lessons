@@ -196,7 +196,7 @@ function talk() {
     h("div", { class: "card" }, h("h2", { style: "margin-bottom:4px" }, h("span", { class: "step" }, "MINDMAP"), "Light up every idea"), h("div", { class: "mu" }, "Say an idea → its bulb turns gold. ", cnt), mm, links),
 h("div", null, h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "SPEAK"), "Give your talk"), mic, tm, msg),
       h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "📝 What you said"), ta, h("div", { class: "mu" }, "Target: ≥ " + LV[level].words + " words · " + LV[level].secs + "+ seconds"),
-        h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("intro"); } }, "← Level"),
+        h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("intro"); } }, "← Level"),
           h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", Math.round(result.total) / 2, 10, text); win(); render("done"); } }, "⭐ Score my talk"))))));
   refresh();
 }

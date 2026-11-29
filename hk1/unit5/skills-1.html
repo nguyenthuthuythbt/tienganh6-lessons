@@ -110,6 +110,7 @@ textarea{max-width:none;min-height:170px}
 #toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{border-color:var(--o);color:#9a5b00}#toast img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
 .cf{position:fixed;inset:0;z-index:260;pointer-events:none;overflow:hidden}.cf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
 @media(max-width:600px){header.top{flex-wrap:wrap;padding:14px;gap:10px}header.top .av{width:64px;height:64px}header.top .ti{flex:1 1 60%}header.top h1{font-size:1.2em}header.top .tools{flex-direction:row;width:100%;justify-content:flex-start}.who{flex-basis:84px}.pairs{grid-template-columns:1fr}.zoomcard{padding:22px}.chant .cl{font-size:1.3em}}
+.tick{display:inline-flex;align-items:center;gap:10px;margin:6px 18px 6px 0;cursor:pointer;font-weight:800}.tick input{width:28px;height:28px;accent-color:#0E7C66;cursor:pointer}.modelslot{margin-top:12px}.gate{margin-top:22px;padding:14px 18px;border-radius:18px;font-weight:800;font-size:1.05em;text-align:center}.gate.no{background:#FFF1D6;color:#8a5a00;border:3px dashed #F5A800}.gate.ok{background:#E5F7EC;color:#0a6b3c;border:3px solid #35b36b}#steps button.lock{opacity:.5}#next.lockbtn{opacity:.55;filter:grayscale(.6)}
 </style>
 </head>
 <body>
@@ -238,7 +239,7 @@ function report(task, score, max, answers, wrong) {
 /* ---------- nhận điểm từ trang Speaking/Writing nhúng trong bài (cùng nguồn gốc) ---------- */
 window.addEventListener("message", e => { const m = e.data; if (e.origin !== location.origin || !m || m.ms !== "score") return;
   if (!/^[A-Z]{2,4}$/.test(String(m.task)) || !(m.score >= 0 && m.score <= m.max && m.max > 0 && m.max <= 100)) return;
-  report(m.task, Number(m.score), Number(m.max), String(m.answers || "").slice(0, 800), ""); cheer(m.score / m.max >= .6, true); toast((m.score / m.max >= .6 ? "✨ " : "💪 ") + "Score saved: " + m.score + "/" + m.max, m.score / m.max >= .6); });
+  report(m.task, Number(m.score), Number(m.max), String(m.answers || "").slice(0, 800), ""); L.sections[cur].blocks.filter(x => x.t === "link").forEach(fin); cheer(m.score / m.max >= .6, true); toast((m.score / m.max >= .6 ? "✨ " : "💪 ") + "Score saved: " + m.score + "/" + m.max, m.score / m.max >= .6); });
 
 /* ---------- hình minh hoạ chỉ đường (SVG tự vẽ) ---------- */
 const ROAD = "#9aa5a0", ARROW = "#0E7C66";
@@ -305,7 +306,7 @@ function makeItem(it, no, live, onDone) {
 /* ---------- các khối nội dung ---------- */
 const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m && m[1]; };
 const BLOCKS = {
-  html: b => h("div", { html: b.html }),
+  html: b => b.lock ? h("div", { class: "modelslot gate no", "data-lock": "1", html: "🔒 <b>Bài mẫu đang khoá.</b> Em hãy tự viết/nói trước và bấm chấm điểm, bài mẫu sẽ mở sau.<br><span class='vi'>Model locked: write or speak first, get your score, then it opens.</span>" }) : h("div", { html: b.html }),
   audio: b => h("div", { class: "info t" }, h("div", { html: b.caption || "" }), h("audio", { controls: true, preload: "none", src: A(b.src), style: "width:100%;margin-top:8px" })),
   video: b => { if (b.src) { let slow = false; const v = h("video", { controls: true, playsinline: true, preload: "metadata", src: A(b.src), style: "width:100%;border-radius:22px;border:4px solid var(--gold);background:#000" });
       const sl = h("button", { class: "btn sec sm", type: "button", onclick: () => { slow = !slow; v.playbackRate = slow ? .5 : 1; sl.textContent = "🐢 Slow: " + (slow ? "on" : "off"); } }, "🐢 Slow: off");
@@ -344,24 +345,24 @@ const BLOCKS = {
     const Ls = b.pairs.map((p, i) => ({ i, html: String(p.a).replace(/^@icon:(\w+)$/, (m, k) => ICON[k]) })), Rs = shuffle(b.pairs.map((p, i) => ({ i, t: p.b })));
     const lb = Ls.map(o => { const e = h("button", { class: "opt", type: "button", onclick: () => { if (e.classList.contains("done")) return; selL = o; lb.forEach(x => x.classList.remove("sel")); e.classList.add("sel"); SFX.pop(); } }); e.innerHTML = o.html; return e; });
     const rb = Rs.map(o => { const e = h("button", { class: "opt", type: "button", onclick: () => { if (!selL || e.classList.contains("done")) return; tries++;
-        if (selL.i === o.i) { e.classList.add("done"); lb[selL.i].classList.add("done"); lb[selL.i].classList.remove("sel"); done++; selL = null; if (done === b.pairs.length) { sc.textContent = "🎉 All matched! (" + tries + " tries)"; winFx("All matched! " + pick1(OKS)); } else cheer(true); }
+        if (selL.i === o.i) { e.classList.add("done"); lb[selL.i].classList.add("done"); lb[selL.i].classList.remove("sel"); done++; selL = null; if (done === b.pairs.length) { fin(b); sc.textContent = "🎉 All matched! (" + tries + " tries)"; winFx("All matched! " + pick1(OKS)); } else cheer(true); }
         else { e.classList.add("wrong"); cheer(false, true); setTimeout(() => e.classList.remove("wrong"), 500); } } }, o.t); return e; });
     box.append(h("div", { class: "pairs" }, h("div", { class: "col" }, lb), h("div", { class: "col" }, rb)), sc); return box; },
   pick: b => { const box = h("div"), chosen = new Set(), res = h("div", { class: "explain" }); const btns = b.options.map((o, i) => h("button", { class: "opt", type: "button", onclick: e => { if (e.currentTarget.disabled) return; chosen.has(i) ? chosen.delete(i) : chosen.add(i); e.currentTarget.classList.toggle("sel"); SFX.pop(); } }, o.t));
-    const go = h("button", { class: "btn sm", type: "button", onclick: () => { let ok = true; btns.forEach((x, i) => { x.disabled = true; const want = !!b.options[i].c, got = chosen.has(i); if (want) x.classList.add("right"); else if (got) x.classList.add("wrong"); if (want !== got) ok = false; }); go.remove(); res.innerHTML = ok ? "✅ <b>Great!</b> " + (b.explain || "") : "❌ <b>Check the green answers.</b> " + (b.explain || ""); cheer(ok); } }, "Check");
+    const go = h("button", { class: "btn sm", type: "button", onclick: () => { let ok = true; btns.forEach((x, i) => { x.disabled = true; const want = !!b.options[i].c, got = chosen.has(i); if (want) x.classList.add("right"); else if (got) x.classList.add("wrong"); if (want !== got) ok = false; }); go.remove(); res.innerHTML = ok ? "✅ <b>Great!</b> " + (b.explain || "") : "❌ <b>Check the green answers.</b> " + (b.explain || ""); cheer(ok); fin(b); } }, "Check");
     box.append(h("div", { class: "opts" }, btns), h("div", { style: "margin-top:10px" }, go), res); return box; },
   order: b => { let cur = shuffle(b.items.map((t, i) => ({ t, i }))); const list = h("div", { class: "ol" }), res = h("div", { class: "explain" }); const draw = () => { list.innerHTML = ""; cur.forEach((o, k) => list.append(h("div", { class: "it" }, h("span", null, o.t),
       h("button", { class: "btn sec sm", type: "button", onclick: () => { if (k > 0) { [cur[k - 1], cur[k]] = [cur[k], cur[k - 1]]; SFX.pop(); draw(); } } }, "↑"), h("button", { class: "btn sec sm", type: "button", onclick: () => { if (k < cur.length - 1) { [cur[k + 1], cur[k]] = [cur[k], cur[k + 1]]; SFX.pop(); draw(); } } }, "↓")))); }; draw();
-    const go = h("button", { class: "btn sm", type: "button", onclick: () => { const ok = cur.every((o, k) => o.i === k); res.innerHTML = ok ? "✅ <b>Perfect order!</b> " + (b.explain || "") : "❌ <b>Not yet.</b> Move the lines with ↑ ↓ and check again."; cheer(ok); } }, "Check order");
+    const go = h("button", { class: "btn sm", type: "button", onclick: () => { const ok = cur.every((o, k) => o.i === k); res.innerHTML = ok ? "✅ <b>Perfect order!</b> " + (b.explain || "") : "❌ <b>Not yet.</b> Move the lines with ↑ ↓ and check again."; if (ok) fin(b); cheer(ok); } }, "Check order");
     return h("div", null, list, go, res); },
   quiz: b => { const box = h("div"), sc = h("div", { class: "scorebar" }, h("span", null, "Score: 0/" + b.items.length), h("i", null, h("b"))); let right = 0, done = 0; const upd = () => { sc.firstChild.textContent = "Score: " + right + "/" + b.items.length; sc.querySelector("b").style.width = (100 * done / b.items.length) + "%"; };
-    const items = b.items.map((it, i) => makeItem(it, i + 1, true, ok => { done++; if (ok) right++; upd(); if (done === b.items.length) { sc.append(" 🎉"); if (b.items.length > 3) setTimeout(() => winFx(right === b.items.length ? "Perfect score! You're a star!" : "Well done! You finished!"), 900); if (b.task) report(b.task, right, b.items.length, "", ""); } }));
+    const items = b.items.map((it, i) => makeItem(it, i + 1, true, ok => { done++; if (ok) right++; upd(); if (done === b.items.length) { fin(b); sc.append(" 🎉"); if (b.items.length > 3) setTimeout(() => winFx(right === b.items.length ? "Perfect score! You're a star!" : "Well done! You finished!"), 900); if (b.task) report(b.task, right, b.items.length, "", ""); } }));
     box.append(sc, ...items.map(x => x.el)); return box; },
-  words: b => { const box = h("div"); b.items.forEach((it, i) => box.append(makeItem(Object.assign({ type: "words" }, it), i + 1, true).el)); return box; },
+  words: b => { const box = h("div"); let wd = 0; b.items.forEach((it, i) => box.append(makeItem(Object.assign({ type: "words" }, it), i + 1, true, () => { if (++wd === b.items.length) fin(b); }).el)); return box; },
   write: b => { const ta = h("textarea", { placeholder: b.placeholder || "Write here…" }), fb = h("div", { class: "explain" }), mdl = h("div", { class: "info", style: "display:none", html: "<b>Model answer:</b><br>" + b.model });
     const wc = h("div", { class: "vi" }, "0 words"); ta.addEventListener("input", () => wc.textContent = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) + " words");
-    const chk = h("button", { class: "btn sm", type: "button", onclick: () => { const t = norm(ta.value); const hits = b.keywords.filter(k => t.includes(norm(k.k))).length; fb.innerHTML = "<b>Self-check:</b><br>" + b.keywords.map(k => (t.includes(norm(k.k)) ? "✅ " : "⬜ ") + k.label).join("<br>"); cheer(hits === b.keywords.length); } }, "Check my writing");
-    const sh = h("button", { class: "btn sec sm", type: "button", onclick: () => mdl.style.display = "" }, "Show model answer");
+    let checked = false; const chk = h("button", { class: "btn sm", type: "button", onclick: () => { const t = norm(ta.value); if (t.split(/\s+/).filter(Boolean).length < 6) { fb.innerHTML = "✏️ Viết ít nhất một câu rồi mới bấm Check nhé! · Write at least one sentence first."; return; } checked = true; sh.disabled = false; sh.textContent = "📖 Show model answer"; const hits = b.keywords.filter(k => t.includes(norm(k.k))).length; fb.innerHTML = "<b>Self-check:</b><br>" + b.keywords.map(k => (t.includes(norm(k.k)) ? "✅ " : "⬜ ") + k.label).join("<br>"); if (hits >= Math.ceil(b.keywords.length / 2)) fin(b); else fb.innerHTML += "<br>✏️ Viết thêm ý nữa nhé! · Add more ideas."; cheer(hits === b.keywords.length); } }, "Check my writing");
+    const sh = h("button", { class: "btn sec sm", type: "button", disabled: true, title: "Check my writing first", onclick: () => { if (checked) { mdl.style.display = ""; SFX.pop(); } } }, "🔒 Show model answer");
     return h("div", null, ta, wc, h("div", { style: "display:flex;gap:12px;margin:10px 0;flex-wrap:wrap" }, chk, sh), fb, mdl); },
   link: b => { const box = h("div", { class: "info t" }, h("div", { html: b.text || "" }));
     b.items.forEach(it => { const row = h("div", { style: "margin-top:12px" }); if (!it.url) { row.append(h("button", { class: "btn", type: "button", disabled: true, title: "Link coming soon" }, it.label + " (link soon)")); box.append(row); return; }
@@ -376,15 +377,15 @@ const BLOCKS = {
     pool.addEventListener("click", e => { if (locked || !sel || e.target !== pool) return; place(sel, pool); });
     pool.append(...shuffle(S).map(s => s.el));
     const go = h("button", { class: "btn sm", type: "button", onclick: () => { if (locked) return; locked = true; let ok = 0; S.forEach(s => { const good = s.col === s.o.c; if (good) ok++; s.el.style.outline = ""; s.el.style.borderColor = good ? "var(--ok)" : "var(--bad)"; s.el.style.background = good ? "#E5F7EC" : "#FFE9E5"; if (!good) s.el.title = "Correct: " + b.columns[s.o.c]; });
-      res.innerHTML = (ok === S.length ? "🎉 <b>Perfect!</b> " : "<b>" + ok + "/" + S.length + " correct.</b> Red words are in the wrong column. ") + (b.explain || ""); if (b.task) report(b.task, ok, S.length, "", ""); go.remove(); if (ok === S.length) winFx("Perfect! Well done!"); else cheer(false); } }, "Check");
+      res.innerHTML = (ok === S.length ? "🎉 <b>Perfect!</b> " : "<b>" + ok + "/" + S.length + " correct.</b> Red words are in the wrong column. ") + (b.explain || ""); fin(b); if (b.task) report(b.task, ok, S.length, "", ""); go.remove(); if (ok === S.length) winFx("Perfect! Well done!"); else cheer(false); } }, "Check");
     box.append(h("p", { class: "vi" }, "👆 Kéo thả từng từ vào cột đúng (hoặc bấm một từ rồi bấm vào cột). Kéo ra vùng phía trên để đưa từ về lại."), pool, h("div", { class: "scols" }, cols), h("div", { style: "margin-top:14px" }, go), res); return box; },
   memory: b => { const n = b.pairs.length, cards = shuffle(b.pairs.flatMap((p, i) => [{ id: i, t: p.a }, { id: i, t: p.b }])), grid = h("div", { class: "mem" }), info = h("div", { class: "scorebar" }, h("span", null, "Pairs: 0/" + n)); let first = null, lock = false, found = 0, wrong = 0;
     cards.forEach(c => { c.el = h("button", { class: "mc", type: "button", onclick: () => { if (lock || c.el.classList.contains("up") || c.el.classList.contains("hit")) return; c.el.classList.add("up"); c.el.textContent = c.t; SFX.pop();
-      if (!first) { first = c; return; } if (first.id === c.id) { first.el.classList.add("hit"); c.el.classList.add("hit"); found++; first = null; info.firstChild.textContent = "Pairs: " + found + "/" + n; if (found === n) { const sc = Math.max(1, n - Math.max(0, Math.floor((wrong - n) / 2))); info.append(" 🎉 Score " + sc + "/" + n + " (" + wrong + " wrong tries)"); winFx("All pairs found! " + pick1(OKS)); if (b.task) report(b.task, sc, n, "", ""); } else cheer(true); }
+      if (!first) { first = c; return; } if (first.id === c.id) { first.el.classList.add("hit"); c.el.classList.add("hit"); found++; first = null; info.firstChild.textContent = "Pairs: " + found + "/" + n; if (found === n) { fin(b); const sc = Math.max(1, n - Math.max(0, Math.floor((wrong - n) / 2))); info.append(" 🎉 Score " + sc + "/" + n + " (" + wrong + " wrong tries)"); winFx("All pairs found! " + pick1(OKS)); if (b.task) report(b.task, sc, n, "", ""); } else cheer(true); }
       else { wrong++; lock = true; cheer(false, true); const a = first; first = null; setTimeout(() => { a.el.classList.remove("up"); c.el.classList.remove("up"); a.el.textContent = "❓"; c.el.textContent = "❓"; lock = false; }, 800); } } }, "❓"); grid.append(c.el); });
     return h("div", null, h("p", { class: "vi" }, "Lật hai thẻ để tìm các cặp từ – nghĩa (hoặc từ – hình). Ít lần lật sai thì điểm cao hơn!"), info, grid); },
   speed: b => { const box = h("div"), pool = shuffle(b.items), N = pool.length, secs = b.seconds || 90; let k = 0, right = 0, left = secs, timer = null, over = false; const stage = h("div"), bar = h("div", { class: "scorebar" }, h("span", null, "⏱ " + secs + "s · Score 0/" + N));
-    const end = () => { if (over) return; over = true; clearInterval(timer); stage.innerHTML = ""; stage.append(h("div", { class: "res" }, h("img", { src: OHMIN, alt: "" }), h("h3", null, "Time! Score " + right + "/" + N), h("p", null, right >= N * .8 ? "🌟 Wow, super fast!" : right >= N * .5 ? "👍 Good job!" : "💪 Try again to beat your score."), h("button", { class: "btn", type: "button", onclick: begin }, "Play again ↻"))); if (right >= N * .5) winFx(right >= N * .8 ? "Wow, super fast!" : "Good job!"); else SFX.no(); if (b.task) report(b.task, right, N, "", ""); };
+    const end = () => { if (over) return; over = true; clearInterval(timer); stage.innerHTML = ""; stage.append(h("div", { class: "res" }, h("img", { src: OHMIN, alt: "" }), h("h3", null, "Time! Score " + right + "/" + N), h("p", null, right >= N * .8 ? "🌟 Wow, super fast!" : right >= N * .5 ? "👍 Good job!" : "💪 Try again to beat your score."), h("button", { class: "btn", type: "button", onclick: begin }, "Play again ↻"))); fin(b); if (right >= N * .5) winFx(right >= N * .8 ? "Wow, super fast!" : "Good job!"); else SFX.no(); if (b.task) report(b.task, right, N, "", ""); };
     const upd = () => bar.firstChild.textContent = "⏱ " + left + "s · Score " + right + "/" + N;
     const ask = () => { stage.innerHTML = ""; if (k >= N) return end(); const it = pool[k], opts = it.type === "tf" ? ["True", "False"] : it.options; stage.append(h("div", { class: "q" }, h("div", { class: "qt", html: it.q }), h("div", { class: "opts" }, opts.map((o, i) => h("button", { class: "opt", type: "button", onclick: e => { if (over) return; const ok = i === it.answer; e.currentTarget.classList.add(ok ? "right" : "wrong"); cheer(ok, true); if (ok) right++; k++; upd(); setTimeout(ask, 350); } }, h("span", { class: "bd" }, String.fromCharCode(65 + i)), h("span", null, o)))))); };
     function begin() { over = false; k = 0; right = 0; left = secs; pool.sort(() => Math.random() - .5); upd(); clearInterval(timer); timer = setInterval(() => { left--; upd(); if (left <= 0) end(); }, 1000); ask(); }
@@ -412,7 +413,7 @@ function mapGame(b) {
     const p = b.puzzles[k]; q.innerHTML = "🧭 <span style='color:var(--mu);font-size:.7em'>Place " + (k + 1) + "/" + b.puzzles.length + "</span><br>" + p.say + " <button class='btn sec sm' type='button' id='sp'>🔊</button>"; q.querySelector("#sp").onclick = () => speak(p.say); upd(); };
   Object.entries(g).forEach(([id, e]) => e.addEventListener("click", () => { if (locked) return; locked = true; const p = b.puzzles[k], ok = id === p.to; e.setAttribute("class", "pl " + (ok ? "ok" : "no")); if (!ok) g[p.to].setAttribute("class", "pl ok");
     if (ok) right++; route.setAttribute("points", p.route); fb.innerHTML = ok ? "✅ <b>Yes!</b> " + PL[p.to].n + "." : "❌ <b>Not quite.</b> It's the " + PL[p.to].n + " (see the green place and the route)."; upd(); cheer(ok);
-    if (k === b.puzzles.length - 1) { fb.innerHTML += "<br>🎉 <b>Finished! Score " + right + "/" + b.puzzles.length + "</b>"; if (b.task) report(b.task, right, b.puzzles.length, "", ""); next.textContent = "Play again ↻"; setTimeout(() => winFx(right === b.puzzles.length ? "Perfect score!" : "Well done! You finished!"), 900); } next.style.display = ""; }));
+    if (k === b.puzzles.length - 1) { fin(b); fb.innerHTML += "<br>🎉 <b>Finished! Score " + right + "/" + b.puzzles.length + "</b>"; if (b.task) report(b.task, right, b.puzzles.length, "", ""); next.textContent = "Play again ↻"; setTimeout(() => winFx(right === b.puzzles.length ? "Perfect score!" : "Well done! You finished!"), 900); } next.style.display = ""; }));
   next.onclick = () => { if (k === b.puzzles.length - 1) { k = 0; right = 0; } else k++; ask(); };
   box.append(sc, q, svg, fb, next); ask(); return box;
 }
@@ -435,22 +436,42 @@ function checkup(b) {
   box.append(h("div", { style: "margin-top:18px" }, submit), res); return box;
 }
 
+/* ---------- khoá từng phần: làm xong bài tập mới sang phần sau ---------- */
+const GATE_OFF = /[?&]open=1/.test(location.search);   // chỉ để cô xem nhanh
+const GATED = ["match", "pick", "order", "quiz", "words", "write", "sort", "memory", "speed", "map", "link"];
+const DONE = new Set(); try { JSON.parse(localStorage.getItem("lesson-done-" + L.id) || "[]").forEach(k => DONE.add(k)); } catch (e) {}
+const bkey = b => { const si = L.sections.findIndex(s => s.blocks.includes(b)); return si + "." + L.sections[si].blocks.indexOf(b); };
+const need = s => s.blocks.filter(b => GATED.includes(b.t) && !(b.t === "link" && !b.items.some(i => i.url)));
+const secLeft = i => need(L.sections[i]).filter(b => !DONE.has(bkey(b))).length;
+const maxOpen = () => { if (GATE_OFF) return L.sections.length - 1; let k = 0; while (k < L.sections.length - 1 && secLeft(k) === 0) k++; return k; };
+function fin(b) { const k = bkey(b); if (DONE.has(k)) return; DONE.add(k); try { localStorage.setItem("lesson-done-" + L.id, JSON.stringify([...DONE])); } catch (e) {} refreshGate(); }
+function refreshGate() { const mo = maxOpen(), n = secLeft(cur), last = cur === L.sections.length - 1;
+  [...steps.children].forEach((e, k) => { e.classList.toggle("lock", k > mo); const t = e.textContent.replace(/^🔒 /, ""); e.textContent = k > mo ? "🔒 " + t : t; });
+  const nx = document.getElementById("next"); nx.classList.toggle("lockbtn", n > 0 && !GATE_OFF); const g = document.getElementById("gate");
+  if (g) { if (!need(L.sections[cur]).length || GATE_OFF) g.style.display = "none"; else { g.style.display = ""; g.className = "gate " + (n ? "no" : "ok"); g.innerHTML = n ? "🔒 Làm xong các bài tập trong phần này để sang phần tiếp theo (còn " + n + " bài)<br><span class='vi'>Finish all tasks here to unlock the next part · " + n + " left</span>" : (last ? "✅ Well done!" : "✅ Well done! Bấm <b>Next →</b> để đi tiếp."); } } }
+function go(i) { if (i > maxOpen()) { SFX.no(); toast("🔒 Làm xong bài tập của phần này trước nhé! · Finish the tasks first!", false); const g = document.getElementById("gate"); if (g) { g.scrollIntoView({ behavior: "smooth", block: "center" }); g.animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], { duration: 300 }); } return; } SFX.pop(); show(i); }
+
 /* ---------- khung điều hướng ---------- */
 const stage = document.getElementById("stage"), steps = document.getElementById("steps"), prog = document.getElementById("prog"); let cur = 0; const seen = new Set([0]);
 document.getElementById("kicker").textContent = L.kicker; document.getElementById("htitle").textContent = L.title;
 function show(i) { cur = i; const before = seen.size; seen.add(i); if (LEARN && seen.size > before) { const ns = L.sections.filter(x => !x.blocks.some(b => b.t === "checkup")), v = [...seen].filter(k => ns.includes(L.sections[k])).length; report("ST", Math.round(v / ns.length * 200) / 10, 20, "", ""); } const s = L.sections[i]; stage.innerHTML = "";
   const card = h("section", { class: "card sec-" + String(s.short || "").toLowerCase().replace(/[^a-z]/g, "") }, h("h2", null, s.icon + " " + (i + 1) + ". " + s.title), h("div", { class: "vi" }, s.vi || ""));
   s.blocks.forEach(b => { if (b.title && b.t !== "vocab" && b.t !== "video") card.append(h("h3", null, b.title)); if (b.instruction) card.append(h("p", { class: "vi", html: b.instruction })); card.append(BLOCKS[b.t](b)); });
+  const wdone = L.sections.some(x => x.blocks.some(y => (y.t === "write" || y.t === "link") && DONE.has(bkey(y))));
+  if (wdone || GATE_OFF) { let mi = 0; card.querySelectorAll(".modelslot").forEach(el => { const lb = s.blocks.filter(y => y.lock)[mi++]; if (lb) { el.className = ""; el.innerHTML = lb.html; el.querySelectorAll(".info[data-read]"); } }); }
+  card.querySelectorAll("p").forEach((p, pi) => { if (!p.innerHTML.includes("☐")) return; const key = "lesson-tick-" + L.id + "-" + i + "-" + pi; let on = []; try { on = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    const parts = p.innerHTML.split("☐"); p.innerHTML = parts[0] + parts.slice(1).map((x, k) => '<label class="tick"><input type="checkbox" data-k="' + k + '"' + (on.includes(k) ? " checked" : "") + "><span>" + x.replace(/(&nbsp;|\s)+$/g, "") + "</span></label>").join(" ");
+    p.querySelectorAll("input").forEach(c => c.addEventListener("change", () => { const arr = [...p.querySelectorAll("input")].filter(z => z.checked).map(z => Number(z.dataset.k)); try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {} if (c.checked) { SFX.ok(); cheer(true, true); } })); });
   makeSpeakable(card, s.title);
   card.querySelectorAll(".warm").forEach(w => { w.innerHTML = w.textContent.trim().split(/\s+/).map(x => '<span class="zm">' + x + "</span>").join(" "); });
-  stage.append(card);
+  card.append(h("div", { id: "gate", class: "gate" })); stage.append(card);
   [...steps.children].forEach((e, k) => { e.classList.toggle("on", k === i); e.classList.toggle("done", seen.has(k) && k !== i); });
   prog.style.width = Math.round(100 * seen.size / L.sections.length) + "%";
   document.getElementById("prev").style.visibility = i === 0 ? "hidden" : ""; const nx = document.getElementById("next"); nx.style.visibility = i === L.sections.length - 1 ? "hidden" : "";
-  window.scrollTo({ top: 0, behavior: "smooth" }); try { localStorage.setItem("lesson-" + L.id, String(i)); } catch (e) {} }
-L.sections.forEach((s, i) => steps.append(h("button", { type: "button", onclick: () => { SFX.pop(); show(i); } }, s.icon + " " + s.short)));
-document.getElementById("prev").onclick = () => { SFX.pop(); show(Math.max(0, cur - 1)); }; document.getElementById("next").onclick = () => { SFX.pop(); show(Math.min(L.sections.length - 1, cur + 1)); };
-let start = 0; try { start = Math.min(L.sections.length - 1, Number(localStorage.getItem("lesson-" + L.id)) || 0); } catch (e) {}
+  refreshGate(); window.scrollTo({ top: 0, behavior: "smooth" }); try { localStorage.setItem("lesson-" + L.id, String(i)); } catch (e) {} }
+L.sections.forEach((s, i) => steps.append(h("button", { type: "button", onclick: () => go(i) }, s.icon + " " + s.short)));
+document.getElementById("prev").onclick = () => { SFX.pop(); show(Math.max(0, cur - 1)); }; document.getElementById("next").onclick = () => go(Math.min(L.sections.length - 1, cur + 1));
+let start = 0; try { start = Math.min(L.sections.length - 1, Number(localStorage.getItem("lesson-" + L.id)) || 0); } catch (e) {} start = Math.min(start, maxOpen());
 window.ICON = ICON; show(start);
 /* kết nối app (nếu được nhúng) */
 if (window.__bridgeEmbedded && window.__bridgePostReady) window.__bridgePostReady();
