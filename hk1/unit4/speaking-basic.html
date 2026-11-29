@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speaking Quest · Unit 4 · My Neighbourhood (Basic)</title>
+<title>Speaking Quest · Unit 4 · My Neighbourhood</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04201a;--bg2:#0a3a30;--card:rgba(10,48,40,.82);--gold:#FFD873;--amber:#F6C35E;--mint:#7EE6C4;--coral:#FF7F66;--sky:#5BB0FF;--ink:#EAF8F2;--mu:#A9CFC2;--line:rgba(255,216,115,.45);--ok:#46E08B;--bad:#FF6B6B}
@@ -14,7 +14,7 @@ header.top{display:flex;align-items:center;gap:14px;padding:12px 18px;background
 .logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(#FFE27A,#F5A800);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 0 #A56E00}
 header h1{margin:0;font-size:1.15em;color:var(--gold);line-height:1.1}header small{color:var(--mu);font-size:.65em;font-weight:600}header .sp{flex:1}
 .ib{border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold);border-radius:12px;padding:6px 12px;font:inherit;cursor:pointer}
-main{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 70px}
 .card{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:20px 22px;margin-bottom:16px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
 .step{display:inline-block;background:linear-gradient(#FFE27A,#F5A800);color:#3B2A00;border-radius:10px;padding:1px 12px;font-weight:800;font-size:.7em;margin-right:8px;letter-spacing:.04em}
 h2{margin:0 0 6px;color:var(--gold);font-size:1.45em}h3{color:var(--mint);margin:14px 0 6px;font-size:1.1em}
@@ -41,24 +41,24 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:1em;color:#fff;backg
 .tip{background:rgba(255,216,115,.1);border-left:6px solid var(--amber);border-radius:12px;padding:6px 14px;margin:6px 0;font-size:.9em}.tip.good{border-color:var(--ok);background:rgba(70,224,139,.1)}
 .status{font-size:.75em;color:var(--mu);margin:0 0 10px 4px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#0a5d41;border:4px solid var(--ok);border-radius:999px;padding:8px 24px;font-weight:800;transition:all .3s;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
-.stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(260px,4fr);gap:16px;align-items:start}
-.mm{position:relative;height:700px;margin-top:10px;border-radius:22px;background:radial-gradient(circle at 50% 46%,rgba(255,216,115,.12),transparent 60%)}
+.stage{display:grid;grid-template-columns:minmax(0,8fr) minmax(280px,4fr);gap:16px;align-items:start}.stage>div:first-child{position:sticky;top:78px}
+.mm{position:relative;height:max(720px,calc(100vh - 130px));margin-top:10px;border-radius:22px;background:radial-gradient(circle at 50% 46%,rgba(255,216,115,.12),transparent 60%)}
 .mm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm line{stroke:rgba(255,216,115,.4);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}.mm line.on{stroke:#FFD23F;stroke-dasharray:none;filter:drop-shadow(0 0 6px #FFD23F)}
-.center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.58em;line-height:1.1;color:#3B2A00;background:radial-gradient(circle at 35% 30%,#FFE98A,#F5A800);box-shadow:0 0 0 6px rgba(255,216,115,.25),0 8px 20px rgba(0,0,0,.4)}.center span{font-size:2em}
-.br{position:absolute;transform:translate(-50%,-50%);width:35%;border:3px solid var(--line);border-radius:20px;background:rgba(2,24,19,.85);padding:8px 10px;transition:all .3s}
+.center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.72em;line-height:1.1;color:#3B2A00;background:radial-gradient(circle at 35% 30%,#FFE98A,#F5A800);box-shadow:0 0 0 6px rgba(255,216,115,.25),0 8px 20px rgba(0,0,0,.4)}.center span{font-size:2em}
+.br{position:absolute;transform:translate(-50%,-50%);width:40%;border:3px solid var(--line);border-radius:20px;background:rgba(2,24,19,.85);padding:8px 10px;transition:all .3s}
 .br.on{border-color:#FFD23F;background:linear-gradient(135deg,rgba(255,210,63,.22),rgba(2,24,19,.9));box-shadow:0 0 24px 4px rgba(255,210,63,.45)}
-.brh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.85em;color:var(--mint)}.br.on .brh{color:#FFE98A}
+.brh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1em;color:var(--mint)}.br.on .brh{color:#FFE98A}
 .bulb{font-size:1.5em;filter:grayscale(1) brightness(.55);transition:all .3s}.on>.brh .bulb,.sub.on .bulb{filter:none;text-shadow:0 0 14px #FFD23F;animation:pop .5s}@keyframes pop{50%{transform:scale(1.5)}}
-.hint{font-size:.62em;color:var(--mu);margin:2px 0 4px}.br.on .hint{color:#fff2b8}
-.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sub{display:inline-flex;align-items:center;gap:4px;border:2px solid rgba(255,255,255,.22);border-radius:999px;padding:1px 10px;font-size:.62em;color:var(--mu);background:rgba(255,255,255,.05);transition:all .3s}.sub .bulb{font-size:1.2em}
+.hint{font-size:.82em;color:var(--mu);margin:2px 0 4px}.br.on .hint{color:#fff2b8}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sub{display:inline-flex;align-items:center;gap:4px;border:2px solid rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;font-size:.8em;color:var(--mu);background:rgba(255,255,255,.05);transition:all .3s}.sub .bulb{font-size:1.2em}
 .sub.on{border-color:#FFD23F;color:#3B2A00;background:radial-gradient(#FFF2A8,#FFD23F);box-shadow:0 0 14px 2px rgba(255,210,63,.7);font-weight:800}
-.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.links .sub{font-size:.75em}
+.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.links .sub{font-size:.9em}
 .count{font-weight:800;color:var(--gold)}
 @media(max-width:700px){.hero,.cols,.stage{grid-template-columns:1fr}.stage>div:nth-child(2){order:-1}.mm{height:auto;display:grid;gap:10px;background:none}.mm svg,.center{display:none}.br{position:static;transform:none;width:auto}.crit{grid-template-columns:110px 1fr 50px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="logo">🎤</div><div><h1>Speaking Quest · Basic</h1><small>Grade 6 · Unit 4 · My Neighbourhood · SGK Skills 1</small></div><div class="sp"></div><button class="ib" id="snd" type="button">🔊</button></header>
+<header class="top"><div class="logo">🎤</div><div><h1>Speaking Quest</h1><small>Grade 6 · Unit 4 · My Neighbourhood · SGK Skills 1</small></div><div class="sp"></div><button class="ib" id="snd" type="button">🔊</button></header>
 <main>
   <p class="status" id="status">ℹ️ Practice mode: your score is shown here.</p>
   <div id="view"></div>
@@ -86,11 +86,12 @@ function sendScore(task, score, max, answers) {
   statusEl.textContent = "✅ Score " + score + "/" + max + " saved for this lesson."; }
 
 /* ---------- nội dung (SGK Unit 4 – Skills 1: Speaking) ---------- */
-const LV = { A1: { name: "Starter", words: 35, secs: 25, help: true, note: "Nói theo mẫu câu. Mục tiêu ≥ 35 từ, ~25 giây." }, A2: { name: "Elementary", words: 60, secs: 40, help: false, note: "Tự nói theo ý chính. Mục tiêu ≥ 60 từ, ~40 giây." } };
+const LV = { A2: { name: "Elementary", words: 60, secs: 40, help: true, note: "Có gợi ý câu. Mục tiêu ≥ 60 từ, ~40 giây." }, B1: { name: "Intermediate", words: 75, secs: 45, help: false, note: "Tự nói theo ý chính. Mục tiêu ≥ 75 từ, ~45 giây." }, B2: { name: "Upper-Inter.", words: 90, secs: 50, help: false, note: "Nói trôi chảy, nhiều ý. Mục tiêu ≥ 90 từ, ~50 giây." } };
+const GRADE = parseInt(new URLSearchParams(location.search).get("g") || "6", 10);
 const LIKES = ["beautiful parks", "sandy beaches", "fine weather", "friendly people", "good food", "shops and markets", "peaceful streets"];
 const DISL = ["modern buildings and offices", "busy streets", "crowded streets", "heavy traffic", "dirty air", "noisy streets", "schools far away"];
 const MODEL = "Hello, my name is Mai. I live in the suburbs of Da Nang City. There are many things I like about my neighbourhood. It has beautiful parks and sandy beaches, and the weather is fine. The people are friendly and the food is good. However, there are two things I dislike about it. There are many modern buildings, and the streets are busy and crowded. Overall, I like my neighbourhood because it is convenient and friendly. Thank you for listening.";
-let level = "A1", likes = [], dislikes = [], result = null;
+let level = GRADE >= 8 ? "B1" : "A2", likes = [], dislikes = [], result = null;
 
 /* ---------- chấm điểm ngay trên máy (không cần máy chủ) ---------- */
 const UNITW = ["neighbourhood", "suburb", "suburbs", "square", "gallery", "cathedral", "temple", "station", "cinema", "bank", "museum", "market", "park", "beach", "beaches", "traffic", "street", "streets", "road", "building", "buildings", "noisy", "quiet", "crowded", "peaceful", "busy", "modern", "boring", "beautiful", "convenient", "expensive", "cheap", "narrow", "wide", "clean", "friendly", "helpful", "weather", "shops", "restaurants", "air", "outdoor"];
@@ -122,7 +123,7 @@ window.__ms = { scoreTalk };
 
 /* ---------- mindmap: ý nào nói được thì bóng đèn sáng vàng ---------- */
 const MM = [
-  { id: "who", pos: [20, 15], title: "👋 Who & where", hint: "Hello, my name is … I live in …", re: /\bi live (in|at|near)\b|\bmy neighbourhood is (in|near)\b|\bi come from\b/, subs: [] },
+  { id: "who", pos: [20, 15], title: "👋 My name", hint: "Hello, my name is …", re: /\b(my name is|my name's|i am|i'm|this is)\b|\b(hello|hi)\b/, subs: [{ id: "where", t: "where I live", re: /\bi live (in|at|near)\b|\bmy neighbourhood is (in|near)\b|\bi come from\b/ }] },
   { id: "place", pos: [80, 15], title: "🏞️ My neighbourhood", hint: "There are … It has … It is …", re: /\b(there (is|are)|it has|my neighbourhood is)\b/, subs: [
     { id: "places", t: "places", re: /\b(park|beach|beaches|market|shops?|restaurants?|cinema|temple|square|cathedral|bank|museum|school|houses?)\b/ },
     { id: "adj", t: "describe it", re: /\b(quiet|noisy|crowded|peaceful|busy|modern|beautiful|convenient|friendly|clean|wide|narrow|boring)\b/ }] },
