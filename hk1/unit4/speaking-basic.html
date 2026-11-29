@@ -41,7 +41,20 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:1em;color:#fff;backg
 .tip{background:rgba(255,216,115,.1);border-left:6px solid var(--amber);border-radius:12px;padding:6px 14px;margin:6px 0;font-size:.9em}.tip.good{border-color:var(--ok);background:rgba(70,224,139,.1)}
 .status{font-size:.75em;color:var(--mu);margin:0 0 10px 4px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#0a5d41;border:4px solid var(--ok);border-radius:999px;padding:8px 24px;font-weight:800;transition:all .3s;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:700px){.hero,.cols{grid-template-columns:1fr}.crit{grid-template-columns:110px 1fr 50px}}
+.stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(260px,4fr);gap:16px;align-items:start}
+.mm{position:relative;height:700px;margin-top:10px;border-radius:22px;background:radial-gradient(circle at 50% 46%,rgba(255,216,115,.12),transparent 60%)}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm line{stroke:rgba(255,216,115,.4);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}.mm line.on{stroke:#FFD23F;stroke-dasharray:none;filter:drop-shadow(0 0 6px #FFD23F)}
+.center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.58em;line-height:1.1;color:#3B2A00;background:radial-gradient(circle at 35% 30%,#FFE98A,#F5A800);box-shadow:0 0 0 6px rgba(255,216,115,.25),0 8px 20px rgba(0,0,0,.4)}.center span{font-size:2em}
+.br{position:absolute;transform:translate(-50%,-50%);width:35%;border:3px solid var(--line);border-radius:20px;background:rgba(2,24,19,.85);padding:8px 10px;transition:all .3s}
+.br.on{border-color:#FFD23F;background:linear-gradient(135deg,rgba(255,210,63,.22),rgba(2,24,19,.9));box-shadow:0 0 24px 4px rgba(255,210,63,.45)}
+.brh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.85em;color:var(--mint)}.br.on .brh{color:#FFE98A}
+.bulb{font-size:1.5em;filter:grayscale(1) brightness(.55);transition:all .3s}.on>.brh .bulb,.sub.on .bulb{filter:none;text-shadow:0 0 14px #FFD23F;animation:pop .5s}@keyframes pop{50%{transform:scale(1.5)}}
+.hint{font-size:.62em;color:var(--mu);margin:2px 0 4px}.br.on .hint{color:#fff2b8}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sub{display:inline-flex;align-items:center;gap:4px;border:2px solid rgba(255,255,255,.22);border-radius:999px;padding:1px 10px;font-size:.62em;color:var(--mu);background:rgba(255,255,255,.05);transition:all .3s}.sub .bulb{font-size:1.2em}
+.sub.on{border-color:#FFD23F;color:#3B2A00;background:radial-gradient(#FFF2A8,#FFD23F);box-shadow:0 0 14px 2px rgba(255,210,63,.7);font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.links .sub{font-size:.75em}
+.count{font-weight:800;color:var(--gold)}
+@media(max-width:700px){.hero,.cols,.stage{grid-template-columns:1fr}.stage>div:nth-child(2){order:-1}.mm{height:auto;display:grid;gap:10px;background:none}.mm svg,.center{display:none}.br{position:static;transform:none;width:auto}.crit{grid-template-columns:110px 1fr 50px}}
 </style>
 </head>
 <body>
@@ -107,51 +120,78 @@ function scoreTalk(text, secs, lv) {
 }
 window.__ms = { scoreTalk };
 
+/* ---------- mindmap: ý nào nói được thì bóng đèn sáng vàng ---------- */
+const MM = [
+  { id: "who", pos: [20, 15], title: "👋 Who & where", hint: "Hello, my name is … I live in …", re: /\bi live (in|at|near)\b|\bmy neighbourhood is (in|near)\b|\bi come from\b/, subs: [] },
+  { id: "place", pos: [80, 15], title: "🏞️ My neighbourhood", hint: "There are … It has … It is …", re: /\b(there (is|are)|it has|my neighbourhood is)\b/, subs: [
+    { id: "places", t: "places", re: /\b(park|beach|beaches|market|shops?|restaurants?|cinema|temple|square|cathedral|bank|museum|school|houses?)\b/ },
+    { id: "adj", t: "describe it", re: /\b(quiet|noisy|crowded|peaceful|busy|modern|beautiful|convenient|friendly|clean|wide|narrow|boring)\b/ }] },
+  { id: "like", pos: [19, 52], title: "👍 I like", hint: "There are many things I like … It has …", re: /\b(i like|i love|i enjoy|things i like)\b/, subs: [
+    { id: "nature", t: "parks · beaches · weather", re: /\b(parks?|beach(es)?|trees?|weather|garden)\b/ }, { id: "people", t: "people · food", re: /\b(people|friendly|helpful|food)\b/ }, { id: "shops", t: "shops · convenient", re: /\b(shops?|markets?|restaurants?|supermarkets?|convenient)\b/ }] },
+  { id: "dislike", pos: [81, 52], title: "👎 I dislike", hint: "However, I dislike … The streets are …", re: /\b(i dislike|i don't like|i do not like|dislike|however)\b/, subs: [
+    { id: "traffic", t: "traffic · crowds", re: /\b(traffic|busy|crowded)\b/ }, { id: "noise", t: "noise · air", re: /\b(noisy|noise|dirty|air|pollution)\b/ }, { id: "build", t: "buildings · distance", re: /\b(buildings?|offices|far|expensive|narrow)\b/ }] },
+  { id: "end", pos: [50, 90], title: "🎯 Conclusion", hint: "Overall, I like … because … Thank you.", re: /\b(overall|in conclusion|finally|that's why|thank you|i like my neighbourhood because)\b/, subs: [] }];
+const LINKW = ["and", "but", "because", "so", "also", "however", "overall", "finally"];
+function detect(text) { const t = " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ", on = new Set(), by = Object.fromEntries(MM.map(n => [n.id, n]));
+  const mi = n => { const m = t.search(n.re); return m; }, iL = mi(by.like), iD = mi(by.dislike);
+  const scope = { like: iL < 0 ? "" : (iD > iL ? t.slice(iL, iD) : t.slice(iL)), dislike: iD < 0 ? "" : (iL > iD ? t.slice(iD, iL) : t.slice(iD)) };
+  for (const n of MM) { if (n.re.test(t)) on.add(n.id); for (const s of n.subs) if (s.re.test(scope[n.id] != null ? scope[n.id] : t)) on.add(s.id); }
+  for (const w of LINKW) if (new RegExp("\\b" + w + "\\b").test(t)) on.add("w_" + w);
+  return on; }
+const TOTAL = MM.length + MM.reduce((a, n) => a + n.subs.length, 0) + LINKW.length;
+window.__ms.detect = detect;
+
 /* ---------- giao diện ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-function render(stage) { view.innerHTML = ""; ({ intro, plan, talk, done })[stage](); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function render(stage) { view.innerHTML = ""; ({ intro, talk, done })[stage](); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function intro() {
   view.append(h("div", { class: "card hero" }, h("div", { class: "scene" }, "🏘️ 🌳 🏞️", h("br"), "🧒 🧒 🌞", h("small", null, "Talk about your neighbourhood!")),
-    h("div", null, h("div", { class: "mu" }, "TOPIC · PREPARE AND GIVE A SHORT TALK ABOUT YOUR NEIGHBOURHOOD (SGK UNIT 4 – SKILLS 1, SPEAKING)"), h("h2", null, "🏘️ My Neighbourhood"), h("p", null, "Talk about what you ", h("b", null, "like"), " and ", h("b", null, "dislike"), " about your neighbourhood."),
-      h("ul", { style: "padding-left:22px;margin:6px 0" }, ["Introduction → likes → dislikes → conclusion", "Use linking words: and, but, because, also, however, overall", "Speak clearly, don't read too fast"].map(x => h("li", null, x))),
+    h("div", null, h("div", { class: "mu" }, "TOPIC · GIVE A SHORT TALK ABOUT YOUR NEIGHBOURHOOD (SGK UNIT 4 – SKILLS 1, SPEAKING)"), h("h2", null, "🏘️ My Neighbourhood"), h("p", null, "Talk about what you ", h("b", null, "like"), " and ", h("b", null, "dislike"), " about your neighbourhood."),
+      h("ul", { style: "padding-left:22px;margin:6px 0" }, ["Speak and watch the mindmap: every idea you say turns the 💡 bulb gold!", "Cover all ideas: where you live → likes → dislikes → conclusion", "Use linking words: and, but, because, also, however, overall"].map(x => h("li", null, x))),
       h("h3", null, "Choose your level · Chọn trình độ"), h("div", { class: "lvls" }, Object.entries(LV).map(([k, v]) => h("button", { class: "lv" + (k === level ? " on" : ""), type: "button", onclick: () => { level = k; pop(); render("intro"); } }, h("b", null, k + " · " + v.name), h("span", { class: "mu" }, v.note)))),
       h("p", { class: "mu" }, SR ? "✅ Speech recognition is available – you can be scored automatically." : "⚠️ Your browser can't listen to your voice (use Chrome). You can type what you say instead."),
-      h("button", { class: "btn", type: "button", onclick: () => { pop(); render("plan"); } }, "🚀 Start the mission"))));
+      h("button", { class: "btn", type: "button", onclick: () => { pop(); finalText = ""; secs = null; lit = new Set(); render("talk"); } }, "🚀 Start the mission"))));
 }
-function plan() {
-  const j = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "…";
-  const chips = (arr, sel, bad) => h("div", { class: "chips" }, arr.map(x => h("button", { class: "chip" + (bad ? " bad" : "") + (sel.includes(x) ? " on" : ""), type: "button", onclick: () => { const i = sel.indexOf(x); if (i >= 0) sel.splice(i, 1); else if (sel.length < 3) sel.push(x); else toast("Choose up to 3!"); pop(); render("plan"); } }, x)));
-  view.append(h("div", { class: "card" }, h("h2", null, h("span", { class: "step" }, "STEP 1"), "Make notes"), h("p", { class: "mu" }, "Tap up to 3 things you ", h("b", null, "like"), " and up to 3 things you ", h("b", null, "dislike"), " about your neighbourhood."),
-    h("div", { class: "cols" }, h("div", null, h("h3", null, "👍 LIKES"), chips(LIKES, likes, false)), h("div", null, h("h3", null, "👎 DISLIKES"), chips(DISL, dislikes, true)))));
-  const P = [["1 · Introduction", "Hello, my name is ___. I live in ___."], ["2 · Likes", "There are many things I like about my neighbourhood. It has " + j(likes) + "."], ["3 · Dislikes", "However, there are some things I dislike about it. I dislike " + j(dislikes) + "."], ["4 · Conclusion", "Overall, I like my neighbourhood because ___. Thank you for listening."]];
-  view.append(h("div", { class: "card" }, h("h2", null, h("span", { class: "step" }, "STEP 2"), "Your talk plan"), LV[level].help ? h("p", { class: "mu" }, "Read these sentences, then say them in your own words.") : h("p", { class: "mu" }, "Use the headings to give your talk. Add your own ideas!"),
-    P.map(([a, b]) => h("div", { class: "plan" }, h("b", null, a), LV[level].help ? h("span", null, b) : null)),
-    h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Listen to a model talk"), h("button", { class: "btn", type: "button", onclick: () => { pop(); render("talk"); } }, "🎤 I'm ready to speak"))));
-}
-let rec = null, listening = false, t0 = 0, secs = null, finalText = "", timer = null;
+let rec = null, listening = false, t0 = 0, secs = null, finalText = "", timer = null, lit = new Set();
 function talk() {
-  const ta = h("textarea", { placeholder: SR ? "Press the red microphone and start speaking. Your words will appear here (you can fix mistakes)." : "Type what you would say here…" }); ta.value = finalText;
+  const ta = h("textarea", { placeholder: SR ? "Tap the microphone and speak. Your words appear here – you can fix them." : "Type what you would say here…" }); ta.value = finalText;
   const mic = h("button", { class: "mic", type: "button", "aria-label": "microphone" }, "🎤"), tm = h("div", { class: "timer" }, "0:00"), msg = h("p", { class: "mu" }, SR ? "Tap the microphone to start. Tap again to stop." : "Speech recognition is not available. Type your talk.");
+  const cnt = h("span", { class: "count" }, "💡 0 / " + TOTAL), els = {};
+  /* ----- mindmap ----- */
+  const mm = h("div", { class: "mm" }), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); mm.append(svg);
+  mm.append(h("div", { class: "center" }, h("span", null, "🏘️"), "My Neighbourhood"));
+  for (const n of MM) { const ln = document.createElementNS("http://www.w3.org/2000/svg", "line"); ln.setAttribute("x1", 50); ln.setAttribute("y1", 48); ln.setAttribute("x2", n.pos[0]); ln.setAttribute("y2", n.pos[1]); svg.append(ln); els["l_" + n.id] = ln;
+    const box = h("div", { class: "br", style: "left:" + n.pos[0] + "%;top:" + n.pos[1] + "%" }, h("div", { class: "brh" }, h("span", { class: "bulb" }, "💡"), n.title), LV[level].help ? h("div", { class: "hint" }, n.hint) : null,
+      n.subs.length ? h("div", { class: "subs" }, n.subs.map(sb => { const e = h("span", { class: "sub" }, h("span", { class: "bulb" }, "💡"), sb.t); els[sb.id] = e; return e; })) : null); els[n.id] = box; mm.append(box); }
+  const links = h("div", { class: "links" }, h("span", { class: "mu" }, "🔗 Linking words:"), LINKW.map(w => { const e = h("span", { class: "sub" }, h("span", { class: "bulb" }, "💡"), w); els["w_" + w] = e; return e; }));
+  const refresh = () => { const on = detect(ta.value); let fresh = 0;
+    for (const id of on) if (!lit.has(id)) { lit.add(id); fresh++; }
+    for (const id of lit) if (els[id]) els[id].classList.add("on"); for (const n of MM) if (els["l_" + n.id] && lit.has(n.id)) els["l_" + n.id].classList.add("on");
+    cnt.textContent = "💡 " + lit.size + " / " + TOTAL; if (fresh) { tone(880, 0, .12, "triangle", .18); tone(1320, .08, .2, "sine", .14); } };
+  ta.addEventListener("input", () => { finalText = ta.value; refresh(); });
   const stop = () => { if (!listening) return; listening = false; try { rec.stop(); } catch (e) {} mic.classList.remove("rec"); mic.textContent = "🎤"; clearInterval(timer); secs = Math.round((Date.now() - t0) / 1000); msg.textContent = "Stopped. Check your words, then tap “Score my talk”."; };
-  const start = () => { finalText = ""; ta.value = ""; try { rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
-      rec.onresult = e => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) finalText += r[0].transcript + " "; else it += r[0].transcript; } ta.value = (finalText + it).trim(); };
+  const start = () => { finalText = ""; ta.value = ""; lit = new Set(); document.querySelectorAll(".on").forEach(x => x.classList.remove("on")); refresh(); try { rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
+      rec.onresult = e => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) finalText += r[0].transcript + " "; else it += r[0].transcript; } ta.value = (finalText + it).trim(); refresh(); };
       rec.onerror = e => { msg.textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "⚠️ The microphone is blocked. Allow it in your browser, or type your talk below." : "⚠️ " + e.error + " – you can type your talk below."; if (e.error === "not-allowed") stop(); };
       rec.onend = () => { if (listening) try { rec.start(); } catch (e) {} };
-      rec.start(); listening = true; t0 = Date.now(); mic.classList.add("rec"); mic.textContent = "⏹"; msg.textContent = "🔴 Listening… speak now!"; timer = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); tm.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 500); } catch (e) { msg.textContent = "⚠️ Cannot start the microphone. Type your talk below."; } };
+      rec.start(); listening = true; t0 = Date.now(); mic.classList.add("rec"); mic.textContent = "⏹"; msg.textContent = "🔴 Listening… speak and watch the bulbs!"; timer = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); tm.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 500); } catch (e) { msg.textContent = "⚠️ Cannot start the microphone. Type your talk below."; } };
   mic.onclick = () => { pop(); if (!SR) return; listening ? stop() : start(); }; if (!SR) mic.disabled = true;
-  view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "STEP 3"), "Give your talk"), h("div", null, mic), tm, msg),
-    h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "📝 What you said"), ta, h("div", { class: "mu" }, "Target: ≥ " + LV[level].words + " words · " + LV[level].secs + "+ seconds"),
-      h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("plan"); } }, "← Back to plan"),
-        h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); sendScore("SP", result.total, 20, text); win(); render("done"); } }, "⭐ Score my talk"))));
+  view.append(h("div", { class: "stage" },
+    h("div", { class: "card" }, h("h2", { style: "margin-bottom:4px" }, h("span", { class: "step" }, "MINDMAP"), "Light up every idea"), h("div", { class: "mu" }, "Say an idea → its bulb turns gold. ", cnt), mm, links),
+h("div", null, h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "SPEAK"), "Give your talk"), mic, tm, msg),
+      h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "📝 What you said"), ta, h("div", { class: "mu" }, "Target: ≥ " + LV[level].words + " words · " + LV[level].secs + "+ seconds"),
+        h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("intro"); } }, "← Level"),
+          h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", result.total, 20, text); win(); render("done"); } }, "⭐ Score my talk"))))));
+  refresh();
 }
 function done() {
   const r = result, stars = r.total >= 17 ? 3 : r.total >= 12 ? 2 : r.total >= 7 ? 1 : 0, rows = [["Content · Nội dung", r.content], ["Organisation · Bố cục", r.org], ["Language · Ngôn ngữ", r.lang], ["Fluency · Trôi chảy", r.flu]];
   view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "RESULT"), "Your talk"), h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)), h("div", { class: "big" }, r.total + " / 20"),
-    h("p", null, stars === 3 ? "🌟 Excellent! You're a speaking star!" : stars === 2 ? "👍 Good job! Just a few more ideas." : stars === 1 ? "💪 Nice try! Read the tips and speak again." : "🌱 Keep practising! Listen to the model talk and try again."),
+    h("p", null, stars === 3 ? "🌟 Excellent! You're a speaking star!" : stars === 2 ? "👍 Good job! Just a few more ideas." : stars === 1 ? "💪 Nice try! Read the tips and speak again." : "🌱 Keep practising! Listen to the model talk and try again."), h("p", { class: "mu" }, "💡 Ideas lit up: " + r.lit + " / " + TOTAL),
     h("div", { style: "text-align:left;max-width:560px;margin:10px auto" }, rows.map(([n, v]) => h("div", { class: "crit" }, h("span", null, n), h("div", { class: "bar" }, h("i", { style: "width:" + v * 20 + "%" })), h("span", null, v + "/5"))))),
     h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "💡 Tips · Gợi ý"), r.good.map(x => h("div", { class: "tip good", html: "✅ " + esc(x) })), r.tips.length ? r.tips.map(x => h("div", { class: "tip", html: "👉 " + x })) : h("div", { class: "tip good" }, "🎉 No more tips – perfect!"),
       h("p", { class: "mu" }, "Words you said: " + r.wc + " · Unit 4 words used: " + (r.uw.length ? r.uw.join(", ") : "none")),
-      h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:10px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn", type: "button", onclick: () => { finalText = ""; secs = null; render("talk"); } }, "↺ Try again"))));
+      h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:10px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn", type: "button", onclick: () => { finalText = ""; secs = null; lit = new Set(); render("talk"); } }, "↺ Try again"))));
 }
 render("intro");
 })();
