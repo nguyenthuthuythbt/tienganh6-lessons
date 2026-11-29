@@ -90,7 +90,8 @@ textarea{max-width:none;min-height:170px}
 .chip.dr{touch-action:none;cursor:grab;user-select:none}.chip.lift{opacity:.3}.ghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-50%) scale(1.15) rotate(-4deg);box-shadow:0 12px 24px rgba(0,0,0,.3)}
 .mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.mc{min-height:92px;border:3px solid var(--g6);border-radius:20px;background:linear-gradient(#fff,#EAFBF4);font:inherit;font-weight:800;font-size:1em;color:var(--g8);cursor:pointer;padding:8px;box-shadow:0 5px 0 #BFE5D8}.mc.up{background:linear-gradient(#FFF6C8,#FFE48A);transform:rotateY(8deg)}.mc.hit{background:linear-gradient(#E6FFEE,#C9F5D6);border-color:var(--ok);cursor:default}
 /* ----- câu bấm vào để máy đọc ----- */
-.say{cursor:pointer;border-radius:8px;padding:0 3px;border-bottom:3px dotted var(--g6);transition:background .15s}.say::after{content:" 🔊";font-size:.65em;opacity:.55}.say:hover{background:rgba(255,214,70,.4)}
+.say{cursor:pointer;border-radius:8px;padding:0 3px;border-bottom:3px dotted var(--g6);transition:background .15s}.say:hover{background:rgba(255,214,70,.4)}
+.spk{border:0;background:linear-gradient(#FFE27A,var(--o));color:#4a2f00;border-radius:50%;width:1.7em;height:1.7em;font-size:.85em;margin-right:.45em;cursor:pointer;box-shadow:0 3px 0 #C98600;vertical-align:middle;padding:0;line-height:1;transition:transform .08s}.spk:hover{transform:scale(1.12)}.spk:active{transform:translateY(2px);box-shadow:none}.sy{display:inline;white-space:normal}
 .say.now{background:linear-gradient(90deg,#FFF1A8,#D6F8E8);color:var(--bold);border-bottom-color:var(--bold)}
 /* ----- chant (đọc đến đâu đổi màu đến đó) ----- */
 .chant{background:linear-gradient(135deg,#FFFBEA,#EAFBF4);border:4px solid var(--gold);border-radius:28px;padding:20px 26px;margin:10px 0}
@@ -182,17 +183,20 @@ function speakHL(el, then) { document.querySelectorAll(".say.now").forEach(x => 
 function readAll(els, btn, label) { if (btn._on) { btn._on = false; try { speechSynthesis.cancel(); } catch (e) {} document.querySelectorAll(".say.now").forEach(x => x.classList.remove("now")); btn.textContent = label; return; }
   btn._on = true; btn.textContent = "■ Stop"; let i = 0; const next = () => { if (!btn._on || i >= els.length) { btn._on = false; btn.textContent = label; return; } speakHL(els[i++], () => setTimeout(next, 350)); }; next(); }
 function makeSpeakable(card, secTitle) { let n = 0, first = null;
-  const wrapSeg = seg => { const txt = seg.replace(/<[^>]*>/g, "").trim(); if (!/[A-Za-z]{2}/.test(txt) || VIET.test(txt) || /[+→]|_{2}/.test(txt)) return seg; n++;
-    return seg.split(/(\s\/\s)/).map(p => (p === " / " || !p.replace(/<[^>]*>/g, "").trim()) ? p : '<span class="say">' + p + "</span>").join(""); };
-  card.querySelectorAll("table.kl").forEach(t => { const h0 = ((t.querySelector("th") || {}).textContent || "").trim().toLowerCase(); if (!["function", "question", "part"].includes(h0)) return; const skipFirst = h0 !== "question";
+  const SPK = '<button class="spk" type="button" aria-label="Listen" title="Listen">🔊</button>';
+  const parts = seg => seg.split(/(\s\/\s|\s·\s)/).map(p => (p === " / " || p === " · " || !p.replace(/<[^>]*>/g, "").trim()) ? p : '<span class="sy">' + SPK + '<span class="say">' + p + "</span></span>").join("");
+  const wrapSeg = seg => { const txt = seg.replace(/<[^>]*>/g, "").trim(); if (!/[A-Za-z]{2}/.test(txt) || VIET.test(txt) || /[+→]|_{2}/.test(txt)) return seg; n++; return parts(seg); };
+  card.querySelectorAll("table.kl").forEach(t => { const h0 = ((t.querySelector("th") || {}).textContent || "").trim().toLowerCase(); if (!["function", "question", "part", "topic"].includes(h0)) return; const skipFirst = h0 !== "question";
     t.querySelectorAll("tr").forEach(tr => [...tr.children].forEach((td, ci) => { if (td.tagName !== "TD" || (skipFirst && ci === 0)) return; td.innerHTML = td.innerHTML.split(/<br\s*\/?>/i).map(wrapSeg).join("<br>"); })); first = first || t; });
+  card.querySelectorAll(".info[data-read]").forEach(f => { f.innerHTML = f.innerHTML.split(/<br\s*\/?>/i).map(l => l.replace(/<[^>]*>/g, "").trim().length >= 20 ? wrapSeg(l) : l).join("<br>");
+    if (f.querySelector(".say")) { const btn = h("button", { class: "btn sec sm", type: "button", style: "margin-top:8px", onclick: () => readAll([...f.querySelectorAll(".say")], btn, "🔊 Read the text") }, "🔊 Read the text"); f.append(h("div", null, btn)); first = first || f; } });
   card.querySelectorAll(".info.t").forEach(f => { if (f.querySelector("a,button,audio,video,input,textarea")) return; const dlg = /<b>(A|B|Mai|Man|Tom|Nick|Girl):<\/b>/.test(f.innerHTML);
     if (!dlg && secTitle !== "Practice") return;
-    f.innerHTML = f.innerHTML.split(/<br\s*\/?>/i).map(l => { const m = l.match(/^(\s*<b>[^<]+:<\/b>\s*)([\s\S]*)$/); if (dlg && m && m[2].trim()) { n++; return m[1] + '<span class="say">' + m[2] + "</span>"; } return dlg ? l : wrapSeg(l); }).join("<br>");
+    f.innerHTML = f.innerHTML.split(/<br\s*\/?>/i).map(l => { const m = l.match(/^(\s*<b>[^<]+:<\/b>\s*)([\s\S]*)$/); if (dlg && m && m[2].trim()) { n++; return m[1] + parts(m[2]); } return dlg ? l : wrapSeg(l); }).join("<br>");
     if (dlg) { const btn = h("button", { class: "btn sec sm", type: "button", style: "margin-top:8px", onclick: () => readAll([...f.querySelectorAll(".say")], btn, "🔊 Read the dialogue") }, "🔊 Read the dialogue"); f.append(h("div", null, btn)); }
     if (f.querySelector(".say")) first = first || f; });
   if (first) first.insertAdjacentHTML("beforebegin", '<p class="vi">🔊 Bấm vào từng câu để máy đọc, rồi em đọc theo nhé! (Click a sentence to hear it, then say it.)</p>'); return n; }
-document.addEventListener("click", e => { const t = e.target.closest(".say"); if (t && !e.target.closest(".zoomov")) speakHL(t); });
+document.addEventListener("click", e => { if (e.target.closest(".zoomov")) return; const b = e.target.closest(".spk"); if (b) { const t = b.parentElement.querySelector(".say"); if (t) speakHL(t); return; } const t = e.target.closest(".say"); if (t) speakHL(t); });
 
 /* ---------- âm thanh (tự tạo bằng WebAudio, không cần file) ---------- */
 const SFX = (() => { let ctx = null, on = true; try { on = localStorage.getItem("ms-sfx") !== "0"; } catch (e) {}
@@ -320,7 +324,7 @@ const BLOCKS = {
   dialogue: b => { const cols = {}, pal = ["#0E7C66", "#F5A800", "#8B5CF6", "#EC4899", "#3B82F6"]; let n = 0;
     const list = h("div", { class: "dlg" }); let viOn = false, hiOn = true; const vis = [];
     b.lines.forEach(l => { const c = cols[l.who] || (cols[l.who] = pal[n++ % pal.length]); const vi = h("em", { style: "display:none" }, l.vi || "");
-      const tx = h("div", { class: "tx" }, h("span", { class: "say", html: l.text }), vi); vis.push(vi); list.append(h("div", { class: "ln" }, h("div", { class: "who", style: "background:" + c }, l.who), tx)); });
+      const tx = h("div", { class: "tx" }, h("span", { class: "sy" }, h("button", { class: "spk", type: "button", "aria-label": "Listen", title: "Listen" }, "🔊"), h("span", { class: "say", html: l.text })), vi); vis.push(vi); list.append(h("div", { class: "ln" }, h("div", { class: "who", style: "background:" + c }, l.who), tx)); });
     const bar = h("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin:10px 0" },
       h("button", { class: "btn sec sm", type: "button", onclick: e => { viOn = !viOn; vis.forEach(v => v.style.display = viOn ? "" : "none"); e.target.textContent = viOn ? "🇻🇳 Hide Vietnamese" : "🇻🇳 Show Vietnamese"; } }, "🇻🇳 Show Vietnamese"),
       h("button", { class: "btn sec sm", type: "button", onclick: function () { readAll([...list.querySelectorAll(".say")], this, "🔊 Read the dialogue"); } }, "🔊 Read the dialogue"),
