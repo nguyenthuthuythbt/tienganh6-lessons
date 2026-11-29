@@ -118,7 +118,7 @@ textarea{max-width:none;min-height:170px}
   <header class="top"><span class="tw" style="left:46%;top:8px">✦</span><span class="tw" style="left:72%;top:46px;animation-delay:.8s">✧</span><span class="tw" style="left:30%;bottom:6px;animation-delay:1.5s">✦</span>
     <div class="av" id="av"></div><div class="ti"><small id="kicker"></small><h1 id="htitle"></h1></div>
     <div class="tools"><button class="pill stars" id="stars" type="button" title="Stars you earned">⭐ 0</button><button class="pill" id="snd" type="button" title="Sound on / off">🔊 Sound</button></div></header>
-  <p class="status" id="status">ℹ️ Practice mode: score is shown here only.</p>
+  <p class="status" id="status">⏳ Checking the connection to your teacher…</p>
   <div class="prog"><i id="prog"></i></div>
   <nav class="steps" id="steps"></nav>
   <div id="stage"></div>
@@ -134,7 +134,16 @@ textarea{max-width:none;min-height:170px}
   function post(m) { if (embedded) PARENT.postMessage(Object.assign({ v: 1 }, m), PO); }
   window.__bridgeSend = function (payload, statusEl) {
     var set = function (t, c) { if (statusEl) { statusEl.textContent = t; statusEl.className = 'status ' + (c || ''); } };
-    if (!embedded || !AID) { set('ℹ️ Practice mode: score is not sent to your teacher.', ''); return; }
+    if (!embedded) { set('⚠️ Opened outside the website: this score is NOT sent to your teacher. Open it from My Assignments. · Điểm không về cô.', 'bad'); return; }
+    if (!AID) {   // chưa nhận tín hiệu từ web: xin lại và chờ tối đa ~8 giây rồi mới gửi, không bỏ điểm
+      var waited = 0;
+      (function wait() {
+        if (AID) { window.__bridgeSend(payload, statusEl); return; }
+        if (++waited > 10) { set('⚠️ Not connected to the website yet. Reload the page (Cmd+Shift+R), then do this task again. · Chưa nối được với web.', 'bad'); return; }
+        set('⏳ Connecting to your teacher…'); if (window.__bridgePostReady) window.__bridgePostReady(); setTimeout(wait, 800);
+      })();
+      return;
+    }
     var sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tries = 0;
     pending[sid] = { set: set };
     set('⏳ Saving your score…');
@@ -228,12 +237,18 @@ document.addEventListener("click", e => { if (e.target.closest(".zoomov")) retur
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".zoomov").forEach(x => x.remove()); });
 
 /* ---------- gửi điểm về app (cầu nối) ---------- */
-window.__bridgeInit = function () {};
+let CONNECTED = false;
+window.__bridgeInit = function () { CONNECTED = true; statusEl.textContent = "✅ Connected: your scores are sent to your teacher automatically. · Điểm của em được gửi cho cô."; statusEl.className = "status ok"; };
+setTimeout(function () {   // báo rõ tình trạng nối web, không để dòng "practice" gây hiểu nhầm
+  if (CONNECTED) return;
+  if (!window.__bridgeEmbedded) { statusEl.textContent = "⚠️ You opened this page outside the website: scores are NOT sent to your teacher. Open it from My Assignments. · Em đang mở ngoài web nên điểm KHÔNG về cô. Hãy vào web → My Assignments để làm."; statusEl.className = "status bad"; }
+  else { statusEl.textContent = "⏳ Still connecting… If this stays, reload the page (Cmd+Shift+R). · Đang nối với web, nếu vẫn thế hãy tải lại trang."; statusEl.className = "status"; if (window.__bridgePostReady) window.__bridgePostReady(); }
+}, 5000);
 const LEARN = !L.noRetry && L.scoring !== "raw";   // điểm lesson = 20% xem bài (ST) + 80% Check-up (CK); các nhiệm vụ khác ghi 0/0 (vẫn lưu điểm thật trong "answers")
 function report(task, score, max, answers, wrong) {
   if (LEARN) { if (task === "CK") { score = Math.round(score / max * 800) / 10; max = 80; } else if (task !== "ST") { answers = score + "/" + max + (answers ? " | " + answers : ""); score = 0; max = 0; } }
   if (typeof window.__bridgeSend === "function") window.__bridgeSend({ taskId: task, level: "", score, max, seconds: Math.round((Date.now() - T0) / 1000), answers: answers || "", wrong: wrong || "" }, statusEl);
-  else { statusEl.textContent = "ℹ️ Practice mode: " + task + " score " + score + "/" + max + " (not sent to your teacher)."; statusEl.className = "status"; }
+  else { statusEl.textContent = "⚠️ Page opened outside the website: " + task + " score " + score + "/" + max + " is shown here only and is NOT sent to your teacher. · Điểm chỉ hiện ở đây, không về cô."; statusEl.className = "status bad"; }
 }
 
 /* ---------- nhận điểm từ trang Speaking/Writing nhúng trong bài (cùng nguồn gốc) ---------- */

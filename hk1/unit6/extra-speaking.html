@@ -75,7 +75,16 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:1em;color:#fff;backg
   function post(m) { if (embedded) PARENT.postMessage(Object.assign({ v: 1 }, m), PO); }
   window.__bridgeSend = function (payload, statusEl) {
     var set = function (t, c) { if (statusEl) { statusEl.textContent = t; statusEl.className = 'status ' + (c || ''); } };
-    if (!embedded || !AID) { set('ℹ️ Practice mode: score is not sent to your teacher.', ''); return; }
+    if (!embedded) { set('⚠️ Opened outside the website: this score is NOT sent to your teacher. Open it from My Assignments. · Điểm không về cô.', 'bad'); return; }
+    if (!AID) {   // chưa nhận tín hiệu từ web: xin lại và chờ tối đa ~8 giây rồi mới gửi, không bỏ điểm
+      var waited = 0;
+      (function wait() {
+        if (AID) { window.__bridgeSend(payload, statusEl); return; }
+        if (++waited > 10) { set('⚠️ Not connected to the website yet. Reload the page (Cmd+Shift+R), then do this task again. · Chưa nối được với web.', 'bad'); return; }
+        set('⏳ Connecting to your teacher…'); if (window.__bridgePostReady) window.__bridgePostReady(); setTimeout(wait, 800);
+      })();
+      return;
+    }
     var sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tries = 0;
     pending[sid] = { set: set };
     set('⏳ Saving your score…');
