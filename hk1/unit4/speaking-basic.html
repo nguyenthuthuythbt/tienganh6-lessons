@@ -100,11 +100,11 @@ const LINKERS = ["and", "but", "because", "so", "also", "first", "then", "finall
 function scoreTalk(text, secs, lv) {
   const t = " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ", words = t.trim() ? t.trim().split(" ") : [], wc = words.length, L = LV[lv], tips = [], good = [];
   const has = r => r.test(t), C = {};
-  C.where = has(/\bi live (in|at|near)\b|\bmy neighbourhood is (in|near)\b|\bi come from\b/);
-  C.like = has(/\b(i like|i love|i enjoy|things i like|what i like|it has|there (is|are))\b/) && POS.test(t);
-  C.dislike = has(/\b(i dislike|i don't like|i do not like|dislike|however|but there)\b/) && NEG.test(t);
-  C.places = (t.match(/\b(park|beach|market|shop|shops|restaurant|restaurants|cinema|temple|square|cathedral|bank|museum|school|street|streets|building|buildings|house)\b/g) || []).length >= 1 && UNITW.filter(w => has(new RegExp("\\b" + w + "\\b"))).length >= 3;
-  C.end = has(/\b(overall|in conclusion|finally|that's why|thank you|so i like|i like my neighbourhood because)\b/);
+  C.where = okWhere(t);
+  C.like = okLike(t);
+  C.dislike = okDis(t);
+  C.places = hitN(t, PLACES) >= 1 && UNITW.filter(w => has(new RegExp("\\b" + w + "\\b"))).length >= 3;
+  C.end = okEnd(t);
   const content = [C.where, C.places, C.like, C.dislike, C.end].filter(Boolean).length;
   if (!C.where) tips.push("Hãy nói em sống ở đâu: <b>I live in …</b>"); if (!C.places) tips.push("Hãy kể các địa điểm hoặc đặc điểm: <b>There are … / It has …</b>"); if (!C.like) tips.push("Nói điều em thích: <b>There are many things I like about my neighbourhood.</b>"); if (!C.dislike) tips.push("Nói điều em không thích: <b>However, I dislike …</b>"); if (!C.end) tips.push("Kết bài: <b>Overall, I like my neighbourhood because …</b>"); if (content === 5) good.push("Em trả lời đủ tất cả các ý trong đề!");
   const usedL = LINKERS.filter(w => has(new RegExp("\\b" + w + "\\b"))), opening = has(/\b(hello|hi|my name is|today|i'd like to|i would like to|let me)\b/), closing = C.end;
@@ -122,22 +122,36 @@ function scoreTalk(text, secs, lv) {
 window.__ms = { scoreTalk };
 
 /* ---------- mindmap: ý nào nói được thì bóng đèn sáng vàng ---------- */
+/* Một ý chỉ sáng khi học sinh nói TRỌN ý (cụm mở ý + nội dung đi kèm trong cùng câu), không phải cứ nghe thấy một từ khoá. */
+const norm = text => " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+const hitN = (s, re) => new Set(s.match(new RegExp(re.source, "g")) || []).size;
+const tails = (t, trig, n) => { const out = [], re = new RegExp(trig.source, "g"); let m; while ((m = re.exec(t))) out.push({ i: m.index, s: " " + t.slice(m.index + m[0].length).trim().split(" ").slice(0, n).join(" ") + " " }); return out; };
+const full = (t, trig, need, n, k) => tails(t, trig, n).some(x => hitN(x.s, need) >= k);
+const PLACES = /\b(park|parks|beach|beaches|market|markets|shops?|restaurants?|cinema|temple|square|cathedral|bank|museum|school|houses?)\b/, ADJ = /\b(quiet|noisy|crowded|peaceful|busy|modern|beautiful|convenient|friendly|clean|wide|narrow|boring)\b/;
+const POSW = /\b(parks?|beach(es)?|trees?|weather|garden|people|friendly|helpful|food|shops?|markets?|restaurants?|supermarkets?|peaceful|quiet|beautiful|convenient|clean|wide|cheap|fine|good|great)\b/, NEGW = /\b(traffic|busy|crowded|noisy|noise|dirty|air|pollution|buildings?|offices|far|expensive|narrow|modern|boring)\b/;
+const T_LIKE = /\b(i like|i love|i enjoy|things i like|what i like)\b/, T_DIS = /\b(i dislike|i don't like|i do not like|things i dislike|however)\b/, T_PLACE = /\b(there (is|are)|it has|my neighbourhood is)\b/, T_END = /\b(overall|in conclusion|finally|that's why)\b/;
+const okName = t => /\b(my name is|my name's|i am|i'm|this is) (?!from\b|in\b|a\b|an\b|the\b|very\b|so\b|going\b|living\b|happy\b|fine\b|ok\b|okay\b|good\b|great\b|here\b|glad\b|nice\b)[a-z]+/.test(t);
+const okWhere = t => /\bi live (in|at|near) [a-z]+/.test(t) || /\bmy neighbourhood is (in|near) [a-z]+/.test(t) || /\bi come from [a-z]+/.test(t);
+const okPlace = t => full(t, T_PLACE, new RegExp(PLACES.source + "|" + ADJ.source), 12, 1);
+const okLike = t => full(t, T_LIKE, POSW, 14, 2);
+const okDis = t => full(t, T_DIS, NEGW, 12, 1);
+const okEnd = t => tails(t, T_END, 8).some(x => x.s.trim().split(" ").length >= 3) || /\bthank you for listening\b/.test(t);
 const MM = [
-  { id: "who", pos: [20, 15], title: "👋 My name", hint: "Hello, my name is …", re: /\b(my name is|my name's|i am|i'm|this is)\b|\b(hello|hi)\b/, subs: [{ id: "where", t: "where I live", re: /\bi live (in|at|near)\b|\bmy neighbourhood is (in|near)\b|\bi come from\b/ }] },
-  { id: "place", pos: [80, 15], title: "🏞️ My neighbourhood", hint: "There are … It has … It is …", re: /\b(there (is|are)|it has|my neighbourhood is)\b/, subs: [
-    { id: "places", t: "places", re: /\b(park|beach|beaches|market|shops?|restaurants?|cinema|temple|square|cathedral|bank|museum|school|houses?)\b/ },
-    { id: "adj", t: "describe it", re: /\b(quiet|noisy|crowded|peaceful|busy|modern|beautiful|convenient|friendly|clean|wide|narrow|boring)\b/ }] },
-  { id: "like", pos: [19, 52], title: "👍 I like", hint: "There are many things I like … It has …", re: /\b(i like|i love|i enjoy|things i like)\b/, subs: [
+  { id: "who", pos: [20, 15], title: "👋 My name", hint: "Hello, my name is …", ok: okName, subs: [{ id: "where", t: "where I live", ok: okWhere }] },
+  { id: "place", pos: [80, 15], title: "🏞️ My neighbourhood", hint: "There are … It has … It is …", ok: okPlace, subs: [
+    { id: "places", t: "places", ok: t => okPlace(t) && hitN(t, PLACES) >= 2 }, { id: "adj", t: "describe it", ok: t => okPlace(t) && hitN(t, ADJ) >= 2 }] },
+  { id: "like", pos: [19, 52], title: "👍 I like", hint: "There are many things I like … It has …", ok: okLike, subs: [
     { id: "nature", t: "parks · beaches · weather", re: /\b(parks?|beach(es)?|trees?|weather|garden)\b/ }, { id: "people", t: "people · food", re: /\b(people|friendly|helpful|food)\b/ }, { id: "shops", t: "shops · convenient", re: /\b(shops?|markets?|restaurants?|supermarkets?|convenient)\b/ }] },
-  { id: "dislike", pos: [81, 52], title: "👎 I dislike", hint: "However, I dislike … The streets are …", re: /\b(i dislike|i don't like|i do not like|dislike|however)\b/, subs: [
+  { id: "dislike", pos: [81, 52], title: "👎 I dislike", hint: "However, I dislike … The streets are …", ok: okDis, subs: [
     { id: "traffic", t: "traffic · crowds", re: /\b(traffic|busy|crowded)\b/ }, { id: "noise", t: "noise · air", re: /\b(noisy|noise|dirty|air|pollution)\b/ }, { id: "build", t: "buildings · distance", re: /\b(buildings?|offices|far|expensive|narrow)\b/ }] },
-  { id: "end", pos: [50, 90], title: "🎯 Conclusion", hint: "Overall, I like … because … Thank you.", re: /\b(overall|in conclusion|finally|that's why|thank you|i like my neighbourhood because)\b/, subs: [] }];
+  { id: "end", pos: [50, 90], title: "🎯 Conclusion", hint: "Overall, I like … because … Thank you.", ok: okEnd, subs: [] }];
 const LINKW = ["and", "but", "because", "so", "also", "however", "overall", "finally"];
-function detect(text) { const t = " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ", on = new Set(), by = Object.fromEntries(MM.map(n => [n.id, n]));
-  const mi = n => { const m = t.search(n.re); return m; }, iL = mi(by.like), iD = mi(by.dislike);
+function detect(text) { const t = norm(text), on = new Set();
+  const iL = t.search(T_LIKE), iD = t.search(T_DIS);
   const scope = { like: iL < 0 ? "" : (iD > iL ? t.slice(iL, iD) : t.slice(iL)), dislike: iD < 0 ? "" : (iL > iD ? t.slice(iD, iL) : t.slice(iD)) };
-  for (const n of MM) { if (n.re.test(t)) on.add(n.id); for (const s of n.subs) if (s.re.test(scope[n.id] != null ? scope[n.id] : t)) on.add(s.id); }
-  for (const w of LINKW) if (new RegExp("\\b" + w + "\\b").test(t)) on.add("w_" + w);
+  for (const n of MM) { const lit = n.ok(t); if (lit) on.add(n.id);
+    for (const s of n.subs) { const sc = scope[n.id] != null ? scope[n.id] : t; if (s.ok ? s.ok(t) : (lit && s.re.test(sc))) on.add(s.id); } }
+  if (t.trim().split(" ").length >= 6) for (const w of LINKW) if (new RegExp("\\b" + w + "\\b").test(t)) on.add("w_" + w);
   return on; }
 const TOTAL = MM.length + MM.reduce((a, n) => a + n.subs.length, 0) + LINKW.length;
 window.__ms.detect = detect;
@@ -182,12 +196,12 @@ function talk() {
 h("div", null, h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "SPEAK"), "Give your talk"), mic, tm, msg),
       h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "📝 What you said"), ta, h("div", { class: "mu" }, "Target: ≥ " + LV[level].words + " words · " + LV[level].secs + "+ seconds"),
         h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("intro"); } }, "← Level"),
-          h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", result.total, 20, text); win(); render("done"); } }, "⭐ Score my talk"))))));
+          h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", Math.round(result.total) / 2, 10, text); win(); render("done"); } }, "⭐ Score my talk"))))));
   refresh();
 }
 function done() {
   const r = result, stars = r.total >= 17 ? 3 : r.total >= 12 ? 2 : r.total >= 7 ? 1 : 0, rows = [["Content · Nội dung", r.content], ["Organisation · Bố cục", r.org], ["Language · Ngôn ngữ", r.lang], ["Fluency · Trôi chảy", r.flu]];
-  view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "RESULT"), "Your talk"), h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)), h("div", { class: "big" }, r.total + " / 20"),
+  view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "RESULT"), "Your talk"), h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)), h("div", { class: "big" }, (Math.round(r.total) / 2) + " / 10"),
     h("p", null, stars === 3 ? "🌟 Excellent! You're a speaking star!" : stars === 2 ? "👍 Good job! Just a few more ideas." : stars === 1 ? "💪 Nice try! Read the tips and speak again." : "🌱 Keep practising! Listen to the model talk and try again."), h("p", { class: "mu" }, "💡 Ideas lit up: " + r.lit + " / " + TOTAL),
     h("div", { style: "text-align:left;max-width:560px;margin:10px auto" }, rows.map(([n, v]) => h("div", { class: "crit" }, h("span", null, n), h("div", { class: "bar" }, h("i", { style: "width:" + v * 20 + "%" })), h("span", null, v + "/5"))))),
     h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "💡 Tips · Gợi ý"), r.good.map(x => h("div", { class: "tip good", html: "✅ " + esc(x) })), r.tips.length ? r.tips.map(x => h("div", { class: "tip", html: "👉 " + x })) : h("div", { class: "tip good" }, "🎉 No more tips – perfect!"),

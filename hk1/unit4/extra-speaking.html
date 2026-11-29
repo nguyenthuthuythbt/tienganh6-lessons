@@ -103,6 +103,7 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:1em;color:#fff;backg
 <script>
 (function () {
 "use strict";
+if (window.__bridgeEmbedded === false) { document.body.innerHTML = '<div style="max-width:560px;margin:14vh auto;padding:28px;text-align:center;font:700 22px system-ui;color:#FFE98A;background:#043026;border:4px solid #FFD646;border-radius:28px">🔒<br>Mục này thuộc chương trình riêng của trường.<br><span style="font-size:.8em;font-weight:600;color:#fff">Em vào web <b>Tiếng Anh cùng cô Thủy</b> và nhờ cô mở cho em nhé.</span></div>'; return; }
 const $ = s => document.querySelector(s), view = $("#view"), statusEl = $("#status");
 const h = (t, a, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (n.startsWith("on")) e.addEventListener(n.slice(2), v); else if (n === "class") e.className = v; else if (n === "html") e.innerHTML = v; else e.setAttribute(n, v === true ? "" : v); } for (const x of k.flat(9)) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(String(x))); return e; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -134,12 +135,7 @@ const COMP = /\b(shorter|longer|faster|slower|simpler|safer|busier|quieter|easie
 function scoreTalk(text, secs, lv) {
   const t = " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ", words = t.trim() ? t.trim().split(" ") : [], wc = words.length, L = LV[lv], tips = [], good = [];
   const has = r => r.test(t), C = {};
-  C.intro = has(/\b(hello|hi|today|i'm going to talk|i am going to talk|let me)\b/);
-  C.map = has(/\b(start|starts|from|begin)\b/) && has(/\b(minutes?|kilometres?|km|distance|time)\b/);
-  C.compare = (t.match(COMP) || []).length >= 2 && has(/\bthan\b/);
-  C.choose = has(/\b(i choose|i would choose|i would take|i will take|i recommend|choose route|take route)\b/) && has(/\bbecause\b/);
-  C.check = has(/\b(check|look at|look around|be careful|make sure)\b/) && has(/\b(surroundings|traffic|traffic rules|real|street|road|safe|safely|before)\b/);
-  C.end = has(/\b(in short|overall|in conclusion|finally|that's all|thank you)\b/);
+  C.intro = okIntro(t); C.map = okMap(t); C.compare = okCompare(t); C.choose = okChoose(t); C.check = okCheck(t); C.end = okEnd(t);
   const clues = [C.map, C.compare, C.choose, C.check].filter(Boolean).length, content = clues + (C.intro && C.end ? 1 : 0);
   if (!C.map) tips.push("Clue 1: nói <b>điểm xuất phát, điểm đến, thời gian/khoảng cách</b>: Route A starts at … It takes … minutes."); if (!C.compare) tips.push("Clue 2: <b>so sánh</b> ít nhất 2 tính từ: Route A is <b>shorter / faster / safer … than</b> Route B."); if (!C.choose) tips.push("Clue 3: <b>chọn một tuyến</b> và nêu lí do: For a student, I choose Route … <b>because</b> …"); if (!C.check) tips.push("Clue 4: nói em vẫn phải <b>kiểm tra</b>: A map helps me, but I still check the traffic / surroundings."); if (!(C.intro && C.end)) tips.push("Có đủ <b>Mở bài</b> (Hello everyone. Today I'm going to talk about …) và <b>Kết bài</b> (In short, … Thank you.)."); if (content === 5) good.push("Em trả lời đủ cả 4 gợi ý và có mở – kết bài!");
   const usedL = LINKERS.filter(w => has(new RegExp("\\b" + w + "\\b"))), org = (C.intro ? 1 : 0) + Math.min(3, usedL.length) + (C.end ? 1 : 0);
@@ -156,22 +152,32 @@ function scoreTalk(text, secs, lv) {
 window.__ms = { scoreTalk };
 
 /* ---------- mindmap: ý nào nói được thì bóng đèn sáng vàng ---------- */
+/* Một ý chỉ sáng khi học sinh nói TRỌN ý (cụm mở ý + nội dung đi kèm trong cùng câu), không phải cứ nghe thấy một từ khoá. */
+const norm = text => " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+const CMP = "shorter|longer|faster|slower|simpler|safer|busier|quieter|easier|cheaper|more (?:difficult|dangerous|crowded|convenient|expensive)";
+const cmpN = t => new Set(t.match(new RegExp("\\b(" + CMP + ")\\b", "g")) || []).size;
+const okIntro = t => /\b(hello|hi)\b/.test(t) && /\b(today|i'm going to talk|i am going to talk|let me)\b/.test(t);
+const okMap = t => /\broute (a|b)\b/.test(t) && [/\b(start|starts|from|begin|goes from)\b/, /\b(destination|library|school|park|station|museum|market|to the)\b/, /\b(minutes?|kilometres?|km|metres?|distance|time|bus|walk|walking|bike|foot)\b/].filter(r => r.test(t)).length >= 2;
+const okCompare = t => cmpN(t) >= 2 && /\bthan\b/.test(t);
+const okChoose = t => new RegExp("\\b(i choose|i would choose|i would take|i will take|i recommend|choose route|take route)\\b( [a-z']+){1,14} because( [a-z']+){2,}").test(t);
+const okCheck = t => /\b(check|look at|look around|be careful|make sure)\b( [a-z']+){0,6} (surroundings|traffic|street|road|real|safe|safely|rules)\b/.test(t);
+const okEnd = t => /\b(in short|overall|in conclusion|finally|that's all)\b( [a-z']+){3,}/.test(t) || /\bthank you for listening\b/.test(t);
 const MM = [
-  { id: "intro", pos: [21, 10], title: "👋 Introduction", hints: { A1: "Hello. Today I talk about two routes.", A2: "Hello everyone. Today I'm going to talk about two routes from … to …", B1: "Greet + say the topic and the two places", B2: "Greet + topic + what you will compare" }, re: /\b(hello|hi|today|i'm going to talk|i am going to talk|let me)\b/, subs: [] },
-  { id: "map", pos: [79, 10], title: "📍 Clue 1 · The map", hints: { A1: "Route A starts at … It is … minutes.", A2: "Route A goes from … to … It takes … minutes by …", B1: "start + destination + time/distance + transport", B2: "start + destination + time + distance + transport, both routes" }, re: /\b(start|starts|from|begin|goes from)\b/, subs: [
-    { id: "dest", t: "start · destination", re: /\b(start|starts|from|destination|library|school|park|station|museum|market)\b/ }, { id: "time", t: "minutes · distance", re: /\b(minutes?|kilometres?|km|metres?|distance|time)\b/ }, { id: "trans", t: "by bus · on foot", re: /\b(bus|walk|walking|bike|foot|car)\b/ }] },
-  { id: "compare", pos: [20, 41], title: "⚖️ Clue 2 · Compare A and B", hints: { A1: "Route A is … than Route B.", A2: "Route A is … than Route B. Route B is … than Route A.", B1: "Two comparisons with different adjectives", B2: "Two+ comparisons + Although Route …, Route … is …" }, re: /\b(shorter|longer|faster|slower|simpler|safer|busier|quieter|easier|cheaper|more (difficult|dangerous|crowded|convenient|expensive))\b/, subs: [
-    { id: "adj1", t: "shorter · faster", re: /\b(shorter|longer|faster|slower|simpler|easier)\b/ }, { id: "adj2", t: "safer · busier · quieter", re: /\b(safer|busier|quieter|more (dangerous|crowded))\b/ }, { id: "than", t: "than", re: /\bthan\b/ }] },
-  { id: "choose", pos: [80, 41], title: "✅ Clue 3 · My choice", hints: { A1: "I choose Route … because it is …", A2: "For a student, I choose Route … because it is … and …", B1: "Choose for a stated traveller + a reason", B2: "Choose + reason + why the other route is not as good" }, re: /\b(i choose|i would choose|i would take|i will take|i recommend|choose route|take route)\b/, subs: [
-    { id: "trav", t: "for a student / traveller", re: /\b(traveller|traveler|student|tourist|visitor|child|people)\b/ }, { id: "bec", t: "because …", re: /\bbecause\b/ }] },
-  { id: "check", pos: [21, 76], title: "🔎 Clue 4 · Map check", hints: { A1: "I check the street.", A2: "A map helps me, but I check the … before I go.", B1: "A map helps + what you check + why", B2: "A map helps, but … + two things you check + why it keeps you safe" }, re: /\b(check|look at|look around|be careful|make sure)\b/, subs: [
-    { id: "sur", t: "surroundings · traffic", re: /\b(surroundings|traffic|street|road|real)\b/ }, { id: "but", t: "a map helps, but …", re: /\b(helps?|but|however|still)\b/ }] },
-  { id: "end", pos: [79, 78], title: "🏁 Conclusion", hints: { A1: "In short, I choose Route … Thank you.", A2: "In short, … That's all. Thank you for listening.", B1: "Summarise your choice + thank the listeners", B2: "Summarise + final message + thank the listeners" }, re: /\b(in short|overall|in conclusion|finally|that's all|thank you)\b/, subs: [] }];
+  { id: "intro", pos: [21, 10], title: "👋 Introduction", hints: { A1: "Hello. Today I talk about two routes.", A2: "Hello everyone. Today I'm going to talk about two routes from … to …", B1: "Greet + say the topic and the two places", B2: "Greet + topic + what you will compare" }, ok: okIntro, subs: [] },
+  { id: "map", pos: [79, 10], title: "📍 Clue 1 · The map", hints: { A1: "Route A starts at … It is … minutes.", A2: "Route A goes from … to … It takes … minutes by …", B1: "start + destination + time/distance + transport", B2: "start + destination + time + distance + transport, both routes" }, ok: okMap, subs: [
+    { id: "dest", t: "start · destination", re: /\b(start|starts|from)\b[^]*\b(destination|library|school|park|station|museum|market|to the)\b/ }, { id: "time", t: "minutes · distance", re: /\b[a-z0-9]+ (minutes?|kilometres?|km|metres?)\b/ }, { id: "trans", t: "by bus · on foot", re: /\bby (bus|bike|car)\b|\bon foot\b|\bwalk(ing)?\b/ }] },
+  { id: "compare", pos: [20, 41], title: "⚖️ Clue 2 · Compare A and B", hints: { A1: "Route A is … than Route B.", A2: "Route A is … than Route B. Route B is … than Route A.", B1: "Two comparisons with different adjectives", B2: "Two+ comparisons + Although Route …, Route … is …" }, ok: okCompare, subs: [
+    { id: "adj1", t: "shorter · faster", re: /\b(shorter|longer|faster|slower|simpler|easier)\b/ }, { id: "adj2", t: "safer · busier · quieter", re: /\b(safer|busier|quieter|more (dangerous|crowded))\b/ }, { id: "than", t: "than", re: /\b[a-z]+er than\b|\bmore [a-z]+ than\b/ }] },
+  { id: "choose", pos: [80, 41], title: "✅ Clue 3 · My choice", hints: { A1: "I choose Route … because it is …", A2: "For a student, I choose Route … because it is … and …", B1: "Choose for a stated traveller + a reason", B2: "Choose + reason + why the other route is not as good" }, ok: okChoose, subs: [
+    { id: "trav", t: "for a student / traveller", re: /\bfor (a |an |the )?(traveller|traveler|student|tourist|visitor|child)\b/ }, { id: "bec", t: "because …", re: /\bbecause( [a-z']+){2,}/ }] },
+  { id: "check", pos: [21, 76], title: "🔎 Clue 4 · Map check", hints: { A1: "I check the street.", A2: "A map helps me, but I check the … before I go.", B1: "A map helps + what you check + why", B2: "A map helps, but … + two things you check + why it keeps you safe" }, ok: okCheck, subs: [
+    { id: "sur", t: "surroundings · traffic", re: /\b(surroundings|traffic|street|road)\b/ }, { id: "but", t: "a map helps, but …", re: /\bhelps?\b[^]*\b(but|however|still)\b/ }] },
+  { id: "end", pos: [79, 78], title: "🏁 Conclusion", hints: { A1: "In short, I choose Route … Thank you.", A2: "In short, … That's all. Thank you for listening.", B1: "Summarise your choice + thank the listeners", B2: "Summarise + final message + thank the listeners" }, ok: okEnd, subs: [] }];
 const LINKW = ["and", "but", "because", "so", "also", "however", "although", "finally"];
 const TOTAL = MM.length + MM.reduce((a, n) => a + n.subs.length, 0) + LINKW.length;
-function detect(text) { const t = " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ", on = new Set();
-  for (const n of MM) { if (n.re.test(t)) on.add(n.id); for (const s of n.subs) if (s.re.test(t)) on.add(s.id); }
-  for (const w of LINKW) if (new RegExp("\\b" + w + "\\b").test(t)) on.add("w_" + w);
+function detect(text) { const t = norm(text), on = new Set();
+  for (const n of MM) { if (!n.ok(t)) continue; on.add(n.id); for (const s of n.subs) if (s.re.test(t)) on.add(s.id); }
+  if (t.trim().split(" ").length >= 6) for (const w of LINKW) if (new RegExp("\\b" + w + "\\b").test(t)) on.add("w_" + w);
   return on; }
 window.__ms.detect = detect;
 
@@ -215,12 +221,12 @@ function talk() {
 h("div", null, h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "SPEAK"), "Give your talk"), mic, tm, msg),
       h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "📝 What you said"), ta, h("div", { class: "mu" }, "Target: ≥ " + LV[level].words + " words · " + LV[level].secs + "+ seconds"),
         h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("intro"); } }, "← Level"),
-          h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", result.total, 20, text); win(); render("done"); } }, "⭐ Score my talk"))))));
+          h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", Math.round(result.total) / 2, 10, text); win(); render("done"); } }, "⭐ Score my talk"))))));
   refresh();
 }
 function done() {
   const r = result, stars = r.total >= 17 ? 3 : r.total >= 12 ? 2 : r.total >= 7 ? 1 : 0, rows = [["Content · Nội dung", r.content], ["Organisation · Bố cục", r.org], ["Language · Ngôn ngữ", r.lang], ["Fluency · Trôi chảy", r.flu]];
-  view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "RESULT"), "Your talk"), h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)), h("div", { class: "big" }, r.total + " / 20"),
+  view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "RESULT"), "Your talk"), h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)), h("div", { class: "big" }, (Math.round(r.total) / 2) + " / 10"),
     h("p", null, stars === 3 ? "🌟 Excellent! You're a speaking star!" : stars === 2 ? "👍 Good job! Just a few more ideas." : stars === 1 ? "💪 Nice try! Read the tips and speak again." : "🌱 Keep practising! Listen to the model talk and try again."), h("p", { class: "mu" }, "💡 Ideas lit up: " + r.lit + " / " + TOTAL),
     h("div", { style: "text-align:left;max-width:560px;margin:10px auto" }, rows.map(([n, v]) => h("div", { class: "crit" }, h("span", null, n), h("div", { class: "bar" }, h("i", { style: "width:" + v * 20 + "%" })), h("span", null, v + "/5"))))),
     h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "💡 Tips · Gợi ý"), r.good.map(x => h("div", { class: "tip good", html: "✅ " + esc(x) })), r.tips.length ? r.tips.map(x => h("div", { class: "tip", html: "👉 " + x })) : h("div", { class: "tip good" }, "🎉 No more tips – perfect!"),
