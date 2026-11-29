@@ -246,7 +246,8 @@ setTimeout(function () {   // báo rõ tình trạng nối web, không để dò
 }, 5000);
 const LEARN = !L.noRetry && L.scoring !== "raw";   // điểm lesson = 20% xem bài (ST) + 80% Check-up (CK); các nhiệm vụ khác ghi 0/0 (vẫn lưu điểm thật trong "answers")
 function report(task, score, max, answers, wrong) {
-  if (LEARN) { if (task === "CK") { score = Math.round(score / max * 800) / 10; max = 80; } else if (task !== "ST") { answers = score + "/" + max + (answers ? " | " + answers : ""); score = 0; max = 0; } }
+  if (LEARN) { if (task === "CK") { score = Math.round(score / max * 800) / 100; max = 8; } else if (task !== "ST") { answers = score + "/" + max + (answers ? " | " + answers : ""); score = 0; max = 0; } }
+  else if (max > 0) { score = Math.round(score / max * 1000) / 100; max = 10; }   // mọi điểm về thang 10, có số lẻ (2 chữ số)
   if (typeof window.__bridgeSend === "function") window.__bridgeSend({ taskId: task, level: "", score, max, seconds: Math.round((Date.now() - T0) / 1000), answers: answers || "", wrong: wrong || "" }, statusEl);
   else { statusEl.textContent = "⚠️ Page opened outside the website: " + task + " score " + score + "/" + max + " is shown here only and is NOT sent to your teacher. · Điểm chỉ hiện ở đây, không về cô."; statusEl.className = "status bad"; }
 }
@@ -443,8 +444,8 @@ function checkup(b) {
   submit.onclick = () => { const left = items.filter(x => !x.answered()).length; if (left && !warned) { warned = true; submit.textContent = "⚠️ " + left + " unanswered – click again to submit anyway"; toast("Still " + left + " question(s) to go!", false); return; } let ok = 0; const wrong = [];
     items.forEach(x => { x.show(); if (x.ok()) ok++; else wrong.push(x.no); }); submit.disabled = true;
     const pct = Math.round(100 * ok / items.length), lvl = pct >= 85 ? "🌟 Excellent! You're a superstar!" : pct >= 65 ? "👍 Good job! Keep going!" : "💪 Nice try! Review the lesson and try again.";
-    res.innerHTML = ""; res.append(h("div", { class: "res" }, h("img", { src: OHMIN, alt: "" }), h("h3", null, "Your result: " + ok + "/" + items.length + " (" + pct + "%)"), h("p", null, lvl), wrong.length ? h("p", null, "Review questions: " + wrong.join(", ")) : null,
-      L.noRetry ? h("p", { class: "vi" }, "✅ Bài kiểm tra chỉ làm một lần. Điểm đã được ghi.") : h("button", { class: "btn sec", type: "button", onclick: () => { show(cur); } }, "Try again ↻")));
+    res.innerHTML = ""; res.append(h("div", { class: "res" }, h("img", { src: OHMIN, alt: "" }), h("h3", null, "Your result: " + ok + "/" + items.length + " correct (" + pct + "%)"), h("p", { class: "big" }, "⭐ " + scoreLine(ok, items.length)), h("p", null, lvl), wrong.length ? h("p", null, "Review questions: " + wrong.join(", ")) : null,
+      h("p", { class: "vi" }, "✅ Check-up chỉ làm một lần. Điểm đã được ghi. · Em xem lại các câu sai ở trên để nhớ nhé.")));
     report(b.task || "CK", ok, items.length, items.map(x => x.value() == null ? "-" : x.value()).join("|"), wrong.join(","));
     if (pct >= 60) winFx(pct >= 85 ? "Excellent! You're a superstar!" : "Good job!"); else { SFX.no(); toast("💪 Nice try! Try again!", false); }
     res.scrollIntoView({ behavior: "smooth", block: "center" }); };
@@ -469,7 +470,14 @@ function go(i) { if (i > maxOpen()) { SFX.no(); toast("🔒 Làm xong bài tập
 /* ---------- khung điều hướng ---------- */
 const stage = document.getElementById("stage"), steps = document.getElementById("steps"), prog = document.getElementById("prog"); let cur = 0; const seen = new Set([0]);
 document.getElementById("kicker").textContent = L.kicker; document.getElementById("htitle").textContent = L.title;
-function show(i) { cur = i; const before = seen.size; seen.add(i); if (LEARN && seen.size > before) { const ns = L.sections.filter(x => !x.blocks.some(b => b.t === "checkup")), v = [...seen].filter(k => ns.includes(L.sections[k])).length; report("ST", Math.round(v / ns.length * 200) / 10, 20, "", ""); } const s = L.sections[i]; stage.innerHTML = "";
+const stSections = () => L.sections.filter(x => !x.blocks.some(b => b.t === "checkup"));
+const stPoints = () => { const ns = stSections(); return ns.length ? Math.round([...seen].filter(k => ns.includes(L.sections[k])).length / ns.length * 200) / 100 : 0; };   // điểm xem bài (tối đa 2)
+function scoreLine(ok, n) {   // điểm hiển thị cho học sinh, thang 10
+  if (!LEARN) return "Score: " + (Math.round(ok / n * 1000) / 100) + "/10";
+  const ck = Math.round(ok / n * 800) / 100, st = stPoints(), tot = Math.round((st + ck) * 100) / 100;
+  return "Lesson score: " + tot + "/10  (watching " + st + "/2 + check-up " + ck + "/8)";
+}
+function show(i) { cur = i; const before = seen.size; seen.add(i); if (LEARN && seen.size > before) { const ns = L.sections.filter(x => !x.blocks.some(b => b.t === "checkup")), v = [...seen].filter(k => ns.includes(L.sections[k])).length; report("ST", Math.round(v / ns.length * 200) / 100, 2, "", ""); } const s = L.sections[i]; stage.innerHTML = "";
   const card = h("section", { class: "card sec-" + String(s.short || "").toLowerCase().replace(/[^a-z]/g, "") }, h("h2", null, s.icon + " " + (i + 1) + ". " + s.title), h("div", { class: "vi" }, s.vi || ""));
   s.blocks.forEach(b => { if (b.title && b.t !== "vocab" && b.t !== "video") card.append(h("h3", null, b.title)); if (b.instruction) card.append(h("p", { class: "vi", html: b.instruction })); card.append(BLOCKS[b.t](b)); });
   const wdone = L.sections.some(x => x.blocks.some(y => (y.t === "write" || y.t === "link") && DONE.has(bkey(y))));
