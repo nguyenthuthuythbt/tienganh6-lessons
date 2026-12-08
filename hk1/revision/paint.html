@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNOWLEDGE PICTURE REVEAL | LQD - Test 1</title>
+  <style>
+    :root {
+      /* Stained-Glass Emerald Teal, Burnt Amber & Lime Sail Palette from Reference Image */
+      --bg-studio: #041816;
+      --bg-panel: #082925;
+      --bg-card: #0e3b35;
+      --bg-elevated: #154d45;
+      --border-subtle: #1f6359;
+      --border-amber: #f59e0b;
+      --text-primary: #fefce8;
+      --text-secondary: #fde68a;
+      --accent-amber: #f59e0b;
+      --accent-orange: #ea580c;
+      --accent-gold: #fde047;
+      --accent-lime: #bef264;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-studio: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-studio);
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 16%, #fde047 65%, transparent 100%),
+        radial-gradient(2px 2px at 36% 9%, #bef264 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 15%, #fde047 65%, transparent 100%),
+        radial-gradient(2px 2px at 84% 22%, #f59e0b 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 24% 76%, #bef264 60%, transparent 100%),
+        radial-gradient(2px 2px at 76% 84%, #fefce8 60%, transparent 100%),
+        radial-gradient(circle at 50% 0%, #0d4039 0%, #041816 78%);
+      color: var(--text-primary);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom thick high-contrast scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #041816;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f59e0b, #ea580c);
+      border-radius: 8px;
+      border: 2px solid #041816;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+
+    /* Top Header Studio Bar */
+    .studio-header {
+      background: linear-gradient(90deg, #031210 0%, #0b3631 50%, #031210 100%);
+      border-bottom: 2px solid #d97706;
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 24px rgba(245, 158, 11, 0.2);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .brand-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fde047;
+    }
+
+    .brand-sub {
+      font-size: 1rem;
+      color: #bef264;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-studio {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-studio:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-amber);
+      transform: translateY(-1px);
+    }
+
+    .btn-studio:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary-amber {
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      border-color: #fef08a;
+      font-weight: 900;
+    }
+
+    .btn-primary-amber:hover {
+      background: linear-gradient(135deg, #d9f99d, #fbbf24, #f97316);
+      border-color: #ffffff;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #041816;
+      border-color: #bef264;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 10px 24px;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45);
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+    }
+
+    /* Welcome / Cover Overlay inside Studio */
+    .start-screen {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .start-card {
+      max-width: 920px;
+      width: 100%;
+      background: linear-gradient(180deg, #0a332e 0%, #041a17 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(190, 242, 100, 0.14);
+      text-align: center;
+    }
+
+    .start-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #bef264, #fde047, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .start-subtitle {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      color: #fde68a;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .rule-item {
+      background: var(--bg-card);
+      border: 1px solid #267367;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .rule-item h3 {
+      color: #bef264;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .rule-item p {
+      color: #fefce8;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .btn-start-huge {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      padding: 18px 46px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      font-weight: 900;
+      border: 3px solid #fef08a;
+      cursor: pointer;
+      box-shadow: 0 10px 32px rgba(245, 158, 11, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-start-huge:hover {
+      transform: scale(1.03);
+    }
+    /* Stage / 40-Question Navigator Bar inside Left Column */
+    .navigator-panel {
+      background: #051f1c;
+      border: 2px solid #1f6359;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      border-color: #fef08a;
+      color: #041816;
+      font-weight: 900;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .q-palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .q-palette {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .q-pill {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid #1f6359;
+      background: #092c27;
+      color: #fefce8;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .q-pill:hover {
+      transform: translateY(-2px);
+      border-color: #bef264;
+    }
+
+    .q-pill.answered {
+      background: #134e46;
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .q-pill.current {
+      outline: 3px solid #bef264;
+      outline-offset: 1px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #041816;
+    }
+
+    /* Strict 2-Column Layout: Left Stage & Reading | Right Navigator & Question */
+    .workspace-container {
+      display: none;
+      width: 100%;
+      padding: 8px 16px 24px;
+    }
+
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(280px, 42%) minmax(340px, 58%);
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+      margin-top: 0;
+    }
+
+    @media (max-width: 640px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Stage / 40-Question Navigator Bar inside Right Column */
+    .navigator-panel {
+      background: var(--bg-panel);
+      border: 2px solid #2b446e;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fde047;
+      color: #05080f;
+      font-weight: 900;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .q-palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .q-palette {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .q-pill {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid #2b446e;
+      background: #0f1c30;
+      color: #fffbeb;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .q-pill:hover {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+    }
+
+    .q-pill.answered {
+      background: #1d3b66;
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .q-pill.current {
+      outline: 3px solid #fde047;
+      outline-offset: 1px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #05080f;
+    }
+
+    .q-pill.unanswered-alert {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.28);
+      animation: pulseWarn 1.2s infinite;
+    }
+
+    .q-pill.review-correct {
+      background: #059669 !important;
+      border-color: #6ee7b7 !important;
+      color: #ffffff !important;
+    }
+
+    .q-pill.review-wrong {
+      background: #e11d48 !important;
+      border-color: #fda4af !important;
+      color: #ffffff !important;
+    }
+
+    .q-pill .flag-star {
+      position: absolute;
+      top: -6px;
+      right: -3px;
+      font-size: 0.85rem;
+      color: #fde047;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+    }
+
+    /* Left Panel: Interactive Picture Reveal Board & Passage */
+    .left-game-panel {
+      background: var(--bg-panel);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-studio);
+      position: sticky;
+      top: 82px;
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .left-game-panel {
+        position: static;
+      }
+    }
+
+    .game-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #267367;
+    }
+
+    .status-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #041816;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d97706;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #bef264);
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #041816;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    .artwork-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tiles-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 2px;
+      background: rgba(4, 24, 22, 0.15);
+      transition: opacity 0.25s ease;
+    }
+
+    .tiles-overlay.peek-mode {
+      opacity: 0.08;
+    }
+
+    .puzzle-tile {
+      background: linear-gradient(145deg, rgba(14, 59, 53, 0.88), rgba(5, 29, 26, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #bef264;
+      color: #bef264;
+    }
+
+    .puzzle-tile.active-tile {
+      border: 2px solid #bef264;
+      background: linear-gradient(145deg, #9a3412, #431407);
+      color: #fef08a;
+      transform: scale(0.96);
+    }
+
+    .puzzle-tile.opened {
+      opacity: 0.12;
+      background: transparent;
+      border-color: rgba(190, 242, 100, 0.25);
+      color: transparent;
+    }
+
+    .puzzle-tile.opened:hover {
+      opacity: 0.78;
+      background: rgba(4, 24, 22, 0.82);
+      color: #bef264;
+    }
+
+    .status-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #05080f;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d97706;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #fde047);
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #05080f;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .artwork-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tiles-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 2px;
+      background: rgba(5, 8, 15, 0.15);
+      transition: opacity 0.25s ease;
+    }
+
+    .tiles-overlay.peek-mode {
+      opacity: 0.08;
+    }
+
+    .puzzle-tile {
+      background: linear-gradient(145deg, rgba(19, 33, 56, 0.86), rgba(8, 15, 29, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #fde047;
+      color: #fde047;
+    }
+
+    .puzzle-tile.active-tile {
+      border: 2px solid #fde047;
+      background: linear-gradient(145deg, #9a3412, #431407);
+      color: #fef08a;
+      transform: scale(0.96);
+    }
+
+    .puzzle-tile.opened {
+      opacity: 0.12;
+      background: transparent;
+      border-color: rgba(253, 224, 71, 0.25);
+      color: transparent;
+    }
+
+    .puzzle-tile.opened:hover {
+      opacity: 0.75;
+      background: rgba(5, 8, 15, 0.8);
+      color: #fde047;
+    }
+
+    .puzzle-tile.wrong-tile {
+      border-color: #f43f5e;
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.88), rgba(76, 5, 25, 0.92));
+      color: #fda4af;
+      animation: shakeTile 0.35s ease;
+    }
+
+    @keyframes shakeTile {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .puzzle-tile.fully-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Left Panel: Smoothly glides up & down with scroll so the whole frame stays aligned */
+    .left-game-panel {
+      background: var(--bg-panel);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-studio);
+      position: relative;
+      top: 0;
+      margin-top: 0;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      min-width: 0;
+    }
+
+    .navigator-panel {
+      background: #080f1d;
+      border: 2px solid #2b446e;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .picture-follower-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Reading Passage Box (Scrollable, High-Contrast Scrollbar) */
+    .passage-box {
+      background: #06211e;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px 22px;
+      max-height: 360px;
+      overflow-y: scroll;
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.85;
+      color: #fefce8;
+    }
+
+    .passage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1f6359;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    /* Blank Badge in Reading Passage & Question */
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      color: #041816;
+      font-weight: 900;
+      font-size: 1.05em;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .blank-badge.inactive-blank {
+      background: #154d45;
+      color: #fde68a;
+      box-shadow: none;
+    }
+
+    .target-keyword {
+      font-weight: 900;
+      color: #bef264;
+      background: rgba(245, 158, 11, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid #bef264;
+    }
+
+    .evidence-highlight {
+      font-weight: 900;
+      color: #041816;
+      background: #bef264;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 14px rgba(190, 242, 100, 0.75);
+    }
+
+    /* Right Panel: Extra Large Question & 2-Row Answer Grid */
+    .right-question-panel {
+      background: var(--bg-panel);
+      border: 2px solid #1f6359;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #1f6359;
+    }
+
+    .q-number-tag {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      color: #041816;
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      font-weight: 900;
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+
+    .q-section-tag {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fdba74;
+    }
+
+    .btn-flag {
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 2px solid #267367;
+      color: #fefce8;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-flag.flagged {
+      background: #7c2d12;
+      border-color: #bef264;
+      color: #fef08a;
+    }
+
+    .q-instruction {
+      font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+      color: #fdba74;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Large Question Stem */
+    .q-stem-box {
+      background: #051f1c;
+      border: 2px solid #1f6359;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 800;
+      line-height: 1.5;
+      color: #fefce8;
+    }
+
+    .sign-svg-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 4px;
+    }
+
+    /* Bold colored underline for pronunciation */
+    u.phonetic-u {
+      text-decoration: underline;
+      text-decoration-color: #f97316;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      color: #bef264;
+      font-weight: 900;
+      padding: 0 2px;
+    }
+
+    .clue-bold {
+      color: #bef264;
+      font-weight: 900;
+      background: rgba(234, 88, 12, 0.35);
+      padding: 1px 7px;
+      border-radius: 6px;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    /* 2-Row Answer Grid (2 columns x 2 rows) */
+    .options-grid-2row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .options-grid-2row.vertical-4row {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 720px) {
+      .options-grid-2row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 3px solid #2b446e;
+      color: #fffbeb;
+      font-size: clamp(18px, 1.6vw, 24px);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      line-height: 1.35;
+    }
+
+    .option-card:hover {
+      background: var(--bg-elevated);
+      border-color: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      background: linear-gradient(135deg, #273e66, #172742);
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4);
+    }
+
+    .option-card.correct-ans {
+      background: #064e3b !important;
+      border-color: #34d399 !important;
+      color: #ecfdf5 !important;
+    }
+
+    .option-card.wrong-ans {
+      background: #881337 !important;
+      border-color: #fb7185 !important;
+      color: #fff1f2 !important;
+    }
+
+    .opt-letter {
+      min-width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #05080f;
+      border: 2px solid #d97706;
+      color: #fde047;
+      font-weight: 900;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .opt-letter {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #05080f;
+      border-color: #ffffff;
+    }
+
+    /* Review Explanation Box (Shown ONLY after Submit) */
+    .explanation-box {
+      display: none;
+      background: #092420;
+      border: 2px solid #10b981;
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #ecfdf5;
+    }
+
+    .explanation-box.wrong-exp {
+      background: #2b101b;
+      border-color: #f43f5e;
+    }
+
+    .exp-title {
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      color: #34d399;
+    }
+
+    .explanation-box.wrong-exp .exp-title {
+      color: #fda4af;
+    }
+
+    /* Bottom Navigation Controls */
+    .q-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 2px solid #2b446e;
+    }
+
+    .btn-nav-large {
+      min-height: 54px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid #3b598a;
+      background: var(--bg-card);
+      color: #fffbeb;
+    }
+
+    .btn-nav-large:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: #fde047;
+    }
+
+    .btn-nav-large:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Custom Modal Dialog (Replaces alert/confirm) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.86);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+
+    .modal-body {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #fffbeb;
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Score Summary Banner in Review Mode */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #0e3b35 0%, #2b180a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .score-highlight {
+      color: #bef264;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STUDIO HEADER -->
+  <header class="studio-header">
+    <div class="brand-box">
+      <div class="brand-badge">LQD - Test 1</div>
+      <div>
+        <div class="brand-title">KNOWLEDGE PICTURE REVEAL</div>
+        <div class="brand-sub">Grade 6 • End-of-Term I Practice</div>
+      </div>
+    </div>
+
+    <div class="header-actions" id="headerControls" style="display: none;">
+      <button type="button" class="btn-studio" id="btnSoundToggle" title="Toggle Sound Effects">
+        🔊 SFX: ON
+      </button>
+      <button type="button" class="btn-studio" id="btnHome">
+        🏠 HOME
+      </button>
+      <button type="button" class="btn-studio" id="btnRestart">
+        🔄 RESTART
+      </button>
+      <button type="button" class="btn-studio btn-submit" id="btnSubmitTest">
+        ✅ SUBMIT TEST
+      </button>
+    </div>
+  </header>
+
+  <!-- START SCREEN -->
+  <section class="start-screen" id="startScreen">
+    <div class="start-card">
+      <div class="start-title">KNOWLEDGE PICTURE REVEAL • LQD - Test 1</div>
+      <div class="start-subtitle">Complete all 40 questions to unlock the hidden masterpiece!</div>
+
+      <div class="rules-grid">
+        <div class="rule-item">
+          <h3>1. Unlock 40 Puzzle Tiles</h3>
+          <p>Each answered question opens its corresponding tile on the left stage. Choose any stage or question freely.</p>
+        </div>
+        <div class="rule-item">
+          <h3>2. Self-Paced Practice</h3>
+          <p>No countdown timer. Change your answers anytime, flag tricky questions (★), and check all 40 before submitting.</p>
+        </div>
+        <div class="rule-item">
+          <h3>3. Evidence-Based Review</h3>
+          <p>After clicking SUBMIT, see your score, exact evidence highlighted in the reading passages, and detailed explanations.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start-huge" id="btnStartGame">
+        ▶ START PRACTICE (40 QUESTIONS)
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE (STRICT 2-COLUMN SPLIT) -->
+  <main class="workspace-container" id="workspaceContainer">
+
+    <!-- 2-COLUMN SPLIT: LEFT (TOP 40-Q BAR + BOTTOM PICTURE) | RIGHT (STUDENT WORKSPACE & PASSAGE) -->
+    <section class="split-stage">
+
+      <!-- LEFT COLUMN: TOP 40 QUESTIONS + BOTTOM PICTURE STAGE -->
+      <div class="left-game-panel" id="leftGamePanel">
+        <!-- TOP: STAGES + 40-QUESTION BAR -->
+        <section class="navigator-panel">
+          <div class="nav-top-row">
+            <div class="stage-tabs" id="stageTabs">
+              <button type="button" class="stage-btn" data-q="1">Stage 1: Q1–12</button>
+              <button type="button" class="stage-btn" data-q="13">Stage 2: Q13–18</button>
+              <button type="button" class="stage-btn" data-q="19">Stage 3: Q19–24</button>
+              <button type="button" class="stage-btn" data-q="25">Stage 4: Q25–30</button>
+              <button type="button" class="stage-btn" data-q="31">Stage 5: Q31–40</button>
+            </div>
+
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#f59e0b;"></i>Current</span>
+              <span><i class="legend-dot" style="background:#059669;"></i>Correct</span>
+              <span><i class="legend-dot" style="background:#e11d48;"></i>Wrong</span>
+              <span><i class="legend-dot" style="background:#0f1c30; border:1px solid #2b446e;"></i>Empty</span>
+              <span>★ Flag</span>
+            </div>
+          </div>
+
+          <div class="q-palette" id="questionPalette"></div>
+        </section>
+
+        <!-- BOTTOM: 40-TILE HIDDEN PICTURE STAGE -->
+        <div class="picture-follower-box" id="pictureFollowerBox">
+          <div class="game-status-bar">
+            <span class="status-label" id="tileProgressLabel">🖼️ Tiles Unlocked: 0 / 40</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-studio" id="btnPeekArt" style="min-height:36px; padding:4px 10px; font-size:0.9rem;">👁️ Peek Art</button>
+              <span style="font-weight:700; color:#fbbf24;" id="stageIndicatorText">Stage 1 / 5</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tileProgressBar"></div>
+          </div>
+
+          <!-- 40-TILE HIDDEN PICTURE STAGE (Starry Night & Golden Clouds Canvas Artwork) -->
+          <div class="puzzle-frame" id="puzzleFrame">
+            <canvas class="artwork-canvas" id="artworkCanvas" width="800" height="600"></canvas>
+
+            <!-- 40 Interactive Tiles Overlay -->
+            <div class="tiles-overlay" id="tilesOverlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SCORE BANNER + READING PASSAGE + STUDENT WORKSPACE -->
+      <div class="right-column-stack">
+
+        <!-- SCORE SUMMARY BANNER (Visible after Submit) -->
+        <div class="score-banner" id="scoreBanner">
+          <div class="score-stats">
+            <span>🎯 Result: <span class="score-highlight" id="scoreCountText">0 / 40</span></span>
+            <span>🏆 Grade (Scale 10): <span class="score-highlight" id="scoreTenText">0.00</span></span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-studio" id="btnFilterAll">All 40</button>
+            <button type="button" class="btn-studio" id="btnFilterWrong">❌ Incorrect / Blank Only</button>
+          </div>
+        </div>
+
+        <!-- READING PASSAGE (Shown above question card when active) -->
+        <div class="passage-box" id="passageContainer" style="display: none;">
+          <div class="passage-header">
+            <span id="passageTitle">📖 READING PASSAGE</span>
+            <span>Scroll ↕</span>
+          </div>
+          <div id="passageContent"></div>
+        </div>
+
+        <!-- LARGE QUESTION & 2-ROW OPTION GRID (STUDENT WORKSPACE) -->
+        <div class="right-question-panel" id="rightQuestionPanel">
+          <div>
+            <div class="q-meta-bar">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="q-number-tag" id="qNumberLabel">Question 1</span>
+                <span class="q-section-tag" id="qSectionLabel">Phonetics</span>
+              </div>
+              <button type="button" class="btn-flag" id="btnFlagQuestion">☆ Flag for Review</button>
+            </div>
+
+            <p class="q-instruction" id="qInstruction" style="margin-top:14px;"></p>
+
+            <div class="q-stem-box" id="qStemBox" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- 2-ROW ANSWER GRID -->
+          <div class="options-grid-2row" id="optionsGrid"></div>
+
+          <!-- EXPLANATION & EVIDENCE (Only visible after Submit) -->
+          <div class="explanation-box" id="explanationBox">
+            <div class="exp-title" id="expTitle"></div>
+            <div id="expBody"></div>
+          </div>
+
+          <!-- PREVIOUS / NEXT QUESTION BUTTONS -->
+          <div class="q-footer-nav">
+            <button type="button" class="btn-nav-large" id="btnPrevQ">⬅ Previous</button>
+            <span style="font-size:1.05rem; font-weight:700; color:#fdba74;" id="keyboardHint">
+              Keys: A–D • Arrows ← / →
+            </span>
+            <button type="button" class="btn-nav-large" id="btnNextQ">Next ➡</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">Notice</div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+(function(){
+  var po=new URLSearchParams(location.search).get('po')||'';
+  if(window.parent===window||!/^https?:\/\//.test(po))return;
+  var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,k=function(x){return 'web:'+x};
+  P.getItem=function(x){var v=g.call(this,k(x));try{if(v&&JSON.parse(v).submitted)return null}catch(e){}return v};
+  P.setItem=function(x,v){return s.call(this,k(x),v)};
+  P.removeItem=function(x){return r.call(this,k(x))};
+})();
+</script>
+<script>
+    /**
+     * Render Stained-Glass Emerald Night, Crescent Moon & Golden Sailboat Artwork on HTML5 Canvas
+     */
+    function drawMasterpieceCanvas() {
+      const canvas = document.getElementById("artworkCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = 800;
+      const H = 600;
+
+      // 1. Deep Emerald-Teal Night Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+      skyGrad.addColorStop(0, "#031715");
+      skyGrad.addColorStop(0.55, "#07342f");
+      skyGrad.addColorStop(1, "#0d4f47");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H * 0.62);
+
+      // 2. Twinkling Golden Stars in the Emerald Sky
+      const stars = [
+        [240, 85, 2], [295, 65, 2.5], [355, 110, 2], [445, 70, 3], [510, 95, 2],
+        [565, 130, 2.5], [270, 150, 2], [420, 145, 2.5], [490, 175, 2], [330, 195, 2],
+        [460, 220, 2], [535, 205, 1.5], [220, 120, 1.5], [390, 90, 2], [595, 95, 2]
+      ];
+      stars.forEach(([x, y, r]) => {
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3. Glowing Lime-Gold Crescent Moon
+      ctx.save();
+      ctx.shadowColor = "#bef264";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = "#ecfccb";
+      ctx.beginPath();
+      ctx.arc(365, 145, 36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#062e29";
+      ctx.beginPath();
+      ctx.arc(365, 133, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Amber-Orange Stained-Glass Horizon Clouds & Distant Mountains
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.moveTo(0, 315);
+      ctx.quadraticCurveTo(180, 270, 360, 295);
+      ctx.quadraticCurveTo(560, 240, 800, 265);
+      ctx.lineTo(800, 365);
+      ctx.lineTo(0, 365);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dark Teal Mountain Silhouette
+      ctx.fillStyle = "#0b3532";
+      ctx.beginPath();
+      ctx.moveTo(0, 365);
+      ctx.lineTo(0, 330);
+      ctx.quadraticCurveTo(150, 305, 300, 335);
+      ctx.quadraticCurveTo(490, 310, 660, 285);
+      ctx.lineTo(800, 275);
+      ctx.lineTo(800, 365);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. Golden Sunset Water & Deep Emerald Foreground Ripples
+      const waterGrad = ctx.createLinearGradient(0, 365, 0, H);
+      waterGrad.addColorStop(0, "#fbbf24");
+      waterGrad.addColorStop(0.35, "#f59e0b");
+      waterGrad.addColorStop(0.62, "#0d4a43");
+      waterGrad.addColorStop(1, "#041c1a");
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, 365, W, H - 365);
+
+      // Mosaic Water Ripples & Shimmering Lime/Gold Reflections
+      for (let row = 0; row < 12; row++) {
+        const y = 375 + row * 17;
+        for (let col = 0; col < 14; col++) {
+          const x = 30 + col * 54 + (row % 2) * 20;
+          ctx.fillStyle = row < 5
+            ? (col % 2 === 0 ? "rgba(254, 240, 138, 0.55)" : "rgba(217, 119, 6, 0.45)")
+            : (col % 3 === 0 ? "rgba(245, 158, 11, 0.55)" : "rgba(16, 185, 129, 0.35)");
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(x, y, 36, 7, 4) : ctx.rect(x, y, 36, 7);
+          ctx.fill();
+        }
+      }
+
+      // 6. Glowing Lime-Chartreuse Twin-Sailboat & Water Reflection
+      // Reflection waves
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#bef264" : "#fde047";
+        ctx.fillRect(515 + (i % 2) * 6, 405 + i * 16, 68 - i * 4, 9);
+      }
+
+      // Boat Hull
+      ctx.fillStyle = "#041514";
+      ctx.beginPath();
+      ctx.moveTo(475, 385);
+      ctx.lineTo(615, 385);
+      ctx.lineTo(595, 402);
+      ctx.lineTo(492, 402);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main & Fore Glowing Lime-Yellow Sails
+      const sailGrad = ctx.createLinearGradient(490, 260, 595, 380);
+      sailGrad.addColorStop(0, "#d9f99d");
+      sailGrad.addColorStop(0.6, "#a3e635");
+      sailGrad.addColorStop(1, "#4d7c0f");
+      ctx.fillStyle = sailGrad;
+      ctx.strokeStyle = "#041816";
+      ctx.lineWidth = 3;
+
+      // Left Sail
+      ctx.beginPath();
+      ctx.moveTo(548, 265);
+      ctx.quadraticCurveTo(505, 325, 482, 378);
+      ctx.lineTo(548, 378);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Right Sail
+      ctx.beginPath();
+      ctx.moveTo(585, 252);
+      ctx.quadraticCurveTo(558, 315, 552, 378);
+      ctx.lineTo(596, 378);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 7. Framing Autumn-Amber Tree Canopy & Stained-Glass Branches
+      const drawCanopyCluster = (pts) => {
+        pts.forEach(([x, y, r]) => {
+          const g = ctx.createRadialGradient(x, y, 6, x, y, r);
+          g.addColorStop(0, "#f59e0b");
+          g.addColorStop(0.65, "#b45309");
+          g.addColorStop(1, "#451a03");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#1c0a00";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        });
+      };
+      drawCanopyCluster([
+        [45, 45, 72], [135, 35, 65], [225, 25, 55], [40, 145, 68], [115, 165, 52], [45, 245, 62],
+        [755, 45, 75], [665, 35, 65], [575, 28, 52], [755, 145, 68], [685, 165, 54], [755, 235, 58]
+      ]);
+
+      // Bottom Burnt-Orange Shoreline
+      ctx.fillStyle = "#c2410c";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, 545);
+      ctx.quadraticCurveTo(380, 515, 800, 555);
+      ctx.lineTo(800, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Top Center Emblem Banner
+      ctx.fillStyle = "rgba(4, 24, 22, 0.88)";
+      ctx.strokeStyle = "#bef264";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(185, 16, 430, 44, 12);
+      } else {
+        ctx.rect(185, 16, 430, 44);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#bef264";
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("LQD - TEST 1 • EMERALD BAY GALLERY", 400, 45);
+    }
+
+    /**
+     * Separate Exam Data Bank (100% Original English Test Content - LQD Grade 6 Code 601)
+     */
+    const EXAM_DATA = {
+      passages: {
+        P1: {
+          title: "GUIDELINES FOR VISITING MY HOUSE (Questions 13 – 16)",
+          text: `Welcome to my house! When you enter, you will see <span data-ev="13">{{B13}} living room</span> on your left. In the morning, we usually <span data-ev="14">{{B14}} breakfast</span> in the dining area, which is next to the kitchen. The walls in the living room are <span data-ev="15">{{B15}}, making the space look bright and cozy</span>. You can put <span data-ev="16">{{B16}} shoes</span> in the shoe rack by the door.`
+        },
+        P2: {
+          title: "LOGICAL TEXT & PARAGRAPH COMPLETION (Questions 17 – 18)",
+          text: `My new friend’s name is Lan. She is very beautiful with <span data-ev="17">long black hair</span>. {{B17}}.<br><br>
+          <strong>Sentences to arrange:</strong><br>
+          <em>(a) She lives in a house in the city.</em><br>
+          <em>(b) I love her smile, and it makes me feel comfortable.</em><br>
+          <em>(c) Near her house, there is <span data-ev="18">a supermarket, a bank, a post office and a clinic</span>.</em><br><br>
+          <strong>Concluding sentence:</strong> {{B18}}`
+        },
+        P3: {
+          title: "NATURAL WONDERS OF VIETNAM (Questions 19 – 24)",
+          text: `Vietnam has many <span data-ev="19">natural {{B19}}</span>. One of the most famous places is Halong Bay. It <span data-ev="20">{{B20}} its amazing landscape</span> and limestone islands. <span data-ev="21">{{B21}} people</span> come to Halong Bay every year to <span data-ev="22">{{B22}} the bay</span> and enjoy the beautiful views. Another great place to visit is Phong Nha-Kẻ Bàng National Park, which is home to large caves, including Son Doong Cave, the largest cave in the world. The park is very <span data-ev="23">{{B23}} for its stunning caves</span> and the natural beauty of the area. If you enjoy exploring, <span data-ev="24">you {{B24}} definitely</span> visit this incredible place!`
+        },
+        P4: {
+          title: "READING COMPREHENSION: LONDON (Questions 31 – 36)",
+          text: `London is the capital city of the United Kingdom. There are a lot of cars in the city. People go everywhere by car, so <span data-ev="33">traffic in the city centre is heavier than that in the suburbs</span>. It is harder to find a place to park a car than to do it in other areas. <span data-ev="34">The public means of transport is cheaper than cars</span> but the Londoners prefer their own cars. Moreover, there are more and more tourists and visitors coming to London for sightseeing or shopping. At weekends, <span data-ev="31">the streets are noisier and busier</span> than they are on weekdays. Now, traffic jams are worse than ever before.<br><br>
+          Although <span data-ev="36">the living cost in the suburbs and the countryside is cheaper than that in the city centre</span>, most young people <span data-kw="35"><span data-ev="35">prefer</span></span> living in the city centre. London is richer than other cities in the United Kingdom, but it is more <span data-kw="32">polluted</span> because of <span data-ev="32">the city industry, vehicles, and plenty of people</span>.`
+        },
+        P5: {
+          title: "MY NEIGHBORS (Questions 37 – 40)",
+          text: `I have <span data-ev="37">many neighbors</span>. {{B37}} My neighbor, Mrs. Smith, is very friendly and always greets everyone with a smile. She has a beautiful <span data-ev="38">garden with colorful flowers</span>. {{B38}} She often shares her <span data-ev="38">gardening tips</span> with others.<br><br>
+          Mr. Johnson, who lives next door, is very helpful and generous. He enjoys fixing things and often lends a hand when someone needs assistance. His personality is friendly, making everyone feel at ease. Sometimes, we gather at his place for a barbecue. <span data-ev="39">Although Mr. Lee is a bit reserved,</span> {{B39}}. He loves <span data-ev="40">taking long walks around the neighborhood</span> {{B40}}<br><br>
+          These neighbors make my community feel like home. We all have different backgrounds, but we support each other in many ways.`
+        }
+      },
+      questions: [
+        {
+          id: 1,
+          section: "Pronunciation",
+          instruction: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+          stem: "Choose the word with a different underlined vowel sound:",
+          options: {
+            A: "l<u class='phonetic-u'>i</u>ve",
+            B: "w<u class='phonetic-u'>i</u>de",
+            C: "b<u class='phonetic-u'>i</u>cycle",
+            D: "exc<u class='phonetic-u'>i</u>ting"
+          },
+          answer: "A",
+          evidenceText: "live /lɪv/ vs. wide /waɪd/, bicycle /ˈbaɪsɪkl/, exciting /ɪkˈsaɪtɪŋ/",
+          explanation: "Chữ 'i' trong 'live' phát âm là /ɪ/, trong khi ở 'wide', 'bicycle' và 'exciting' đều phát âm là /aɪ/."
+        },
+        {
+          id: 2,
+          section: "Pronunciation",
+          instruction: "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+          stem: "Choose the word with a different underlined consonant sound:",
+          options: {
+            A: "<u class='phonetic-u'>t</u>end",
+            B: "<u class='phonetic-u'>t</u>ell",
+            C: "<u class='phonetic-u'>th</u>ank",
+            D: "<u class='phonetic-u'>t</u>eam"
+          },
+          answer: "C",
+          evidenceText: "thank /θæŋk/ vs. tend /tend/, tell /tel/, team /tiːm/",
+          explanation: "Phụ âm đầu 'th' trong 'thank' phát âm là /θ/, còn chữ 't' trong các từ còn lại phát âm là /t/."
+        },
+        {
+          id: 3,
+          section: "Word Stress",
+          instruction: "Mark the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.",
+          stem: "Choose the word with a different primary stress position:",
+          options: {
+            A: "surround",
+            B: "swimming",
+            C: "compass",
+            D: "history"
+          },
+          answer: "A",
+          evidenceText: "sur'round (trọng âm 2) vs. 'swimming, 'compass, 'history (trọng âm 1)",
+          explanation: "'surround' nhấn âm tiết thứ 2 (/səˈraʊnd/); các từ còn lại nhấn âm tiết thứ 1."
+        },
+        {
+          id: 4,
+          section: "Word Stress",
+          instruction: "Mark the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.",
+          stem: "Choose the word with a different primary stress position:",
+          options: {
+            A: "countryside",
+            B: "difficult",
+            C: "beautiful",
+            D: "convenient"
+          },
+          answer: "D",
+          evidenceText: "con'venient (trọng âm 2) vs. 'countryside, 'difficult, 'beautiful (trọng âm 1)",
+          explanation: "'convenient' nhấn âm tiết thứ 2 (/kənˈviːniənt/); ba từ còn lại nhấn âm tiết thứ 1."
+        },
+        {
+          id: 5,
+          section: "Grammar & Vocabulary",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "That building is _________ than this one.",
+          options: {
+            A: "tall",
+            B: "taller",
+            C: "more tall",
+            D: "more taller"
+          },
+          answer: "B",
+          evidenceText: "taller ... than",
+          explanation: "So sánh hơn với tính từ ngắn 'tall' thêm đuôi '-er' -> 'taller than'."
+        },
+        {
+          id: 6,
+          section: "Grammar & Vocabulary",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Life in the countryside is ____________ life in the city.",
+          options: {
+            A: "different from",
+            B: "so busy as",
+            C: "the same as",
+            D: "like"
+          },
+          answer: "A",
+          evidenceText: "different from",
+          explanation: "Cấu trúc 'be different from' (khác với) phù hợp nghĩa so sánh cuộc sống ở nông thôn và thành thị."
+        },
+        {
+          id: 7,
+          section: "Communication",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Nam and John are talking to each other about their father.<br>John: “My father’s tall and brown. ___________.”<br>Nam: “My father is thin and he has broad shoulders.”",
+          options: {
+            A: "“What does your father look like?”",
+            B: "“What is your father like?”",
+            C: "“What does your father like?”",
+            D: "“What does your father like to do?”"
+          },
+          answer: "A",
+          evidenceText: "thin and he has broad shoulders (ngoại hình)",
+          explanation: "Câu trả lời miêu tả ngoại hình ('thin and he has broad shoulders') nên câu hỏi phải dùng 'What does + S + look like?'."
+        },
+        {
+          id: 8,
+          section: "Grammar & Vocabulary",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "There are 30 _____ in this class.",
+          options: {
+            A: "child",
+            B: "childs",
+            C: "children",
+            D: "childrens"
+          },
+          answer: "C",
+          evidenceText: "30 children (danh từ số nhiều bất quy tắc)",
+          explanation: "Danh từ số nhiều bất quy tắc của 'child' là 'children'."
+        },
+        {
+          id: 9,
+          section: "Grammar & Vocabulary",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Lisa asked Marry the way to the railway station.<br>Lisa: “Excuse me. Can you tell me the way to the railway station?”<br>Marry: “___________ the second turning ___________ the right”.",
+          options: {
+            A: "Take – in",
+            B: "Take – on",
+            C: "Get – in",
+            D: "Get – on"
+          },
+          answer: "B",
+          evidenceText: "Take the second turning on the right",
+          explanation: "Cụm từ chỉ đường chuẩn: 'Take the second turning on the right' (Rẽ ở lối rẽ thứ hai bên tay phải)."
+        },
+        {
+          id: 10,
+          section: "Prepositions",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Tiffany is sleeping _______ her mum and dad.",
+          options: {
+            A: "under",
+            B: "between",
+            C: "at",
+            D: "in"
+          },
+          answer: "B",
+          evidenceText: "between her mum and dad",
+          explanation: "Giới từ 'between' (ở giữa hai người/vật) đi với cấu trúc 'between A and B'."
+        },
+        {
+          id: 11,
+          section: "Verb Tenses",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Don’t phone David right now. He _______ volleyball with his friends now.",
+          options: {
+            A: "is playing",
+            B: "plays",
+            C: "playing",
+            D: "are playing"
+          },
+          answer: "A",
+          evidenceText: "right now ... now -> is playing",
+          explanation: "Dấu hiệu 'right now / now' chia thì hiện tại tiếp diễn; chủ ngữ 'He' số ít đi với 'is playing'."
+        },
+        {
+          id: 12,
+          section: "Quantifiers",
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Peter never feels lonely. He has got _________ friends.",
+          options: {
+            A: "much",
+            B: "so much",
+            C: "many",
+            D: "a great deal"
+          },
+          answer: "C",
+          evidenceText: "many + friends (danh từ đếm được số nhiều)",
+          explanation: "'friends' là danh từ đếm được số nhiều nên dùng 'many' (nhiều)."
+        },
+        {
+          id: 13,
+          passageId: "P1",
+          blankNum: 13,
+          section: "Announcement Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the announcement.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "a", B: "an", C: "the", D: "Ø (no article)" },
+          answer: "C",
+          evidenceText: "the living room",
+          explanation: "Dùng mạo từ xác định 'the' trước danh từ chỉ phòng cụ thể trong ngôi nhà ('the living room')."
+        },
+        {
+          id: 14,
+          passageId: "P1",
+          blankNum: 14,
+          section: "Announcement Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the announcement.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "eats", B: "have", C: "make", D: "do" },
+          answer: "B",
+          evidenceText: "we usually have breakfast",
+          explanation: "Cụm động từ 'have breakfast' (ăn sáng) chia nguyên thể với chủ ngữ 'we'."
+        },
+        {
+          id: 15,
+          passageId: "P1",
+          blankNum: 15,
+          section: "Announcement Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the announcement.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "blue", B: "small", C: "high", D: "tall" },
+          answer: "A",
+          evidenceText: "walls ... are blue, making the space look bright and cozy",
+          explanation: "Tính từ chỉ màu sắc 'blue' (màu xanh dương) hợp nghĩa với 'making the space look bright and cozy'."
+        },
+        {
+          id: 16,
+          passageId: "P1",
+          blankNum: 16,
+          section: "Announcement Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the announcement.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "my", B: "your", C: "it", D: "our" },
+          answer: "B",
+          evidenceText: "You can put your shoes",
+          explanation: "Tính từ sở hữu 'your' tương ứng với chủ ngữ 'You' ở đầu câu."
+        },
+        {
+          id: 17,
+          passageId: "P2",
+          blankNum: 17,
+          section: "Paragraph Coherence",
+          instruction: "Put the sentences (a–c) in the correct order, then fill in the blank to make a logical text.",
+          stem: "Choose the logical order for blank {{BLANK_REF}}:",
+          options: { A: "b - a - c", B: "a - c - b", C: "c - b - a", D: "b - c - a" },
+          answer: "A",
+          evidenceText: "long black hair -> (b) I love her smile -> (a) lives in a house -> (c) Near her house",
+          explanation: "Từ khóa liên kết: Câu mở đầu tả ngoại hình ('long black hair') nối tiếp ý (b) tả nụ cười ('her smile'), sau đó chuyển sang nơi ở (a) ('a house') rồi đến tiện ích xung quanh nhà (c) ('Near her house')."
+        },
+        {
+          id: 18,
+          passageId: "P2",
+          blankNum: 18,
+          section: "Paragraph Coherence",
+          instruction: "Choose the sentence that can end the text (in Question 17) most appropriately.",
+          stem: "Choose the best concluding sentence for blank {{BLANK_REF}}:",
+          options: {
+            A: "It’s very convenient and wonderful to live there because she can get anything she wants.",
+            B: "I don’t like to live there because it is not inconvenient and modern.",
+            C: "She often plays badminton in her free time with me after school.",
+            D: "Lan doesn’t like tidying her house."
+          },
+          answer: "A",
+          evidenceText: "supermarket, a bank, a post office and a clinic -> convenient ... get anything she wants",
+          explanation: "Từ khóa liên kết: Câu (c) liệt kê đầy đủ tiện ích ('supermarket, bank, post office, clinic') dẫn tới câu kết (A) khẳng định sự tiện lợi ('convenient', 'get anything she wants')."
+        },
+        {
+          id: 19,
+          passageId: "P3",
+          blankNum: 19,
+          section: "Guided Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the passage.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "landscape", B: "wonder", C: "follow", D: "discovered" },
+          answer: "B",
+          evidenceText: "natural wonder (danh từ)",
+          explanation: "Sau 'many natural' cần một danh từ; 'wonder' (kỳ quan thiên nhiên) là danh từ duy nhất phù hợp về nghĩa."
+        },
+        {
+          id: 20,
+          passageId: "P3",
+          blankNum: 20,
+          section: "Guided Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the passage.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "hang out", B: "famous in", C: "put on", D: "is known for" },
+          answer: "D",
+          evidenceText: "is known for its amazing landscape",
+          explanation: "Cấu trúc 'be known for + N' (nổi tiếng về điều gì)."
+        },
+        {
+          id: 21,
+          passageId: "P3",
+          blankNum: 21,
+          section: "Guided Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the passage.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "Much", B: "Many", C: "More", D: "Some" },
+          answer: "B",
+          evidenceText: "Many people",
+          explanation: "'people' là danh từ đếm được số nhiều nên dùng 'Many' (Nhiều người)."
+        },
+        {
+          id: 22,
+          passageId: "P3",
+          blankNum: 22,
+          section: "Guided Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the passage.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "visit", B: "with", C: "live", D: "by" },
+          answer: "A",
+          evidenceText: "to visit the bay",
+          explanation: "Sau 'to' chỉ mục đích cần động từ nguyên thể 'visit' (tham quan vịnh)."
+        },
+        {
+          id: 23,
+          passageId: "P3",
+          blankNum: 23,
+          section: "Guided Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the passage.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "islands", B: "cave", C: "beautiful", D: "pretty" },
+          answer: "C",
+          evidenceText: "is very beautiful for its stunning caves",
+          explanation: "Sau 'is very' cần tính từ miêu tả vẻ đẹp hùng vĩ của vườn quốc gia: 'beautiful'."
+        },
+        {
+          id: 24,
+          passageId: "P3",
+          blankNum: 24,
+          section: "Guided Cloze",
+          instruction: "Choose the correct option that best fits the numbered blank in the passage.",
+          stem: "Select the best option for blank {{BLANK_REF}}:",
+          options: { A: "shall", B: "should", C: "may", D: "can" },
+          answer: "B",
+          evidenceText: "you should definitely visit",
+          explanation: "Động từ khuyết thiếu 'should' dùng để đưa ra lời khuyên chân thành ('bạn nhất định nên ghé thăm')."
+        },
+        {
+          id: 25,
+          section: "Sentence Transformation",
+          instruction: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+          stem: "Let's put those new chairs in the dining room.",
+          options: {
+            A: "Could you put those new chairs in the dining room?",
+            B: "Do you mind putting those new chairs in the dining room?",
+            C: "How about putting those new chairs in the dining room.",
+            D: "How about putting those new chairs in the dining room?"
+          },
+          answer: "D",
+          evidenceText: "Let's + V = How about + V-ing ... ?",
+          explanation: "Cấu trúc gợi ý: 'Let's + V' tương đương với 'How about + V-ing ...?' (lưu ý dấu chấm hỏi '?' ở cuối câu D)."
+        },
+        {
+          id: 26,
+          section: "Sentence Transformation",
+          instruction: "Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.",
+          stem: "My room is smaller than your room.",
+          options: {
+            A: "Your room bigger than my room.",
+            B: "Your room is bigger than my room.",
+            C: "Your room is bigger my room.",
+            D: "Your room is biger than my room."
+          },
+          answer: "B",
+          evidenceText: "smaller than <-> is bigger than",
+          explanation: "Phòng tôi nhỏ hơn phòng bạn = Phòng bạn to hơn phòng tôi ('Your room is bigger than my room')."
+        },
+        {
+          id: 27,
+          section: "Sentence Building",
+          instruction: "Mark the letter A, B, C, or D to indicate the sentence that is made from the given cues.",
+          stem: "Go straight/ and then/ turn/ left. The hotel/ your right",
+          options: {
+            A: "Go straight and then to turn left. The hotel is on your right.",
+            B: "Go straight and then turn the left. The hotel is your right.",
+            C: "Go straight and then turn the left. The hotel is on your right.",
+            D: "Go straight and then turn the left. The hotel is at your right."
+          },
+          answer: "C",
+          evidenceText: "Go straight and then turn ... The hotel is on your right",
+          explanation: "Mệnh lệnh thức nối bằng 'and then' giữ nguyên thể động từ 'turn', kết hợp giới từ 'on your right'."
+        },
+        {
+          id: 28,
+          section: "Sentence Building",
+          instruction: "Mark the letter A, B, C, or D to indicate the sentence that is made from the given cues.",
+          stem: "The/ post office/ next/ the hotel.",
+          options: {
+            A: "The post office next to the hotel.",
+            B: "The post office is next to the hotel.",
+            C: "The post office is next the hotel.",
+            D: "The post is office next on the hotel."
+          },
+          answer: "B",
+          evidenceText: "is next to",
+          explanation: "Cấu trúc chỉ vị trí: 'S + is + next to + N' (Bưu điện ở ngay cạnh khách sạn)."
+        },
+        {
+          id: 29,
+          section: "Signs & Notices",
+          instruction: "Read the following sign or notice and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: `What does the sign say?
+          <div class="sign-svg-wrapper">
+            <svg width="136" height="136" viewBox="0 0 120 120" aria-label="No left turn sign">
+              <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#dc2626" stroke-width="10"/>
+              <path d="M72 88 V52 Q72 44 64 44 H40" fill="none" stroke="#111827" stroke-width="9" stroke-linecap="round"/>
+              <polygon points="28,44 44,33 44,55" fill="#111827"/>
+              <line x1="23" y1="23" x2="97" y2="97" stroke="#dc2626" stroke-width="10"/>
+            </svg>
+          </div>`,
+          options: {
+            A: "You must be careful on the left.",
+            B: "You must turn left.",
+            C: "You must give way to vehicles on the left.",
+            D: "You mustn't turn left."
+          },
+          answer: "D",
+          evidenceText: "Biển cấm rẽ trái = You mustn't turn left",
+          explanation: "Biển báo vòng tròn viền đỏ gạch chéo đè lên mũi tên rẽ trái có nghĩa là 'Cấm rẽ trái' (You mustn't turn left)."
+        },
+        {
+          id: 30,
+          section: "Signs & Notices",
+          instruction: "Read the following sign or notice and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: `What does the notice say?
+          <div class="sign-svg-wrapper">
+            <div style="background:#fffbeb; color:#0f172a; border:3px solid #f59e0b; border-radius:12px; padding:14px 20px; max-width:380px; text-align:center; font-size:18px; line-height:1.45;">
+              <div style="font-weight:900; font-size:20px; margin-bottom:6px; color:#b45309;">Weekly meeting</div>
+              <div style="margin-bottom:6px;">Change of day and time: Tuesday, not Monday.</div>
+              <div style="font-weight:700;">Be there at 9.30 a.m.!</div>
+            </div>
+          </div>`,
+          options: {
+            A: "The meeting is on Monday at 9.30 a.m.",
+            B: "The meeting doesn't usually start at 9.30 a.m.",
+            C: "There is a meeting every Tuesday morning.",
+            D: "There are meetings on both Monday and Tuesday morning."
+          },
+          answer: "B",
+          evidenceText: "Change of day and time ... Be there at 9.30 a.m.!",
+          explanation: "Thông báo ghi rõ 'Change of day and time' (Thay đổi cả ngày và giờ sang 9h30 sáng thứ Ba), chứng tỏ bình thường cuộc họp không bắt đầu lúc 9h30 sáng."
+        },
+        {
+          id: 31,
+          passageId: "P4",
+          section: "Reading Comprehension",
+          instruction: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "How are the streets in London at weekends?",
+          options: {
+            A: "The streets are noisier.",
+            B: "There is less traffic.",
+            C: "Traffic jams are better.",
+            D: "The traffic is not heavier."
+          },
+          answer: "A",
+          evidenceText: "the streets are noisier and busier",
+          explanation: "Dẫn chứng trong bài: 'At weekends, the streets are noisier and busier than they are on weekdays.'"
+        },
+        {
+          id: 32,
+          passageId: "P4",
+          targetKeywordId: 32,
+          section: "Reading Comprehension",
+          instruction: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "The word <span class='target-keyword'>\"polluted\"</span> in the last sentence is CLOSEST in meaning to ___________.",
+          options: { A: "dirty", B: "clean", C: "fresh", D: "pure" },
+          answer: "A",
+          evidenceText: "city industry, vehicles, and plenty of people",
+          explanation: "Từ 'polluted' (bị ô nhiễm do công nghiệp, xe cộ) đồng nghĩa gần nhất với 'dirty' (bẩn, ô nhiễm)."
+        },
+        {
+          id: 33,
+          passageId: "P4",
+          section: "Reading Comprehension",
+          instruction: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "How is the traffic in London?",
+          options: {
+            A: "Traffic in the suburbs is heavier than that in the city centre.",
+            B: "Traffic in the city centre is better than before.",
+            C: "Traffic in the suburbs is better than before.",
+            D: "Traffic in the city centre is heavier than that in the suburbs."
+          },
+          answer: "D",
+          evidenceText: "traffic in the city centre is heavier than that in the suburbs",
+          explanation: "Dẫn chứng trực tiếp ở câu thứ 3 đoạn 1: 'traffic in the city centre is heavier than that in the suburbs'."
+        },
+        {
+          id: 34,
+          passageId: "P4",
+          section: "Reading Comprehension",
+          instruction: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "According to the passage, what is NOT true about London?",
+          options: {
+            A: "London is richer than other cities in the United Kingdom.",
+            B: "London's public means of transport is more expensive than cars.",
+            C: "There are a lot of people in the city centre, especially at weekends.",
+            D: "More and more people come to London for sightseeing."
+          },
+          answer: "B",
+          evidenceText: "The public means of transport is cheaper than cars",
+          explanation: "Bài đọc nêu phương tiện công cộng rẻ hơn ô tô ('cheaper than cars'), nên phát biểu B ('more expensive than cars') là SAI."
+        },
+        {
+          id: 35,
+          passageId: "P4",
+          targetKeywordId: 35,
+          section: "Reading Comprehension",
+          instruction: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "The word <span class='target-keyword'>\"prefer\"</span> in paragraph 2 is OPPOSITE in meaning to ___________.",
+          options: { A: "dislike", B: "like", C: "want", D: "enjoy" },
+          answer: "A",
+          evidenceText: "prefer (thích hơn) >< dislike (không thích)",
+          explanation: "'prefer' (thích hơn, ưa chuộng) trái nghĩa với 'dislike' (không thích)."
+        },
+        {
+          id: 36,
+          passageId: "P4",
+          section: "Reading Comprehension",
+          instruction: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "The living cost in the city centre is _______.",
+          options: {
+            A: "cheaper than that in the suburbs and the countryside",
+            B: "not cheap so more people want to leave there now",
+            C: "not expensive but people like to live in the suburbs and the countryside",
+            D: "more expensive than that in the suburbs and the countryside"
+          },
+          answer: "D",
+          evidenceText: "the living cost in the suburbs and the countryside is cheaper than that in the city centre",
+          explanation: "Chi phí sinh hoạt ở ngoại ô và nông thôn rẻ hơn ở trung tâm thành phố => chi phí ở trung tâm đắt đỏ hơn ('more expensive')."
+        },
+        {
+          id: 37,
+          passageId: "P5",
+          blankNum: 37,
+          section: "Sentence Insertion",
+          instruction: "Four phrases have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option for the blank.",
+          stem: "Choose the best phrase/sentence for blank {{BLANK_REF}}:",
+          options: {
+            A: "Each one has a special personality.",
+            B: "he is always ready to join in our activities",
+            C: "She is very knowledgeable about plants.",
+            D: "because he enjoys the peaceful atmosphere."
+          },
+          answer: "A",
+          evidenceText: "many neighbors -> Each one has a special personality -> Mrs. Smith / Mr. Johnson / Mr. Lee",
+          explanation: "Câu chủ đề giới thiệu chung rằng mỗi người hàng xóm đều có một nét tính cách đặc biệt trước khi miêu tả từng người."
+        },
+        {
+          id: 38,
+          passageId: "P5",
+          blankNum: 38,
+          section: "Sentence Insertion",
+          instruction: "Four phrases have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option for the blank.",
+          stem: "Choose the best phrase/sentence for blank {{BLANK_REF}}:",
+          options: {
+            A: "Each one has a special personality.",
+            B: "he is always ready to join in our activities",
+            C: "She is very knowledgeable about plants.",
+            D: "because he enjoys the peaceful atmosphere."
+          },
+          answer: "C",
+          evidenceText: "garden with colorful flowers -> knowledgeable about plants -> gardening tips",
+          explanation: "Liên kết trực tiếp với từ khóa 'colorful flowers' phía trước và 'gardening tips' phía sau."
+        },
+        {
+          id: 39,
+          passageId: "P5",
+          blankNum: 39,
+          section: "Sentence Insertion",
+          instruction: "Four phrases have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option for the blank.",
+          stem: "Choose the best phrase/sentence for blank {{BLANK_REF}}:",
+          options: {
+            A: "Each one has a special personality.",
+            B: "he is always ready to join in our activities",
+            C: "She is very knowledgeable about plants.",
+            D: "because he enjoys the peaceful atmosphere."
+          },
+          answer: "B",
+          evidenceText: "Although Mr. Lee is a bit reserved, he is always ready to join in our activities",
+          explanation: "Mệnh đề nhượng bộ 'Although Mr. Lee is a bit reserved,' (Mặc dù ông Lee hơi trầm tính) cần một mệnh đề chính tương phản bắt đầu bằng chủ ngữ 'he'."
+        },
+        {
+          id: 40,
+          passageId: "P5",
+          blankNum: 40,
+          section: "Sentence Insertion",
+          instruction: "Four phrases have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option for the blank.",
+          stem: "Choose the best phrase/sentence for blank {{BLANK_REF}}:",
+          options: {
+            A: "Each one has a special personality.",
+            B: "he is always ready to join in our activities",
+            C: "She is very knowledgeable about plants.",
+            D: "because he enjoys the peaceful atmosphere."
+          },
+          answer: "D",
+          evidenceText: "taking long walks around the neighborhood because he enjoys the peaceful atmosphere",
+          explanation: "Mệnh đề chỉ nguyên nhân 'because he enjoys the peaceful atmosphere' giải thích lý do ông Lee thích đi dạo quanh khu phố."
+        }
+      ]
+    };
+
+    /**
+     * Application State & LocalStorage Persistence
+     */
+    const STORAGE_KEY = "LQD_TEST1_PRACTICE_STATE_V1";
+    let state = {
+      started: false,
+      currentQ: 1,
+      answers: {},
+      flagged: {},
+      submitted: false,
+      soundEnabled: true,
+      filterWrongOnly: false
+    };
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentQ: state.currentQ,
+          answers: state.answers,
+          flagged: state.flagged,
+          submitted: state.submitted,
+          soundEnabled: state.soundEnabled
+        }));
+      } catch (e) {
+        console.warn("LocalStorage save skipped:", e);
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.currentQ = parsed.currentQ || 1;
+          state.answers = parsed.answers || {};
+          state.flagged = parsed.flagged || {};
+          state.submitted = Boolean(parsed.submitted);
+          state.soundEnabled = parsed.soundEnabled !== undefined ? parsed.soundEnabled : true;
+        }
+      } catch (e) {
+        console.warn("LocalStorage load skipped:", e);
+      }
+    }
+
+    /**
+     * Web Audio API Short Sound Effects (No external audio files)
+     */
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "select") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "click") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(360, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "submit") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        }
+      } catch (err) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    /**
+     * Custom Modal Helper (Zero alert/confirm usage)
+     */
+    function showModal(title, bodyHtml, buttons) {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const actionsEl = document.getElementById("modalActions");
+      actionsEl.innerHTML = "";
+
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-studio" + (btn.primary ? " btn-primary-amber" : "");
+        b.textContent = btn.label;
+        b.addEventListener("click", () => {
+          modal.style.display = "none";
+          if (btn.onClick) btn.onClick();
+        });
+        actionsEl.appendChild(b);
+      });
+
+      modal.style.display = "flex";
+    }
+
+    /**
+     * Render 40-Tile Puzzle Grid & 40-Question Palette
+     */
+    function renderTilesAndPalette(highlightUnanswered = false) {
+      const tilesOverlay = document.getElementById("tilesOverlay");
+      const paletteEl = document.getElementById("questionPalette");
+      tilesOverlay.innerHTML = "";
+      paletteEl.innerHTML = "";
+
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach(item => {
+        if (state.answers[item.id] === item.answer) correctCount++;
+      });
+
+      document.getElementById("tileProgressLabel").textContent = `🖼️ Unlocked: ${correctCount}/40 (Done: ${answeredCount}/40)`;
+      document.getElementById("tileProgressBar").style.width = `${(correctCount / 40) * 100}%`;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isCurrent = state.currentQ === q.id;
+        const isFlagged = Boolean(state.flagged[q.id]);
+        const isCorrect = state.answers[q.id] === q.answer;
+
+        // 1. Tile on Left Stage (Opens immediately when answered correctly; stays locked on wrong)
+        const tile = document.createElement("div");
+        tile.className = "puzzle-tile";
+        if (state.submitted) {
+          tile.classList.add("fully-revealed");
+        } else if (isAnswered && isCorrect) {
+          tile.classList.add("opened");
+        } else if (isAnswered && !isCorrect) {
+          tile.classList.add("wrong-tile");
+        }
+        if (isCurrent && !state.submitted) {
+          tile.classList.add("active-tile");
+        }
+        tile.textContent = q.id;
+        tile.title = `Go to Question ${q.id}`;
+        tile.addEventListener("click", () => goToQuestion(q.id));
+        tilesOverlay.appendChild(tile);
+
+        // 2. Pill on 40-Question Bar (Immediate green/red status as soon as answered)
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "q-pill";
+        if (isCurrent) pill.classList.add("current");
+        if (isAnswered || state.submitted) {
+          pill.classList.add(isCorrect ? "review-correct" : "review-wrong");
+          if (state.filterWrongOnly && isCorrect) {
+            pill.style.opacity = "0.28";
+          }
+        } else if (highlightUnanswered && !isAnswered) {
+          pill.classList.add("unanswered-alert");
+        }
+
+        pill.textContent = q.id;
+        if (isFlagged) {
+          const star = document.createElement("span");
+          star.className = "flag-star";
+          star.textContent = "★";
+          pill.appendChild(star);
+        }
+
+        pill.addEventListener("click", () => goToQuestion(q.id));
+        paletteEl.appendChild(pill);
+      });
+
+      // Highlight active Stage tab
+      const stageBtns = document.querySelectorAll(".stage-btn");
+      stageBtns.forEach(btn => btn.classList.remove("active"));
+      let stageIdx = 0;
+      if (state.currentQ >= 31) stageIdx = 4;
+      else if (state.currentQ >= 25) stageIdx = 3;
+      else if (state.currentQ >= 19) stageIdx = 2;
+      else if (state.currentQ >= 13) stageIdx = 1;
+      if (stageBtns[stageIdx]) stageBtns[stageIdx].classList.add("active");
+      document.getElementById("stageIndicatorText").textContent = `Stage ${stageIdx + 1} / 5`;
+    }
+
+    /**
+     * Render Reading Passage on Left Column (Single Active Blank Sync + Evidence Highlight)
+     */
+    function renderPassage(q) {
+      const box = document.getElementById("passageContainer");
+      if (!q.passageId) {
+        box.style.display = "none";
+        return;
+      }
+
+      const passageObj = EXAM_DATA.passages[q.passageId];
+      box.style.display = "block";
+      document.getElementById("passageTitle").textContent = `📖 ${passageObj.title}`;
+
+      let html = passageObj.text;
+
+      // Replace {{B13}}..{{B40}}: only the ACTIVE blank shows its bold badge; other blanks show clean ellipsis
+      html = html.replace(/\{\{B(\d+)\}\}/g, (match, numStr) => {
+        const bNum = Number(numStr);
+        const chosenLetter = state.answers[bNum];
+        if (bNum === q.blankNum) {
+          const displayVal = chosenLetter ? `${bNum} (${chosenLetter})` : `${bNum} ______`;
+          return `<span class="blank-badge" id="activeBlankRef">(${displayVal})</span>`;
+        } else {
+          return `<span class="blank-badge inactive-blank">...</span>`;
+        }
+      });
+
+      // Highlight target keyword in Passage immediately if question asks about vocabulary/reference
+      if (q.targetKeywordId) {
+        const kwRegex = new RegExp(`<span data-kw="${q.targetKeywordId}">(.*?)<\\/span>`, "g");
+        html = html.replace(kwRegex, `<span class="target-keyword">$1</span>`);
+      }
+
+      // Highlight Evidence immediately once the question is answered (or after Submit)
+      if (state.answers[q.id] || state.submitted) {
+        const evRegex = new RegExp(`<span data-ev="${q.id}">(.*?)<\\/span>`, "g");
+        html = html.replace(evRegex, `<span class="evidence-highlight" id="activeEvidenceRef">$1</span>`);
+      }
+
+      const contentEl = document.getElementById("passageContent");
+      contentEl.innerHTML = html;
+
+      // Auto-scroll passage to active blank or highlighted evidence
+      setTimeout(() => {
+        const targetEl = document.getElementById("activeEvidenceRef") || document.getElementById("activeBlankRef");
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 60);
+    }
+
+    /**
+     * Render Active Question & 2-Row Option Grid on Right Column
+     */
+    function renderCurrentQuestion() {
+      const q = EXAM_DATA.questions.find(item => item.id === state.currentQ);
+      if (!q) return;
+
+      document.getElementById("qNumberLabel").textContent = `Question ${q.id}`;
+      document.getElementById("qSectionLabel").textContent = q.section;
+      document.getElementById("qInstruction").textContent = q.instruction;
+
+      // Flag button state
+      const flagBtn = document.getElementById("btnFlagQuestion");
+      const isFlagged = Boolean(state.flagged[q.id]);
+      flagBtn.className = "btn-flag" + (isFlagged ? " flagged" : "");
+      flagBtn.textContent = isFlagged ? "★ Flagged" : "☆ Flag for Review";
+
+      // Question stem with matching blank badge if applicable
+      let stemHtml = q.stem;
+      if (q.blankNum) {
+        const chosen = state.answers[q.blankNum];
+        const badgeText = chosen ? `(${q.blankNum}) ${chosen}` : `(${q.blankNum}) ______`;
+        stemHtml = stemHtml.replace("{{BLANK_REF}}", `<span class="blank-badge">${badgeText}</span>`);
+      }
+      document.getElementById("qStemBox").innerHTML = stemHtml;
+
+      // 2-Row Options Grid (or 4-row vertical stack for long sentence choices)
+      const grid = document.getElementById("optionsGrid");
+      const verticalQuestions = [25, 26, 27, 28, 30, 33, 34, 36, 37, 38, 39, 40];
+      grid.className = verticalQuestions.includes(q.id)
+        ? "options-grid-2row vertical-4row"
+        : "options-grid-2row";
+      grid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      const userChoice = state.answers[q.id];
+      const showImmediateFeedback = Boolean(userChoice) || state.submitted;
+
+      letters.forEach(letter => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "option-card";
+
+        if (userChoice === letter) {
+          card.classList.add("selected");
+        }
+
+        if (showImmediateFeedback) {
+          if (letter === q.answer) {
+            card.classList.add("correct-ans");
+          } else if (userChoice === letter && userChoice !== q.answer) {
+            card.classList.add("wrong-ans");
+          }
+        }
+
+        card.innerHTML = `
+          <span class="opt-letter">${letter}</span>
+          <span>${q.options[letter]}</span>
+        `;
+
+        card.addEventListener("click", () => selectAnswer(q.id, letter));
+        grid.appendChild(card);
+      });
+
+      // Immediate Key, Evidence & Explanation Box (Visible right after selecting an answer)
+      const expBox = document.getElementById("explanationBox");
+      if (showImmediateFeedback) {
+        const isCorrect = userChoice === q.answer;
+        expBox.style.display = "block";
+        expBox.className = "explanation-box" + (isCorrect ? "" : " wrong-exp");
+        document.getElementById("expTitle").textContent = isCorrect
+          ? `✅ Correct! Key: ${q.answer}`
+          : `❌ Incorrect (${userChoice ? "Your choice: " + userChoice : "Unanswered"}) • Key: ${q.answer}`;
+
+        document.getElementById("expBody").innerHTML = `
+          <div style="margin-bottom:6px;"><strong>🔑 Evidence / Key Clue:</strong> <span class="evidence-highlight">${q.evidenceText}</span></div>
+          <div><strong>💡 Explanation:</strong> ${q.explanation}</div>
+        `;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      // Prev / Next button states
+      document.getElementById("btnPrevQ").disabled = state.currentQ === 1;
+      document.getElementById("btnNextQ").disabled = state.currentQ === 40;
+
+      renderPassage(q);
+      renderTilesAndPalette(false);
+      syncPictureToQuestionCard();
+      saveDraft();
+    }
+
+    /**
+     * Smoothly moves the entire Left Picture Frame up when scrolling up
+     * and down when scrolling down so it always stays alongside your work.
+     */
+    function syncPictureToQuestionCard() {
+      const leftPanel = document.getElementById("leftGamePanel");
+      const splitStage = document.querySelector(".split-stage");
+      const rightCol = document.querySelector(".right-column-stack");
+      if (!leftPanel || !splitStage || !rightCol) return;
+
+      if (window.innerWidth <= 640) {
+        leftPanel.style.transform = "translateY(0px)";
+        return;
+      }
+
+      const stageTop = splitStage.getBoundingClientRect().top + window.scrollY;
+      const headerOffset = 68;
+      const scrollDistance = window.scrollY + headerOffset - stageTop;
+      const maxOffset = Math.max(0, rightCol.offsetHeight - leftPanel.offsetHeight);
+      const clampedY = Math.max(0, Math.min(scrollDistance, maxOffset));
+
+      leftPanel.style.transform = `translateY(${Math.round(clampedY)}px)`;
+    }
+
+    function selectAnswer(qId, letter) {
+      if (state.submitted) return;
+      const q = EXAM_DATA.questions.find(item => item.id === qId);
+      state.answers[qId] = letter;
+      if (q && letter === q.answer) {
+        playSfx("select");
+      } else {
+        playSfx("wrong");
+      }
+      renderCurrentQuestion();
+    }
+
+    function goToQuestion(qId) {
+      if (qId < 1 || qId > 40) return;
+      state.currentQ = qId;
+      playSfx("click");
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Submit Flow with Unanswered / Flagged Warning
+     */
+    function handleSubmitRequest() {
+      if (state.submitted) return;
+
+      const unanswered = [];
+      const flaggedList = [];
+      for (let i = 1; i <= 40; i++) {
+        if (!state.answers[i]) unanswered.push(i);
+        if (state.flagged[i]) flaggedList.push(i);
+      }
+
+      if (unanswered.length > 0) {
+        renderTilesAndPalette(true);
+        const previewNums = unanswered.slice(0, 12).join(", ") + (unanswered.length > 12 ? "..." : "");
+        showModal(
+          "⚠️ Incomplete Test — Cannot Submit Yet!",
+          `You still have <strong style="color:#fb7185;">${unanswered.length} unanswered question(s)</strong> (highlighted in red on the 40-question bar):<br><br>
+          <span style="color:#fde047; font-weight:800;">Questions: ${previewNums}</span><br><br>
+          Please complete all questions before submitting, or choose "Submit Anyway" if you wish to finish now.`,
+          [
+            {
+              label: `Jump to Question ${unanswered[0]}`,
+              primary: true,
+              onClick: () => goToQuestion(unanswered[0])
+            },
+            {
+              label: "Submit Anyway",
+              primary: false,
+              onClick: () => finalizeSubmission()
+            }
+          ]
+        );
+        return;
+      }
+
+      const flagMsg = flaggedList.length > 0
+        ? `<br><br>Note: You still have <strong>${flaggedList.length}</strong> flagged question(s): <strong>${flaggedList.join(", ")}</strong>.`
+        : "";
+
+      showModal(
+        "✅ Confirm Test Submission",
+        `You have answered all <strong>40 / 40</strong> questions!${flagMsg}<br><br>Are you ready to submit and view your score & highlighted reading evidence?`,
+        [
+          { label: "Review More", primary: false },
+          {
+            label: "Submit Test Now",
+            primary: true,
+            onClick: () => finalizeSubmission()
+          }
+        ]
+      );
+    }
+
+    function finalizeSubmission() {
+      state.submitted = true;
+      playSfx("submit");
+
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const scoreTen = ((correctCount / 40) * 10).toFixed(2);
+      document.getElementById("scoreCountText").textContent = `${correctCount} / 40`;
+      document.getElementById("scoreTenText").textContent = `${scoreTen} / 10`;
+      document.getElementById("scoreBanner").style.display = "flex";
+      document.getElementById("btnSubmitTest").style.display = "none";
+
+      renderCurrentQuestion();
+    }
+
+    function resetAllState(returnHome = false) {
+      state = {
+        started: !returnHome,
+        currentQ: 1,
+        answers: {},
+        flagged: {},
+        submitted: false,
+        soundEnabled: state.soundEnabled,
+        filterWrongOnly: false
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+
+      document.getElementById("scoreBanner").style.display = "none";
+      document.getElementById("btnSubmitTest").style.display = "inline-flex";
+
+      if (returnHome) {
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("workspaceContainer").style.display = "none";
+        document.getElementById("headerControls").style.display = "none";
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * Event Bindings & Keyboard Support
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      drawMasterpieceCanvas();
+      loadDraft();
+
+      const updateSoundBtn = () => {
+        document.getElementById("btnSoundToggle").textContent = state.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      };
+      updateSoundBtn();
+
+      document.getElementById("btnStartGame").addEventListener("click", () => {
+        state.started = true;
+        playSfx("submit");
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("workspaceContainer").style.display = "flex";
+        document.getElementById("headerControls").style.display = "flex";
+
+        if (state.submitted) {
+          finalizeSubmission();
+        } else {
+          renderCurrentQuestion();
+        }
+      });
+
+      document.getElementById("btnSoundToggle").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        updateSoundBtn();
+        if (state.soundEnabled) playSfx("click");
+        saveDraft();
+      });
+
+      document.getElementById("btnHome").addEventListener("click", () => {
+        showModal(
+          "🏠 Return to Home Screen?",
+          "Your current progress is saved automatically. Do you want to return to the start screen?",
+          [
+            { label: "Stay Here", primary: false },
+            {
+              label: "Go to Home",
+              primary: true,
+              onClick: () => {
+                state.started = false;
+                document.getElementById("startScreen").style.display = "flex";
+                document.getElementById("workspaceContainer").style.display = "none";
+                document.getElementById("headerControls").style.display = "none";
+              }
+            }
+          ]
+        );
+      });
+
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        showModal(
+          "🔄 Restart Test from Scratch?",
+          "This will clear all 40 answers, flags, and reset the puzzle tiles. Are you sure?",
+          [
+            { label: "Cancel", primary: false },
+            {
+              label: "Yes, Reset All",
+              primary: true,
+              onClick: () => resetAllState(false)
+            }
+          ]
+        );
+      });
+
+      document.getElementById("btnSubmitTest").addEventListener("click", handleSubmitRequest);
+
+      document.getElementById("btnFlagQuestion").addEventListener("click", () => {
+        const qId = state.currentQ;
+        state.flagged[qId] = !state.flagged[qId];
+        playSfx("click");
+        renderCurrentQuestion();
+      });
+
+      document.getElementById("btnPrevQ").addEventListener("click", () => goToQuestion(state.currentQ - 1));
+      document.getElementById("btnNextQ").addEventListener("click", () => goToQuestion(state.currentQ + 1));
+
+      document.querySelectorAll(".stage-btn").forEach(btn => {
+        btn.addEventListener("click", () => goToQuestion(Number(btn.dataset.q)));
+      });
+
+      document.getElementById("btnFilterAll").addEventListener("click", () => {
+        state.filterWrongOnly = false;
+        renderTilesAndPalette();
+      });
+
+      document.getElementById("btnFilterWrong").addEventListener("click", () => {
+        state.filterWrongOnly = true;
+        renderTilesAndPalette();
+      });
+
+      const btnPeek = document.getElementById("btnPeekArt");
+      const overlayEl = document.getElementById("tilesOverlay");
+      btnPeek.addEventListener("mousedown", () => overlayEl.classList.add("peek-mode"));
+      btnPeek.addEventListener("mouseup", () => overlayEl.classList.remove("peek-mode"));
+      btnPeek.addEventListener("mouseleave", () => overlayEl.classList.remove("peek-mode"));
+      btnPeek.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        overlayEl.classList.add("peek-mode");
+      });
+      btnPeek.addEventListener("touchend", () => overlayEl.classList.remove("peek-mode"));
+
+      // Keyboard shortcuts: A/B/C/D or 1/2/3/4 to answer, Left/Right arrows to navigate
+      window.addEventListener("keydown", (e) => {
+        if (!state.started || document.getElementById("customModal").style.display === "flex") return;
+        const key = e.key.toUpperCase();
+        if (["A", "B", "C", "D"].includes(key)) {
+          selectAnswer(state.currentQ, key);
+        } else if (["1", "2", "3", "4"].includes(key)) {
+          const map = { "1": "A", "2": "B", "3": "C", "4": "D" };
+          selectAnswer(state.currentQ, map[key]);
+        } else if (e.key === "ArrowLeft") {
+          goToQuestion(state.currentQ - 1);
+        } else if (e.key === "ArrowRight") {
+          goToQuestion(state.currentQ + 1);
+        }
+      });
+
+      window.addEventListener("scroll", syncPictureToQuestionCard, { passive: true });
+      window.addEventListener("resize", syncPictureToQuestionCard);
+
+      // Warn on page reload/exit if user has answered questions and not yet submitted
+      window.addEventListener("beforeunload", (e) => {
+        if (state.started && !state.submitted && Object.keys(state.answers).length > 0) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+    });
+  </script>
+<script>
+/* Nối điểm về web "Tiếng Anh cùng cô Thủy" - phần thêm vào, không đổi trò chơi */
+(function(){
+  var po=new URLSearchParams(location.search).get('po')||'';
+  if(window.parent===window||!/^https?:\/\//.test(po))return;
+  var aid='',wait=null,sent=false,t0=Date.now(),box=null,n=0;
+  function post(m){m.v=1;window.parent.postMessage(m,po)}
+  function say(t,c){
+    if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:20px;font:700 14px system-ui,sans-serif;color:#fff;max-width:92vw;text-align:center;pointer-events:none';document.body.appendChild(box)}
+    box.style.background=c;box.textContent=t;box.style.display='block';
+    if(c==='#15803d')setTimeout(function(){box.style.display='none'},6000);
+  }
+  window.addEventListener('message',function(e){
+    if(e.source!==window.parent||e.origin!==po)return;var m=e.data;if(!m||m.v!==1)return;
+    if(m.type==='GAME_INIT')aid=String(m.attemptId||'');
+    if(m.type==='GAME_ACK'&&wait&&m.submitId===wait){
+      if(m.ok){wait=null;say('✅ Đã gửi điểm cho cô giáo'+(m.late?' (nộp muộn)':''),'#15803d')}
+      else if(m.retry)say('📶 Chưa có mạng - giữ trang này, điểm sẽ tự gửi.','#b45309');
+      else{wait=null;say('⚠️ '+(m.message||'Web chưa nhận điểm'),'#b91c1c')}
+    }
+  });
+  (function hello(){if(!aid&&n++<12){post({type:'GAME_READY'});setTimeout(hello,800)}})();
+  window.__guiDiem=function(right,total,wrong){
+    if(sent||!total)return;sent=true;
+    var id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),tries=0;
+    var p={taskId:'CK',level:'L1',score:Math.round(right/total*1000)/100,max:10,seconds:Math.round((Date.now()-t0)/1000),
+      answers:'Đúng '+right+'/'+total+(wrong.length?'. Sai/chưa làm: '+wrong.map(function(x){return 'Q'+x}).join(', '):'')};
+    wait=id;say('⏳ Đang gửi điểm cho cô giáo…','#b45309');
+    (function go(){
+      if(wait!==id)return;
+      if(++tries>8){say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.','#b91c1c');return}
+      if(aid)post({type:'GAME_SUBMIT',attemptId:aid,submitId:id,payload:p});else post({type:'GAME_READY'});
+      setTimeout(go,aid?3000*tries:1000);
+    })();
+  };
+  function cham(){var w=[];EXAM_DATA.questions.forEach(function(q){if(state.answers[q.id]!==q.answer)w.push(q.id)});window.__guiDiem(EXAM_DATA.questions.length-w.length,EXAM_DATA.questions.length,w)}
+  var cu=finalizeSubmission;finalizeSubmission=function(){var r=cu.apply(this,arguments);cham(); return r};
+})();
+</script>
+</body>
+</html>

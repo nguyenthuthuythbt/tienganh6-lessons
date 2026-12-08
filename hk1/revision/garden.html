@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Garden - English 6 - First Semester Review (LB - Test 1)</title>
+  <style>
+    :root {
+      /* Vibrant Quilted Mosaic Studio Palette */
+      --bg-studio-deep: #0d1026;
+      --bg-studio-surface: #171a3b;
+      --bg-studio-elevated: #241d4e;
+      --bg-studio-card: #1d224b;
+      --border-turquoise: #00a8cc;
+      --border-cerulean: #0088a9;
+      --panel-cerulean: #0b2545;
+      --accent-sun-gold: #ffbe0b;
+      --accent-tangerine: #fb5607;
+      --accent-crimson: #e63946;
+      --accent-emerald: #06d6a0;
+      --text-main: #fffdf7;
+      --text-muted: #d6e4f0;
+      --shadow-studio: 0 18px 40px -6px rgba(5, 7, 20, 0.85), 0 6px 16px -4px rgba(5, 7, 20, 0.65);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top center, #113b5c 0%, #241d4e 48%, #0d1026 100%);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient Studio Backdrop */
+    .garden-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun-orb {
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255, 190, 11, 0.24) 0%, rgba(251, 86, 7, 0.12) 45%, rgba(0, 168, 204, 0.06) 70%, transparent 80%);
+      border-radius: 50%;
+    }
+
+    /* Full-Screen Studio Workspace */
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 98.5vw;
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 12px 16px 36px;
+    }
+
+    /* Studio Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(23, 26, 59, 0.96);
+      border: 2.5px solid var(--border-turquoise);
+      border-radius: var(--radius-lg);
+      padding: 12px 22px;
+      box-shadow: var(--shadow-studio);
+      margin-bottom: 14px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+      border: 2px solid #fff3b0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 32px;
+      box-shadow: 0 4px 16px rgba(251, 86, 7, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      color: var(--accent-sun-gold);
+      text-shadow: 0 2px 12px rgba(251, 86, 7, 0.55);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.1;
+    }
+
+    .brand-title p {
+      font-size: clamp(17px, 1.5vw, 22px);
+      color: #72efdd;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      min-width: 52px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: clamp(17px, 1.3vw, 20px);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-home {
+      background: var(--bg-studio-elevated);
+      color: var(--text-main);
+      border: 2px solid #8338ec;
+    }
+    .btn-home:hover { background: #33296e; }
+
+    .btn-sfx {
+      background: var(--panel-cerulean);
+      color: #72efdd;
+      border: 2px solid var(--border-turquoise);
+    }
+    .btn-sfx.muted {
+      background: #1d224b;
+      color: #8c96b8;
+      border-color: #3a4275;
+    }
+
+    .btn-finish {
+      background: linear-gradient(135deg, var(--accent-tangerine), var(--accent-crimson));
+      border: 2px solid var(--accent-sun-gold);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(230, 57, 70, 0.45);
+    }
+    .btn-finish:hover {
+      background: linear-gradient(135deg, #ff6b24, #f24b59);
+    }
+
+    /* Screens */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* START SCREEN */
+    .start-card {
+      background: var(--bg-studio-surface);
+      border-radius: 28px;
+      border: 2.5px solid var(--border-turquoise);
+      padding: clamp(26px, 4vw, 46px);
+      max-width: 1220px;
+      margin: 18px auto;
+      text-align: center;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 190, 11, 0.18);
+      color: var(--accent-sun-gold);
+      font-weight: 900;
+      font-size: 18px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-sun-gold);
+      margin-bottom: 16px;
+    }
+
+    .start-card h2 {
+      font-size: clamp(34px, 4.6vw, 56px);
+      color: var(--accent-sun-gold);
+      text-shadow: 0 3px 14px rgba(251, 86, 7, 0.45);
+      font-weight: 900;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .start-subtitle {
+      font-size: clamp(19px, 1.7vw, 24px);
+      color: #e0fbfc;
+      max-width: 900px;
+      margin: 0 auto 26px;
+      line-height: 1.6;
+    }
+
+    .stage-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stage-preview-item {
+      background: var(--bg-studio-card);
+      border: 2px solid var(--border-turquoise);
+      border-radius: 18px;
+      padding: 18px 14px;
+    }
+    .stage-preview-item:nth-child(2) { border-color: var(--accent-emerald); }
+    .stage-preview-item:nth-child(3) { border-color: var(--accent-sun-gold); }
+    .stage-preview-item:nth-child(4) { border-color: var(--accent-tangerine); }
+    .stage-preview-item.boss-item {
+      background: rgba(230, 57, 70, 0.22);
+      border-color: var(--accent-crimson);
+    }
+    .stage-preview-item .emoji { font-size: 38px; display: block; margin-bottom: 8px; }
+    .stage-preview-item h3 { font-size: 20px; color: var(--text-main); margin-bottom: 6px; }
+    .stage-preview-item p { font-size: 16px; color: var(--text-muted); line-height: 1.4; }
+
+    .rules-box {
+      background: var(--bg-studio-elevated);
+      border: 2px solid var(--border-cerulean);
+      border-radius: 18px;
+      padding: 20px 26px;
+      text-align: left;
+      font-size: clamp(18px, 1.45vw, 21px);
+      line-height: 1.65;
+      color: #f0f4f8;
+      margin-bottom: 28px;
+    }
+    .rules-box strong { color: var(--accent-sun-gold); }
+    .rules-box ul { margin-top: 8px; padding-left: 24px; }
+    .rules-box li { margin-bottom: 6px; }
+
+    .btn-start-main {
+      background: linear-gradient(135deg, var(--accent-sun-gold), var(--accent-tangerine));
+      border: 2.5px solid #fff3b0;
+      color: #0d1026;
+      font-weight: 900;
+      font-size: clamp(22px, 2.1vw, 28px);
+      padding: 18px 46px;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(251, 86, 7, 0.5);
+    }
+    .btn-start-main:hover {
+      background: linear-gradient(135deg, #ffd166, #ff6b24);
+      transform: translateY(-2px);
+    }
+
+    /* STAGE CONTROL BAR & FRUIT NODES */
+    .stage-control-card {
+      background: var(--bg-studio-surface);
+      border: 2px solid var(--border-turquoise);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-studio);
+      margin-bottom: 16px;
+    }
+
+    .stage-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stage-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-tab-btn {
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2px solid #3a4275;
+      background: var(--bg-studio-card);
+      color: var(--text-muted);
+      font-size: clamp(16px, 1.3vw, 19px);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stage-tab-btn:hover { background: #2a3269; border-color: var(--border-turquoise); }
+    .stage-tab-btn.active {
+      background: linear-gradient(135deg, var(--border-turquoise), var(--border-cerulean));
+      border-color: var(--accent-sun-gold);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 168, 204, 0.45);
+    }
+    .stage-tab-btn.boss-tab.active {
+      background: linear-gradient(135deg, var(--accent-crimson), #7209b7);
+      border-color: var(--accent-sun-gold);
+      color: #ffffff;
+    }
+
+    .score-progress-badge {
+      background: var(--bg-studio-elevated);
+      border: 2px solid var(--accent-sun-gold);
+      color: var(--accent-sun-gold);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: clamp(16px, 1.35vw, 19px);
+      font-weight: 900;
+    }
+
+    .stage-fruits-row {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .stage-fruits-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .fruit-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-studio-card);
+      border: 2px solid #3f4985;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .fruit-node .f-num { font-size: 16px; font-weight: 900; }
+    .fruit-node .f-icon { font-size: 24px; line-height: 1.2; }
+
+    .fruit-node.active {
+      outline: 3.5px solid var(--accent-sun-gold);
+      outline-offset: 1px;
+      transform: translateY(-2px);
+      background: #2b346e;
+    }
+
+    .fruit-node.answered-correct {
+      background: rgba(6, 214, 160, 0.22);
+      border-color: var(--accent-emerald);
+    }
+    .fruit-node.answered-correct .f-num { color: #72efdd; }
+
+    .fruit-node.answered-wrong {
+      background: rgba(230, 57, 70, 0.25);
+      border-color: var(--accent-crimson);
+    }
+    .fruit-node.answered-wrong .f-num { color: #ffb3c1; }
+
+    .fruit-node.skipped {
+      background: rgba(251, 86, 7, 0.24);
+      border-color: var(--accent-tangerine);
+    }
+
+    /* TWO-COLUMN WORKSPACE (NATURAL FIXED-HEIGHT PASSAGE + QUESTION PANEL) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .workspace-grid.has-passage {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid.has-passage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* READING / SIGN PANEL (ELECTRIC CERULEAN & DEEP NAVY) */
+    .passage-panel {
+      background: var(--panel-cerulean);
+      border: 2.5px solid var(--border-turquoise);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .passage-header {
+      background: #081c36;
+      border-bottom: 2px solid var(--border-turquoise);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .passage-label {
+      font-size: clamp(19px, 1.5vw, 22px);
+      font-weight: 900;
+      color: #72efdd;
+    }
+
+    .mobile-passage-controls {
+      display: none;
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-passage-controls { display: flex; }
+    }
+
+    .btn-mini {
+      min-height: 46px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 2px solid var(--border-turquoise);
+      background: var(--bg-studio-card);
+      color: #e0fbfc;
+      cursor: pointer;
+    }
+
+    /* Natural Fixed-Height Scrollable Reading Box with 12px High-Contrast Scrollbar */
+    .passage-scroll-box {
+      padding: 24px 28px;
+      height: 560px;
+      overflow-y: scroll;
+      scrollbar-width: thick;
+      scrollbar-color: var(--border-turquoise) #08152b;
+      font-size: clamp(20px, 1.65vw, 22px);
+      line-height: 1.85;
+      color: var(--text-main);
+      background: var(--panel-cerulean);
+    }
+
+    @media (max-width: 1024px) {
+      .passage-scroll-box {
+        height: 330px;
+      }
+      .passage-scroll-box.expanded {
+        height: 70vh;
+      }
+    }
+
+    .passage-scroll-box::-webkit-scrollbar {
+      width: 12px;
+    }
+    .passage-scroll-box::-webkit-scrollbar-track {
+      background: #08152b;
+      border-radius: 8px;
+    }
+    .passage-scroll-box::-webkit-scrollbar-thumb {
+      background: var(--border-turquoise);
+      border-radius: 8px;
+      border: 2px solid #08152b;
+    }
+
+    .passage-title {
+      font-weight: 900;
+      font-size: 1.2em;
+      color: var(--accent-sun-gold);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .passage-scroll-box p {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    /* Synchronized Blank Badge */
+    .blank-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.95em;
+      border: 3px solid transparent;
+      vertical-align: baseline;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blank-sync-badge.is-active-blank {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px rgba(255, 190, 11, 0.5);
+    }
+
+    /* Clean placeholder for non-active blanks */
+    .blank-clean-placeholder {
+      display: inline-block;
+      color: #93c5fd;
+      font-weight: 700;
+      border-bottom: 3px dashed var(--border-turquoise);
+      padding: 0 8px;
+      margin: 0 2px;
+    }
+
+    /* Synchronized Target Keyword Highlight in Reading & Question */
+    .sync-keyword {
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: var(--accent-sun-gold);
+      color: #0d1026;
+      border-bottom: 4px solid var(--accent-tangerine);
+    }
+
+    /* Evidence Highlight in Passage */
+    .evidence-span {
+      border-radius: 8px;
+      padding: 2px 6px;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .evidence-span.lit {
+      background: var(--accent-sun-gold);
+      color: #0d1026;
+      font-weight: 900;
+      box-shadow: 0 0 0 4px var(--accent-tangerine);
+    }
+
+    .sign-svg-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: #081c36;
+      border-radius: 16px;
+      border: 2px dashed var(--border-turquoise);
+      min-height: 440px;
+    }
+
+    /* QUESTION PANEL */
+    .question-panel {
+      background: var(--bg-studio-surface);
+      border: 2.5px solid var(--accent-tangerine);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 2.8vw, 34px);
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .instruction-banner {
+      background: var(--bg-studio-elevated);
+      border-left: 6px solid var(--accent-sun-gold);
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: clamp(17px, 1.45vw, 20px);
+      line-height: 1.5;
+      color: #e0fbfc;
+      margin-bottom: 18px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-tangerine), var(--accent-crimson));
+      border: 2px solid var(--accent-sun-gold);
+      color: #ffffff;
+      font-size: clamp(20px, 1.75vw, 25px);
+      font-weight: 900;
+      padding: 9px 20px;
+      border-radius: 14px;
+    }
+
+    .btn-skip {
+      background: var(--bg-studio-elevated);
+      border: 2px solid #b5179e;
+      color: #f8adff;
+      min-height: 50px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: clamp(16px, 1.35vw, 19px);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-skip:hover { background: #362870; }
+
+    /* QUESTION PROMPT TYPOGRAPHY */
+    .question-text {
+      font-size: clamp(22px, 2.1vw, 28px);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    /* Thick, High-Contrast Phonetic Underline */
+    .question-text u, .option-text u {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--accent-tangerine);
+      color: var(--accent-sun-gold);
+      font-weight: 900;
+    }
+
+    /* Ordering Clues Highlight */
+    .clue-word {
+      font-weight: 900;
+      color: #0d1026;
+      background: var(--accent-sun-gold);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid var(--accent-tangerine);
+    }
+
+    .ordered-sentences-box {
+      background: var(--bg-studio-card);
+      border: 2px solid #3f4985;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      font-size: clamp(20px, 1.75vw, 24px);
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .ordered-sentences-box p { margin-bottom: 10px; }
+    .ordered-sentences-box p:last-child { margin-bottom: 0; }
+
+    /* ANSWER OPTION CARDS (A / B / C / D) */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .options-list.grid-2x2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 680px) {
+      .options-list.grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 66px;
+      padding: 14px 20px;
+      background: var(--bg-studio-card);
+      border: 2.5px solid #3f4985;
+      border-radius: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .option-card:hover:not(:disabled) {
+      background: #283066;
+      border-color: var(--accent-sun-gold);
+      transform: translateY(-1px);
+    }
+
+    .option-letter {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #2f3875;
+      color: var(--accent-sun-gold);
+      font-weight: 900;
+      font-size: clamp(20px, 1.65vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: clamp(20px, 1.75vw, 23px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .option-card.opt-correct {
+      background: rgba(6, 214, 160, 0.22) !important;
+      border-color: var(--accent-emerald) !important;
+      box-shadow: 0 4px 18px rgba(6, 214, 160, 0.35);
+    }
+    .option-card.opt-correct .option-letter {
+      background: var(--accent-emerald) !important;
+      color: #0d1026 !important;
+    }
+
+    .option-card.opt-wrong {
+      background: rgba(230, 57, 70, 0.25) !important;
+      border-color: var(--accent-crimson) !important;
+    }
+    .option-card.opt-wrong .option-letter {
+      background: var(--accent-crimson) !important;
+      color: #ffffff !important;
+    }
+
+    /* Immediate Evidence & Reason Box */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .feedback-box.is-correct {
+      background: rgba(6, 214, 160, 0.18);
+      border: 2.5px solid var(--accent-emerald);
+    }
+
+    .feedback-box.is-wrong {
+      background: rgba(230, 57, 70, 0.18);
+      border: 2.5px solid var(--accent-crimson);
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: clamp(20px, 1.7vw, 24px);
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Navigation Controls */
+    .q-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px solid #323a75;
+    }
+
+    .btn-nav {
+      background: var(--bg-studio-card);
+      border: 2px solid #485499;
+      color: var(--text-main);
+      padding: 12px 22px;
+      font-size: clamp(18px, 1.4vw, 21px);
+    }
+    .btn-nav:hover:not(:disabled) { background: #2b346e; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-nav-next {
+      background: linear-gradient(135deg, var(--border-turquoise), var(--border-cerulean));
+      border-color: #72efdd;
+      color: #ffffff;
+    }
+    .btn-nav-next:hover:not(:disabled) { background: linear-gradient(135deg, #00c4ee, #0091b8); }
+
+    /* SUMMARY SCREEN */
+    .summary-card {
+      background: var(--bg-studio-surface);
+      border: 2.5px solid var(--border-turquoise);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 44px);
+      max-width: 1120px;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .summary-card h2 {
+      font-size: clamp(30px, 3.6vw, 44px);
+      color: var(--accent-sun-gold);
+      margin-bottom: 10px;
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .stat-box {
+      background: rgba(0, 168, 204, 0.16);
+      border: 2px solid var(--border-turquoise);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .stat-box.gold {
+      background: rgba(255, 190, 11, 0.18);
+      border-color: var(--accent-sun-gold);
+    }
+    .stat-box .s-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .stat-box .s-value {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 900;
+      color: var(--accent-emerald);
+    }
+    .stat-box.gold .s-value { color: var(--accent-sun-gold); }
+
+    .topics-review-banner {
+      background: rgba(251, 86, 7, 0.16);
+      border: 2px solid var(--accent-tangerine);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 19px;
+      color: var(--text-main);
+    }
+
+    .review-list-box {
+      text-align: left;
+      background: var(--bg-studio-deep);
+      border: 2px solid #323a75;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+      max-height: 440px;
+      overflow-y: auto;
+      font-size: 19px;
+    }
+
+    /* CUSTOM MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 26, 0.85);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-studio-surface);
+      border-radius: 24px;
+      max-width: 580px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+      border: 2.5px solid var(--accent-tangerine);
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent-sun-gold);
+      margin-bottom: 14px;
+    }
+
+    .modal-box p {
+      font-size: 21px;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="garden-backdrop" aria-hidden="true">
+    <div class="sun-orb"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <div class="brand-icon" aria-hidden="true">🌻</div>
+        <div class="brand-title">
+          <h1>KNOWLEDGE GARDEN</h1>
+          <p>English 6 - First Semester Review (LB - Test 1)</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btnHome" class="btn btn-home">🏡 HOME</button>
+        <button type="button" id="btnToggleSfx" class="btn btn-sfx">🔊 SFX: ON</button>
+        <button type="button" id="btnFinishGame" class="btn btn-finish" style="display:none;">🌻 Finish & View Results</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME SCREEN -->
+    <main id="screenStart" class="screen active">
+      <div class="start-card">
+        <span class="hero-badge">INTERACTIVE ENGLISH STUDIO • 40 QUESTIONS</span>
+        <h2>KNOWLEDGE GARDEN</h2>
+        <p class="start-subtitle">
+          Grow 40 knowledge plants across <strong>4 Stages</strong> and bloom the final <strong>BOSS</strong> flower using the complete <strong>English 6 - First Semester Review (LB - Test 1)</strong>.
+        </p>
+
+        <div class="stage-preview-grid">
+          <div class="stage-preview-item">
+            <span class="emoji">🌰 → 🌱</span>
+            <h3>Stage 1 (Q1 – Q10)</h3>
+            <p>Pronunciation, Stress & Core Vocabulary</p>
+          </div>
+          <div class="stage-preview-item">
+            <span class="emoji">🌱 → 🌿</span>
+            <h3>Stage 2 (Q11 – Q20)</h3>
+            <p>Grammar, Science Fair Cloze & Tet Ordering</p>
+          </div>
+          <div class="stage-preview-item">
+            <span class="emoji">🌿 → 🌷</span>
+            <h3>Stage 3 (Q21 – Q30)</h3>
+            <p>Neighborhood Cloze, Sentence Cues & Signs</p>
+          </div>
+          <div class="stage-preview-item">
+            <span class="emoji">🌷 → 🍎</span>
+            <h3>Stage 4 (Q31 – Q36)</h3>
+            <p>Reading Comprehension: Nha Trang</p>
+          </div>
+          <div class="stage-preview-item boss-item">
+            <span class="emoji">👑 → 🌺</span>
+            <h3>BOSS (Q37 – Q40)</h3>
+            <p>Gapped Text Mastery: Julie & Janet</p>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <strong>🌻 Garden Studio Guide:</strong>
+          <ul>
+            <li><strong>Free Stage Switcher:</strong> Jump freely between <em>Stage 1, Stage 2, Stage 3, Stage 4,</em> and <em>BOSS</em> at any moment.</li>
+            <li><strong>Do Later / Pick Another:</strong> Skip any question and come back whenever you are ready.</li>
+            <li><strong>Instant Evidence Highlight:</strong> Selecting an answer automatically scrolls to and highlights the exact proof in the reading text with a clear <em>Why:</em> explanation.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="btnStartGame" class="btn btn-start-main">
+          🚀 START PLANTING
+        </button>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: GAMEPLAY WORKSPACE -->
+    <main id="screenGame" class="screen">
+      <!-- Free Stage Switcher & Botanical Nodes -->
+      <section class="stage-control-card" aria-label="Stage Selector and Question Map">
+        <div class="stage-bar-top">
+          <div class="stage-tabs-row" id="stageTabsRow">
+            <button type="button" class="stage-tab-btn active" data-stage="0">🌱 Stage 1 (1–10)</button>
+            <button type="button" class="stage-tab-btn" data-stage="1">🌿 Stage 2 (11–20)</button>
+            <button type="button" class="stage-tab-btn" data-stage="2">🌷 Stage 3 (21–30)</button>
+            <button type="button" class="stage-tab-btn" data-stage="3">🍎 Stage 4 (31–36)</button>
+            <button type="button" class="stage-tab-btn boss-tab" data-stage="4">👑 BOSS (37–40)</button>
+          </div>
+          <div class="score-progress-badge" id="scoreProgressBadge">
+            Answered: 0 / 40 • Correct: 0
+          </div>
+        </div>
+
+        <div class="stage-fruits-row" id="stageFruitsRow"></div>
+      </section>
+
+      <!-- Two-Column Workspace -->
+      <div class="workspace-grid" id="workspaceGrid">
+        <!-- Left Panel: Fixed-Height Scrollable Reading Passage / SVG Sign -->
+        <aside class="passage-panel" id="passagePanel" style="display:none;">
+          <div class="passage-header">
+            <span class="passage-label" id="passageLabel">📖 Reading Passage</span>
+            <div class="mobile-passage-controls">
+              <button type="button" id="btnToggleExpand" class="btn-mini">⤢ Expand</button>
+              <button type="button" id="btnScrollToQ" class="btn-mini">To Question ↓</button>
+            </div>
+          </div>
+          <div class="passage-scroll-box" id="passageScrollBox" tabindex="0"></div>
+        </aside>
+
+        <!-- Right Panel: Question & Option Cards -->
+        <section class="question-panel" id="questionPanel">
+          <div>
+            <div class="instruction-banner" id="qInstruction"></div>
+
+            <div class="q-header-row">
+              <span class="q-number-badge" id="qNumberBadge">Question 1</span>
+              <button type="button" id="btnDoLater" class="btn-skip">⏭ Do Later / Pick Another</button>
+            </div>
+
+            <div class="question-text" id="qText"></div>
+
+            <div class="options-list" id="optionsList"></div>
+
+            <!-- Immediate Evidence & Reason Box -->
+            <div class="feedback-box" id="feedbackBox" style="display:none;"></div>
+          </div>
+
+          <div class="q-nav-footer">
+            <button type="button" id="btnPrevQ" class="btn btn-nav">← Previous</button>
+            <button type="button" id="btnNextQ" class="btn btn-nav btn-nav-next">Next Question →</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: FINAL SUMMARY SCREEN -->
+    <main id="screenSummary" class="screen">
+      <div class="summary-card">
+        <span class="hero-badge">HARVEST COMPLETE</span>
+        <h2>🌻 Knowledge Garden Results</h2>
+        <p class="start-subtitle">Complete performance report for <strong>English 6 - First Semester Review (LB - Test 1)</strong>.</p>
+
+        <div class="summary-stats-grid">
+          <div class="stat-box">
+            <span class="s-label">CORRECT ANSWERS</span>
+            <span class="s-value" id="sumCorrect">0 / 40</span>
+          </div>
+          <div class="stat-box">
+            <span class="s-label">WRONG / UNANSWERED</span>
+            <span class="s-value" id="sumWrong" style="color:var(--accent-crimson);">0</span>
+          </div>
+          <div class="stat-box gold">
+            <span class="s-label">SCORE (10-POINT SCALE)</span>
+            <span class="s-value" id="sumGrade">0.00</span>
+          </div>
+          <div class="stat-box">
+            <span class="s-label">TIME ELAPSED</span>
+            <span class="s-value" id="sumTime" style="color:#72efdd;">00:00</span>
+          </div>
+        </div>
+
+        <div class="topics-review-banner" id="topicsReviewBanner"></div>
+
+        <div class="review-list-box" id="summaryReviewList"></div>
+
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <button type="button" id="btnBackToStart" class="btn btn-nav">🏡 Back to Start</button>
+          <button type="button" id="btnPlayAgainEnd" class="btn btn-finish">🔄 Play Again</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div class="modal-overlay" id="customModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle">Warning</h3>
+      <p id="modalMessage">Are you sure?</p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+(function(){
+  var po=new URLSearchParams(location.search).get('po')||'';
+  if(window.parent===window||!/^https?:\/\//.test(po))return;
+  var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,k=function(x){return 'web:'+x};
+  P.getItem=function(x){var v=g.call(this,k(x));try{if(v&&JSON.parse(v).submitted)return null}catch(e){}return v};
+  P.setItem=function(x,v){return s.call(this,k(x),v)};
+  P.removeItem=function(x){return r.call(this,k(x))};
+})();
+</script>
+<script>
+    /**
+     * =========================================================================
+     * EXAM_DATA: 100% Faithful to Grade 6 Test (Long Bien - Code 601)
+     * =========================================================================
+     */
+    const BLANK_COLORS = {
+      13: { bg: "#dbeafe", border: "#1d4ed8", text: "#1e3a8a" },
+      14: { bg: "#fce7f3", border: "#be185d", text: "#831843" },
+      15: { bg: "#fef3c7", border: "#b45309", text: "#78350f" },
+      16: { bg: "#dcfce7", border: "#15803d", text: "#14532d" },
+      19: { bg: "#e0e7ff", border: "#4338ca", text: "#312e81" },
+      20: { bg: "#ffedd5", border: "#c2410c", text: "#7c2d12" },
+      21: { bg: "#fae8ff", border: "#a21caf", text: "#701a75" },
+      22: { bg: "#ccfbf1", border: "#0f766e", text: "#134e4a" },
+      23: { bg: "#fee2e2", border: "#b91c1c", text: "#7f1d1d" },
+      24: { bg: "#fef9c3", border: "#a16207", text: "#713f12" },
+      37: { bg: "#dbeafe", border: "#1d4ed8", text: "#1e3a8a" },
+      38: { bg: "#fce7f3", border: "#be185d", text: "#831843" },
+      39: { bg: "#dcfce7", border: "#15803d", text: "#14532d" },
+      40: { bg: "#ffedd5", border: "#c2410c", text: "#7c2d12" }
+    };
+
+    const EXAM_DATA = {
+      passages: {
+        P13_16: {
+          label: "📖 Cloze Reading: Annual Science Fair (Blanks 13 – 16)",
+          title: "Annual Science Fair",
+          html: `
+            <p>
+              Attention students! Our school is excited to announce the upcoming Annual Science Fair to be held on Friday, October 15th. This event is <span class="blank-sync-badge" data-blank="13">(13) ______</span> <span class="evidence-span" data-ev="13">great opportunity</span> to show your creativity and scientific knowledge.
+              Students from all grades are encouraged to participate <span class="evidence-span" data-ev="14">by</span> <span class="blank-sync-badge" data-blank="14">(14) ______</span> <span class="evidence-span" data-ev="14">projects</span> on any science-related topic of their choice.
+              This year’s theme is Innovation for <span class="evidence-span" data-ev="15">a</span> <span class="blank-sync-badge" data-blank="15">(15) ______</span> <span class="evidence-span" data-ev="15">Future</span>, so we hope you will focus on ideas that help <span class="evidence-span" data-ev="16">improve</span> <span class="blank-sync-badge" data-blank="16">(16) ______</span> <span class="evidence-span" data-ev="16">world</span>.
+            </p>
+          `
+        },
+        P18_TEXT: {
+          label: "📖 Complete Passage Context (Question 18)",
+          title: "Tet Holiday in Viet Nam",
+          html: `
+            <p>
+              Tet, or Lunar New Year, is the <span class="evidence-span" data-ev="18">most important holiday</span> in Viet Nam. It usually happens in late January or February.
+              Before Tet, Vietnamese people often go shopping to buy food, new clothes and household decorating. On New Year's Eve, all of the family members gather to give each other the <span class="evidence-span" data-ev="18">best wishes</span> and have a meal. People visit relatives and friends and give <span class="evidence-span" data-ev="18">lucky money</span> to children or the elderly during Tet.
+              <span class="blank-sync-badge" data-blank="18" style="background:#fef3c7; border-color:#d97706; color:#92400e;">[Ending Sentence (18) ________________________]</span>
+            </p>
+          `
+        },
+        P19_24: {
+          label: "📖 Cloze Reading: My Neighborhood (Blanks 19 – 24)",
+          title: "My Neighborhood",
+          html: `
+            <p>
+              We all live in a neighborhood, which is very important because it affects how we live and feel.
+              I live in a <span class="blank-sync-badge" data-blank="19">(19) ______</span> neighborhood <span class="evidence-span" data-ev="19">with everything we need</span>.
+              It’s a nice place with <span class="blank-sync-badge" data-blank="20">(20) ______</span> <span class="evidence-span" data-ev="20">helpful places</span>.
+              We have a lovely park nearby, which is the main attraction. The park is well-kept and <span class="evidence-span" data-ev="21">has lots of trees, benches, and a playground,</span> <span class="blank-sync-badge" data-blank="21">(21) ______</span> <span class="evidence-span" data-ev="21">for families to enjoy</span>.
+              There is also a <span class="evidence-span" data-ev="22">grocery store close by,</span> <span class="blank-sync-badge" data-blank="22">(22) ______</span> <span class="evidence-span" data-ev="22">residents can shop</span> for anything they need.
+              We have a bus stop nearby so that it is <span class="blank-sync-badge" data-blank="23">(23) ______</span> <span class="evidence-span" data-ev="23">for people to travel than in the past</span>.
+              In the evenings, the park becomes a gathering place <span class="evidence-span" data-ev="24">for all my neighbors</span> <span class="blank-sync-badge" data-blank="24">(24) ______</span> <span class="evidence-span" data-ev="24">and for kids to play</span>.
+              There is good air and we enjoy the evenings while we are in this park.
+            </p>
+          `
+        },
+        SIGN_29: {
+          label: "🪧 Sign / Notice (Question 29)",
+          title: "Public Sign",
+          html: `
+            <div class="sign-svg-wrapper">
+              <svg width="260" height="260" viewBox="0 0 240 240" role="img" aria-label="No food or drink sign">
+                <circle cx="120" cy="120" r="102" fill="#ffffff" stroke="#dc2626" stroke-width="22" />
+                <path d="M122 66 C122 50, 186 50, 186 66 Z" fill="#1e293b" />
+                <circle cx="140" cy="58" r="2" fill="#fff"/>
+                <circle cx="154" cy="56" r="2" fill="#fff"/>
+                <circle cx="168" cy="59" r="2" fill="#fff"/>
+                <rect x="120" y="70" width="68" height="6" rx="3" fill="#1e293b" />
+                <rect x="122" y="80" width="64" height="8" rx="4" fill="#1e293b" />
+                <polyline points="72,115 78,96 98,96" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <polygon points="62,115 106,115 99,182 69,182" fill="#1e293b" />
+                <line x1="48" y1="48" x2="192" y2="192" stroke="#dc2626" stroke-width="22" />
+              </svg>
+            </div>
+          `
+        },
+        SIGN_30: {
+          label: "🪧 Sign / Notice (Question 30)",
+          title: "Building Notice",
+          html: `
+            <div class="sign-svg-wrapper">
+              <svg width="340" height="240" viewBox="0 0 340 240" role="img" aria-label="Notice: No bicycles allowed in building">
+                <rect x="8" y="8" width="324" height="224" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="4" />
+                <rect x="16" y="16" width="308" height="68" rx="6" fill="#0d47a1" />
+                <text x="170" y="65" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="48" letter-spacing="3">NOTICE</text>
+                <circle cx="80" cy="155" r="46" fill="#ffffff" stroke="#dc2626" stroke-width="10" />
+                <circle cx="62" cy="166" r="12" fill="none" stroke="#1e293b" stroke-width="3.5" />
+                <circle cx="98" cy="166" r="12" fill="none" stroke="#1e293b" stroke-width="3.5" />
+                <polyline points="62,166 76,149 92,149 98,166" fill="none" stroke="#1e293b" stroke-width="3.5" />
+                <line x1="76" y1="149" x2="82" y2="166" stroke="#1e293b" stroke-width="3.5" />
+                <line x1="72" y1="144" x2="80" y2="144" stroke="#1e293b" stroke-width="3.5" />
+                <line x1="89" y1="143" x2="96" y2="143" stroke="#1e293b" stroke-width="3.5" />
+                <line x1="48" y1="123" x2="112" y2="187" stroke="#dc2626" stroke-width="10" />
+                <text x="228" y="135" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="22">NO BICYCLES</text>
+                <text x="228" y="163" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="22">ALLOWED</text>
+                <text x="228" y="191" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="22">IN BUILDING</text>
+              </svg>
+            </div>
+          `
+        },
+        P31_36: {
+          label: "📖 Reading Passage: Nha Trang (Questions 31 – 36)",
+          title: "Nha Trang – A Tropical Paradise",
+          html: `
+            <p>
+              When people talk about Nha Trang, the biggest city in Khanh Hoa Province, they often think of a tropical paradise.
+              <span class="evidence-span" data-ev="31,32">Nha Trang is a <span class="sync-keyword" data-kw="31">famous</span> seaside resort.</span>
+              It has a long coastline with beautiful white sandy beaches.
+            </p>
+            <p>
+              <span class="evidence-span" data-ev="36">In the morning and afternoon, tourists can take part in various fascinating outdoor activities such as mud bathing, swimming, snorkeling or scuba diving.</span>
+              <span class="evidence-span" data-ev="32">Snorkeling and scuba diving are both interesting sports, as swimmers may swim underwater and admire the lives at the bottom of the sea.</span>
+              Besides, tourists can also take boat trips to the islands.
+              <span class="evidence-span" data-ev="32">One of the most enjoyable trips is the trip to Mieu Island, where Tri Nguyen Aquarium was built in 1999.</span>
+              <span class="evidence-span" data-ev="33">This aquarium is now home to different kinds of colorful fish and even a few sharks.</span>
+            </p>
+            <p>
+              <span class="evidence-span" data-ev="34">In addition, tourists can spend an evening visiting a fishing village, where they could get a taste of the local seafood.</span>
+              <span class="evidence-span" data-ev="32,35">There are crabs, shrimps, lobsters, clams, oysters, and several other kinds of fish - all are fresh and <span class="sync-keyword" data-kw="35">delicious</span>.</span>
+            </p>
+          `
+        },
+        P37_40: {
+          label: "📖 Cloze Reading: Julie & Janet (Blanks 37 – 40)",
+          title: "My Best Friend Janet",
+          html: `
+            <p>
+              I’m Julie and my best friend is Janet. We’re 12 years old and we’re in the same class. Both of us are tall and slim.
+              <span class="evidence-span" data-ev="37"><span class="blank-sync-badge" data-blank="37">(37) ______</span>, and Janet is kind and friendly.</span>
+              <span class="evidence-span" data-ev="38">We like to spend our free time together. <span class="blank-sync-badge" data-blank="38">(38) ______</span>.</span>
+              We live in the same building, so we always walk home together and talk about our homework.
+              <span class="evidence-span" data-ev="39"><span class="blank-sync-badge" data-blank="39">(39) ______</span>. When I’m doing my homework and I don’t understand a question, I often call her for help.</span>
+              <span class="evidence-span" data-ev="40">At weekends, Janet usually wants to go skating in the park or go to the cinema, but <span class="blank-sync-badge" data-blank="40">(40) ______</span>.</span>
+              However, we often plan our day together.
+            </p>
+          `
+        }
+      },
+      questions: [
+        // STAGE 1: Q1 - Q10 (🌰 -> 🌱)
+        {
+          id: 1, stage: 0, topic: "Pronunciation", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+          text: "Choose the word whose underlined part is pronounced differently:",
+          options: ["<u>s</u>pring", "hand<u>s</u>ome", "<u>s</u>ugar", "blo<u>ss</u>om"],
+          answer: 2,
+          reason: "<strong>Why:</strong> In <u>s</u>ugar, 's' is pronounced /ʃ/, whereas in <u>s</u>pring, hand<u>s</u>ome, and blo<u>ss</u>om, the underlined 's' is pronounced /s/."
+        },
+        {
+          id: 2, stage: 0, topic: "Pronunciation", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+          text: "Choose the word whose underlined part is pronounced differently:",
+          options: ["<u>e</u>xciting", "conv<u>e</u>nient", "b<u>e</u>come", "<u>e</u>vent"],
+          answer: 1,
+          reason: "<strong>Why:</strong> In conv<u>e</u>nient, the underlined 'e' is pronounced /iː/, while in <u>e</u>xciting, b<u>e</u>come, and <u>e</u>vent, it is pronounced /ɪ/."
+        },
+        {
+          id: 3, stage: 0, topic: "Word Stress", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.",
+          text: "Choose the word with a different primary stress position:",
+          options: ["neighbour", "curious", "narrow", "behave"],
+          answer: 3,
+          reason: "<strong>Why:</strong> 'behave' (/bɪˈheɪv/) has primary stress on the 2nd syllable, while 'neighbour', 'curious', and 'narrow' have primary stress on the 1st syllable."
+        },
+        {
+          id: 4, stage: 0, topic: "Word Stress", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.",
+          text: "Choose the word with a different primary stress position:",
+          options: ["amazing", "natural", "waterfall", "scenery"],
+          answer: 0,
+          reason: "<strong>Why:</strong> 'amazing' (/əˈmeɪzɪŋ/) has primary stress on the 2nd syllable, whereas 'natural', 'waterfall', and 'scenery' are stressed on the 1st syllable."
+        },
+        {
+          id: 5, stage: 0, topic: "Vocabulary", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "I love my neighbourhood because it is ________. There are not many cars.",
+          options: ["crowded", "expensive", "noisy", "peaceful"],
+          answer: 3,
+          reason: "<strong>Why:</strong> The clue 'There are not many cars' shows that the neighbourhood is quiet and calm, so <strong>peaceful</strong> is the correct adjective."
+        },
+        {
+          id: 6, stage: 0, topic: "Vocabulary", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "The first one to step in the house in the New Year is ________.",
+          options: ["first-footer", "firework", "rubbish", "feather"],
+          answer: 0,
+          reason: "<strong>Why:</strong> By definition, a <strong>first-footer</strong> is the first person to enter a home on New Year's Day."
+        },
+        {
+          id: 7, stage: 0, topic: "Modal Verbs (must/mustn't)", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "You ________ speak during the exam. It’s forbidden.",
+          options: ["must", "mustn’t", "should", "shouldn’t"],
+          answer: 1,
+          reason: "<strong>Why:</strong> 'It’s forbidden' expresses strict prohibition, which requires the modal verb <strong>mustn’t</strong>."
+        },
+        {
+          id: 8, stage: 0, topic: "Quantifiers", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "There is ________ money in the pocket.",
+          options: ["any", "a", "some", "a few"],
+          answer: 2,
+          reason: "<strong>Why:</strong> 'money' is an uncountable noun in an affirmative sentence, so we use <strong>some</strong>."
+        },
+        {
+          id: 9, stage: 0, topic: "Making Suggestions",
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "Hoa and Mai are discussing about the plan at the weekend.<br>- Hoa: “________________”<br>- Mai: “Great idea!”",
+          options: [
+            "Let’s going to the cinema.",
+            "How on going to the cinema?",
+            "Why do you go to the cinema?",
+            "What about going to the cinema?"
+          ],
+          answer: 3,
+          reason: "<strong>Why:</strong> To make a suggestion that receives 'Great idea!', we use the correct structure <strong>What about + V-ing?</strong> ('What about going to the cinema?')."
+        },
+        {
+          id: 10, stage: 0, topic: "Word Forms", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "Kim is very ________. She pays attention to what she does.",
+          options: ["care", "careful", "careless", "carefully"],
+          answer: 1,
+          reason: "<strong>Why:</strong> After 'is very', we need an adjective. 'She pays attention to what she does' describes someone who is <strong>careful</strong>."
+        },
+
+        // STAGE 2: Q11 - Q20 (🌱 -> 🌿)
+        {
+          id: 11, stage: 1, topic: "Travel Vocabulary", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "Bring some ________ in case you have a headache or so.",
+          options: ["compass", "map", "painkillers", "backpack"],
+          answer: 2,
+          reason: "<strong>Why:</strong> The clue 'in case you have a headache' matches medicine for pain relief: <strong>painkillers</strong>."
+        },
+        {
+          id: 12, stage: 1, topic: "Comparatives", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "Travelling by cars is ________ than travelling by motorbikes.",
+          options: ["more safer", "safer", "more safe", "much safe"],
+          answer: 1,
+          reason: "<strong>Why:</strong> 'safe' is a one-syllable adjective ending in '-e', so its comparative form before 'than' is <strong>safer</strong>."
+        },
+        {
+          id: 13, stage: 1, topic: "Articles (Cloze)", passageId: "P13_16", blankNum: 13, isGrid2x2: true,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='13'>(13)</span>:",
+          options: ["a", "an", "the", "Ø (no article)"],
+          answer: 0,
+          reason: "<strong>Why:</strong> 'great opportunity' is a singular countable noun phrase mentioned for the first time and starts with the consonant sound /ɡ/, so we use <strong>a</strong>."
+        },
+        {
+          id: 14, stage: 1, topic: "Collocations (Cloze)", passageId: "P13_16", blankNum: 14, isGrid2x2: true,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='14'>(14)</span>:",
+          options: ["going", "playing", "walking", "preparing"],
+          answer: 3,
+          reason: "<strong>Why:</strong> The verb that collocates naturally with 'projects on any science-related topic' after 'by' is <strong>preparing</strong>."
+        },
+        {
+          id: 15, stage: 1, topic: "Comparatives (Cloze)", passageId: "P13_16", blankNum: 15, isGrid2x2: true,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='15'>(15)</span>:",
+          options: ["More", "Better", "Gooder", "Best"],
+          answer: 1,
+          reason: "<strong>Why:</strong> The irregular comparative form of 'good' in the theme 'Innovation for a Better Future' is <strong>Better</strong>."
+        },
+        {
+          id: 16, stage: 1, topic: "Possessive Adjectives (Cloze)", passageId: "P13_16", blankNum: 16, isGrid2x2: true,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='16'>(16)</span>:",
+          options: ["mine", "yours", "its", "our"],
+          answer: 3,
+          reason: "<strong>Why:</strong> Before the noun 'world', we need a possessive adjective referring to all of us ('help improve our world') → <strong>our</strong>."
+        },
+        {
+          id: 17, stage: 1, topic: "Paragraph Ordering", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: `Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br>
+                 <div class="ordered-sentences-box">
+                   <p>Tet, or Lunar New Year, is the most important holiday in Viet Nam. It usually happens in late January or February. ________________.</p>
+                   <p><strong>a.</strong> People visit relatives and friends and give lucky money to children or the elderly <span class="q17-clue">during Tet</span>.</p>
+                   <p><strong>b.</strong> <span class="q17-clue">Before Tet</span>, Vietnamese people often go shopping to buy food, new clothes and household decorating.</p>
+                   <p><strong>c.</strong> <span class="q17-clue">On New Year's Eve</span>, all of the family members gather to give each other the best wishes and have a meal.</p>
+                 </div>`,
+          options: ["b – c – a", "a – c – b", "c – b – a", "c – a – b"],
+          answer: 0,
+          reason: "<strong>Why:</strong> Follow the chronological time clues: <strong>(b) Before Tet</strong> (preparation) → <strong>(c) On New Year's Eve</strong> (family reunion) → <strong>(a) during Tet</strong> (visiting relatives & lucky money)."
+        },
+        {
+          id: 18, stage: 1, topic: "Concluding Sentence", passageId: "P18_TEXT",
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "Choose the sentence that can end the text (in the passage panel) most appropriately.",
+          options: [
+            "Vietnamese people don’t like Tet holiday.",
+            "Tet is a boring time to be with family and celebrate new beginnings.",
+            "To begin with, I am interested in Tet holiday.",
+            "The Vietnamese believe that Tet is an occasion to enjoy life after a hard-working year."
+          ],
+          answer: 3,
+          reason: "<strong>Why:</strong> Key clues in the passage—<strong>most important holiday</strong>, <strong>best wishes</strong>, and <strong>lucky money</strong>—all express joy and celebration, leading logically to: <strong>The Vietnamese believe that Tet is an occasion to enjoy life after a hard-working year.</strong>"
+        },
+        {
+          id: 19, stage: 1, topic: "Adjectives in Context (Cloze)", passageId: "P19_24", blankNum: 19, isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='19'>(19)</span>:",
+          options: ["boring", "wonderful", "noisy", "difficult"],
+          answer: 1,
+          reason: "<strong>Why:</strong> The context 'with everything we need' and 'It’s a nice place' requires a positive adjective: <strong>wonderful</strong>."
+        },
+        {
+          id: 20, stage: 1, topic: "Quantifiers (Cloze)", passageId: "P19_24", blankNum: 20, isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='20'>(20)</span>:",
+          options: ["many", "much", "an", "any"],
+          answer: 0,
+          reason: "<strong>Why:</strong> 'helpful places' is a plural countable noun in an affirmative sentence, so we use <strong>many</strong>."
+        },
+
+        // STAGE 3: Q21 - Q30 (🌿 -> 🌷)
+        {
+          id: 21, stage: 2, topic: "Sentence Structure (Cloze)", passageId: "P19_24", blankNum: 21,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='21'>(21)</span>:",
+          options: ["making it perfect", "it making perfect", "perfect making it", "making perfect it"],
+          answer: 0,
+          reason: "<strong>Why:</strong> The correct structure is <strong>make + object (it) + adjective (perfect)</strong> in participle form: <strong>making it perfect</strong>."
+        },
+        {
+          id: 22, stage: 2, topic: "Conjunctions (Cloze)", passageId: "P19_24", blankNum: 22, isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='22'>(22)</span>:",
+          options: ["but", "because", "and", "so"],
+          answer: 3,
+          reason: "<strong>Why:</strong> Having a grocery store close by leads to the result that residents can shop easily, so we use the conjunction <strong>so</strong>."
+        },
+        {
+          id: 23, stage: 2, topic: "Comparatives (Cloze)", passageId: "P19_24", blankNum: 23, isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='23'>(23)</span>:",
+          options: ["much easy", "more easier", "more easy", "easier"],
+          answer: 3,
+          reason: "<strong>Why:</strong> 'easy' changes '-y' to '-ier' in the comparative form before 'than in the past' → <strong>easier</strong>."
+        },
+        {
+          id: 24, stage: 2, topic: "Parallel Infinitives (Cloze)", passageId: "P19_24", blankNum: 24, isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.",
+          text: "Select the correct option for blank <span class='q-blank-pill' data-blank='24'>(24)</span>:",
+          options: ["chating", "chat", "to chat", "chatting"],
+          answer: 2,
+          reason: "<strong>Why:</strong> Parallel structure with 'and for kids to play' requires the to-infinitive <strong>to chat</strong>."
+        },
+        {
+          id: 25, stage: 2, topic: "Sentence Transformation",
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.",
+          text: "It’s good for children to listen to their parents’ advice.",
+          options: [
+            "Children should listening to their parents’ advice.",
+            "Children shouldn’t listen to their parents’ advice.",
+            "Children should listen to their parents’ advice.",
+            "Children can’t listen to their parents’ advice."
+          ],
+          answer: 2,
+          reason: "<strong>Why:</strong> 'It’s good for sb to V' expresses advice and is equivalent to <strong>should + bare infinitive</strong> ('Children should listen to their parents’ advice.')."
+        },
+        {
+          id: 26, stage: 2, topic: "Possessive Case", isGrid2x2: true,
+          instruction: "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.",
+          text: "John has a sister, Jane.",
+          options: [
+            "Jane is John sister.",
+            "Jane is John’s sister.",
+            "Jane is sister’s John.",
+            "Jane is John’ sisters."
+          ],
+          answer: 1,
+          reason: "<strong>Why:</strong> Singular proper nouns take <strong>’s</strong> to show possession: <strong>Jane is John’s sister.</strong>"
+        },
+        {
+          id: 27, stage: 2, topic: "Present Continuous Cues",
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.",
+          text: "Han/ play/ piano/ room/ moment.",
+          options: [
+            "Han are playing the piano in her room at the moment.",
+            "Han is playing piano in her room at the moment.",
+            "Han is playing the piano in her room at the moment.",
+            "Han is playing the piano in room at moment."
+          ],
+          answer: 2,
+          reason: "<strong>Why:</strong> 'at the moment' requires Present Continuous ('Han is playing'), musical instruments take 'the' ('the piano'), and the time phrase is 'at the moment'."
+        },
+        {
+          id: 28, stage: 2, topic: "Comparative Cues",
+          instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.",
+          text: "Living/ countryside/ peaceful/ city.",
+          options: [
+            "Living in the countryside is more peaceful than living in the city.",
+            "Living in the countryside is much peaceful than living in the city.",
+            "Living in the countryside is peacefuller than living in the city.",
+            "Living in the countryside is more peacefuller than living in the city."
+          ],
+          answer: 0,
+          reason: "<strong>Why:</strong> 'peaceful' is a two-syllable adjective ending in '-ful', so its comparative form is <strong>more peaceful than</strong>."
+        },
+        {
+          id: 29, stage: 2, topic: "Public Signs", passageId: "SIGN_29",
+          instruction: "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "What does the sign say?",
+          options: [
+            "Food and drinks are allowed.",
+            "Don’t drink coke.",
+            "You mustn’t eat or drink here.",
+            "You can eat if you want."
+          ],
+          answer: 2,
+          reason: "<strong>Why:</strong> The red prohibition circle with a slash over food and a drink means <strong>You mustn’t eat or drink here.</strong>"
+        },
+        {
+          id: 30, stage: 2, topic: "Public Notices", passageId: "SIGN_30",
+          instruction: "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+          text: "What does the sign say?",
+          options: [
+            "You can bring your bicycle into the building.",
+            "You must bring your bicycle into the building.",
+            "You mustn’t bring your bicycle into the building.",
+            "You mustn’t bring your big bicycle into the building."
+          ],
+          answer: 2,
+          reason: "<strong>Why:</strong> The notice explicitly states 'NO BICYCLES ALLOWED IN BUILDING', which means <strong>You mustn’t bring your bicycle into the building.</strong>"
+        },
+
+        // STAGE 4: Q31 - Q36 (🌷 -> 🍎)
+        {
+          id: 31, stage: 3, topic: "Antonyms in Context", passageId: "P31_36", isGrid2x2: true,
+          instruction: "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions below.",
+          text: "The word “<span class='sync-keyword'>famous</span>” in the text is OPPOSITE in meaning to ________.",
+          options: ["unknown", "well-known", "popular", "common"],
+          answer: 0,
+          reason: "<strong>Why:</strong> In paragraph 1 ('Nha Trang is a <strong>famous</strong> seaside resort'), 'famous' means well-known by many people, so its opposite is <strong>unknown</strong>."
+        },
+        {
+          id: 32, stage: 3, topic: "Reading Detail (NOT Mentioned)", passageId: "P31_36",
+          instruction: "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions below.",
+          text: "Which of the following sentences is NOT mentioned in the passage?",
+          options: [
+            "Most tourists are interested in snorkeling and scuba diving.",
+            "Nha Trang is a nice seaside resort.",
+            "The local seafood is fresh and delicious.",
+            "Tri Nguyen Aquarium is on an island."
+          ],
+          answer: 0,
+          reason: "<strong>Why:</strong> The passage states that snorkeling and scuba diving are interesting sports, but it NEVER says 'Most tourists are interested in snorkeling and scuba diving'. Options B, C, and D are all directly stated."
+        },
+        {
+          id: 33, stage: 3, topic: "Reading Comprehension", passageId: "P31_36",
+          instruction: "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions below.",
+          text: "At Tri Nguyen Aquarium, visitors can enjoy ________.",
+          options: [
+            "watching sharks and various kinds of colorful fish",
+            "a taste of the local seafood",
+            "feeding the fish",
+            "watching a few sharks only"
+          ],
+          answer: 0,
+          reason: "<strong>Why:</strong> Paragraph 2 states: <em>'This aquarium is now home to different kinds of colorful fish and even a few sharks.'</em>"
+        },
+        {
+          id: 34, stage: 3, topic: "Reading Comprehension", passageId: "P31_36",
+          instruction: "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions below.",
+          text: "At a fishing village, tourists can ________.",
+          options: [
+            "choose crabs, shrimps",
+            "get a taste of the local seafood",
+            "enjoy fishing",
+            "catch the fish and cook them"
+          ],
+          answer: 1,
+          reason: "<strong>Why:</strong> Paragraph 3 states: <em>'...visiting a fishing village, where they could get a taste of the local seafood.'</em>"
+        },
+        {
+          id: 35, stage: 3, topic: "Synonyms in Context", passageId: "P31_36", isGrid2x2: true,
+          instruction: "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions below.",
+          text: "The word “<span class='sync-keyword'>delicious</span>” in the text is CLOSEST in meaning to ________.",
+          options: ["creative", "terrible", "simple", "tasty"],
+          answer: 3,
+          reason: "<strong>Why:</strong> In paragraph 3 ('all are fresh and <strong>delicious</strong>'), 'delicious' means having a very pleasant taste, which is closest in meaning to <strong>tasty</strong>."
+        },
+        {
+          id: 36, stage: 3, topic: "Main Idea", passageId: "P31_36",
+          instruction: "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions below.",
+          text: "What is the main idea of the passage?",
+          options: [
+            "Nha Trang is known for its fishing villages and seafood.",
+            "Nha Trang offers a variety of activities and attractions for tourists.",
+            "Nha Trang is famous for its historical sites and temples.",
+            "The aquarium in Nha Trang is the main attraction for tourists."
+          ],
+          answer: 1,
+          reason: "<strong>Why:</strong> Across all three paragraphs, the passage highlights beaches, outdoor water sports, island/aquarium trips, and fishing village seafood—showing that Nha Trang offers a variety of activities and attractions for tourists."
+        },
+
+        // BOSS STAGE: Q37 - Q40 (👑 -> 🌺)
+        {
+          id: 37, stage: 4, topic: "Gapped Text (Cohesion)", passageId: "P37_40", blankNum: 37,
+          instruction: "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct phrase/sentence for blank <span class='q-blank-pill' data-blank='37'>(37)</span>:",
+          options: [
+            "At break time, we sometimes skip or we just sit and chat",
+            "I like staying at home and reading comic books",
+            "I’m a bit quiet and shy",
+            "Janet is very helpful to me"
+          ],
+          answer: 2,
+          reason: "<strong>Why:</strong> The sentence contrasts Julie's personality with Janet's ('..., and Janet is kind and friendly'), so <strong>I’m a bit quiet and shy</strong> fits logically."
+        },
+        {
+          id: 38, stage: 4, topic: "Gapped Text (Cohesion)", passageId: "P37_40", blankNum: 38,
+          instruction: "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct phrase/sentence for blank <span class='q-blank-pill' data-blank='38'>(38)</span>:",
+          options: [
+            "At break time, we sometimes skip or we just sit and chat",
+            "I like staying at home and reading comic books",
+            "I’m a bit quiet and shy",
+            "Janet is very helpful to me"
+          ],
+          answer: 0,
+          reason: "<strong>Why:</strong> Following 'We like to spend our free time together', the text describes their school break activities: <strong>At break time, we sometimes skip or we just sit and chat.</strong>"
+        },
+        {
+          id: 39, stage: 4, topic: "Gapped Text (Cohesion)", passageId: "P37_40", blankNum: 39,
+          instruction: "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct phrase/sentence for blank <span class='q-blank-pill' data-blank='39'>(39)</span>:",
+          options: [
+            "At break time, we sometimes skip or we just sit and chat",
+            "I like staying at home and reading comic books",
+            "I’m a bit quiet and shy",
+            "Janet is very helpful to me"
+          ],
+          answer: 3,
+          reason: "<strong>Why:</strong> The next sentence explains how Janet helps Julie with difficult homework questions, introducing the topic sentence: <strong>Janet is very helpful to me.</strong>"
+        },
+        {
+          id: 40, stage: 4, topic: "Gapped Text (Cohesion)", passageId: "P37_40", blankNum: 40,
+          instruction: "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.",
+          text: "Select the correct phrase/sentence for blank <span class='q-blank-pill' data-blank='40'>(40)</span>:",
+          options: [
+            "At break time, we sometimes skip or we just sit and chat",
+            "I like staying at home and reading comic books",
+            "I’m a bit quiet and shy",
+            "Janet is very helpful to me"
+          ],
+          answer: 1,
+          reason: "<strong>Why:</strong> After 'but' (showing contrast with Janet wanting to go skating or to the cinema), <strong>I like staying at home and reading comic books</strong> completes the contrast."
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * WEB AUDIO API SFX ENGINE (Synthesized SFX Only - No Background Music Loop)
+     * =========================================================================
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+
+      function tone(freq, type, dur, gainVal = 0.08, delay = 0) {
+        if (!enabled) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          g.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + dur);
+        } catch (e) {}
+      }
+
+      return {
+        toggle: () => { enabled = !enabled; return enabled; },
+        click: () => tone(520, 'sine', 0.07, 0.06),
+        correct: () => {
+          tone(523.25, 'triangle', 0.12, 0.08, 0);
+          tone(659.25, 'triangle', 0.14, 0.08, 0.08);
+          tone(783.99, 'triangle', 0.2, 0.08, 0.16);
+        },
+        wrong: () => {
+          tone(280, 'sawtooth', 0.14, 0.06, 0);
+          tone(220, 'sawtooth', 0.2, 0.06, 0.12);
+        },
+        stageClear: () => {
+          tone(587.33, 'triangle', 0.12, 0.08, 0);
+          tone(739.99, 'triangle', 0.12, 0.08, 0.09);
+          tone(880.00, 'triangle', 0.14, 0.08, 0.18);
+          tone(1174.66, 'triangle', 0.25, 0.09, 0.27);
+        },
+        victory: () => {
+          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, idx) => {
+            tone(f, 'triangle', 0.22, 0.09, idx * 0.1);
+          });
+        }
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * STATE & NAVIGATION
+     * =========================================================================
+     */
+    const LETTERS = ["A", "B", "C", "D"];
+    let state = {
+      screen: "start",
+      currentIndex: 0,
+      answers: {},
+      skipped: {},
+      startTime: null
+    };
+
+    const elScreenStart = document.getElementById("screenStart");
+    const elScreenGame = document.getElementById("screenGame");
+    const elScreenSummary = document.getElementById("screenSummary");
+    const elBtnHome = document.getElementById("btnHome");
+    const elBtnToggleSfx = document.getElementById("btnToggleSfx");
+    const elBtnFinishGame = document.getElementById("btnFinishGame");
+
+    const elStageTabsRow = document.getElementById("stageTabsRow");
+    const elScoreProgressBadge = document.getElementById("scoreProgressBadge");
+    const elStageFruitsRow = document.getElementById("stageFruitsRow");
+
+    const elWorkspaceGrid = document.getElementById("workspaceGrid");
+    const elPassagePanel = document.getElementById("passagePanel");
+    const elPassageLabel = document.getElementById("passageLabel");
+    const elPassageScrollBox = document.getElementById("passageScrollBox");
+    const elBtnToggleExpand = document.getElementById("btnToggleExpand");
+    const elBtnScrollToQ = document.getElementById("btnScrollToQ");
+
+    const elQuestionPanel = document.getElementById("questionPanel");
+    const elQInstruction = document.getElementById("qInstruction");
+    const elQNumberBadge = document.getElementById("qNumberBadge");
+    const elBtnDoLater = document.getElementById("btnDoLater");
+    const elQText = document.getElementById("qText");
+    const elOptionsList = document.getElementById("optionsList");
+    const elFeedbackBox = document.getElementById("feedbackBox");
+    const elBtnPrevQ = document.getElementById("btnPrevQ");
+    const elBtnNextQ = document.getElementById("btnNextQ");
+
+    const elModal = document.getElementById("customModal");
+    const elModalTitle = document.getElementById("modalTitle");
+    const elModalMessage = document.getElementById("modalMessage");
+    const elModalActions = document.getElementById("modalActions");
+
+    function openModal({ title, message, buttons }) {
+      elModalTitle.textContent = title;
+      elModalMessage.textContent = message;
+      elModalActions.innerHTML = "";
+      buttons.forEach(cfg => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn " + (cfg.className || "btn-nav");
+        b.textContent = cfg.label;
+        b.addEventListener("click", () => {
+          elModal.classList.remove("open");
+          if (cfg.onClick) cfg.onClick();
+        });
+        elModalActions.appendChild(b);
+      });
+      elModal.classList.add("open");
+    }
+
+    function setScreen(name) {
+      state.screen = name;
+      elScreenStart.classList.toggle("active", name === "start");
+      elScreenGame.classList.toggle("active", name === "game");
+      elScreenSummary.classList.toggle("active", name === "summary");
+      elBtnFinishGame.style.display = (name === "game") ? "inline-flex" : "none";
+      if (name === "game") renderGame();
+      if (name === "summary") renderSummary();
+    }
+
+    function getStats() {
+      let answered = 0;
+      let correct = 0;
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+        }
+      });
+      return { answered, correct, total: EXAM_DATA.questions.length };
+    }
+
+    function renderStageAndFruits() {
+      const currentQ = EXAM_DATA.questions[state.currentIndex];
+      const currentStage = currentQ.stage;
+      const stats = getStats();
+
+      elScoreProgressBadge.textContent = `Answered: ${stats.answered} / ${stats.total} • Correct: ${stats.correct}`;
+
+      document.querySelectorAll(".stage-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.stage) === currentStage);
+      });
+
+      const stageQuestions = EXAM_DATA.questions.filter(q => q.stage === currentStage);
+      elStageFruitsRow.innerHTML = "";
+
+      // Botanical growth progression per stage
+      const stageGrowthIcons = {
+        0: { idle: "🌰", done: "🌱" },
+        1: { idle: "🌱", done: "🌿" },
+        2: { idle: "🌿", done: "🌷" },
+        3: { idle: "🌷", done: "🍎" },
+        4: { idle: "👑", done: "🌺" }
+      };
+      const stageIconSet = stageGrowthIcons[currentStage] || { idle: "🌰", done: "🌱" };
+
+      stageQuestions.forEach(q => {
+        const qIdx = EXAM_DATA.questions.findIndex(item => item.id === q.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fruit-node";
+
+        const userAns = state.answers[q.id];
+        let icon = stageIconSet.idle;
+
+        if (userAns !== undefined) {
+          if (userAns === q.answer) {
+            btn.classList.add("answered-correct");
+            icon = stageIconSet.done;
+          } else {
+            btn.classList.add("answered-wrong");
+            icon = "🍂";
+          }
+        } else if (state.skipped[q.id]) {
+          btn.classList.add("skipped");
+          icon = "⏭";
+        }
+
+        if (qIdx === state.currentIndex) btn.classList.add("active");
+
+        btn.innerHTML = `<span class="f-num">Q${q.id}</span><span class="f-icon">${icon}</span>`;
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          state.currentIndex = qIdx;
+          renderGame();
+        });
+        elStageFruitsRow.appendChild(btn);
+      });
+    }
+
+    function applyBlankColorStyling(el, blankId, isActiveTarget) {
+      const palette = BLANK_COLORS[blankId] || { bg: "#fef3c7", border: "#d97706", text: "#92400e" };
+      el.style.backgroundColor = palette.bg;
+      el.style.borderColor = palette.border;
+      el.style.color = palette.text;
+      el.classList.toggle("is-active-blank", Boolean(isActiveTarget));
+    }
+
+    function renderPassage(question) {
+      if (!question.passageId || !EXAM_DATA.passages[question.passageId]) {
+        elWorkspaceGrid.classList.remove("has-passage");
+        elPassagePanel.style.display = "none";
+        return;
+      }
+
+      const passage = EXAM_DATA.passages[question.passageId];
+      elWorkspaceGrid.classList.add("has-passage");
+      elPassagePanel.style.display = "flex";
+      elPassageLabel.textContent = passage.label;
+      elPassageScrollBox.innerHTML = `<div class="passage-title">${passage.title}</div>` + passage.html;
+
+      // Show ONLY the active question's blank number as a bright color-matched badge
+      elPassageScrollBox.querySelectorAll(".blank-sync-badge").forEach(badge => {
+        const bId = Number(badge.dataset.blank);
+        const isCurrent = bId === question.id;
+
+        if (isCurrent) {
+          applyBlankColorStyling(badge, bId, true);
+          const ansIdx = state.answers[bId];
+          if (ansIdx !== undefined) {
+            const qObj = EXAM_DATA.questions.find(item => item.id === bId);
+            const cleanWord = qObj ? qObj.options[ansIdx].replace(/<[^>]+>/g, "") : "";
+            badge.textContent = `(${bId}) ${LETTERS[ansIdx]}. ${cleanWord}`;
+          } else {
+            badge.textContent = `(${bId}) ______`;
+          }
+        } else {
+          badge.className = "blank-clean-placeholder";
+          badge.removeAttribute("style");
+          const ansIdx = state.answers[bId];
+          if (ansIdx !== undefined) {
+            const qObj = EXAM_DATA.questions.find(item => item.id === bId);
+            const cleanWord = qObj ? qObj.options[ansIdx].replace(/<[^>]+>/g, "") : "";
+            badge.textContent = cleanWord;
+          } else {
+            badge.textContent = "______";
+          }
+        }
+      });
+
+      const isAnswered = state.answers[question.id] !== undefined;
+
+      // Immediately highlight evidence keyword/sentence when answered and auto-scroll to it
+      if (isAnswered) {
+        let targetEl = null;
+        elPassageScrollBox.querySelectorAll(".evidence-span").forEach(span => {
+          const evIds = (span.dataset.ev || "").split(",").map(Number);
+          if (evIds.includes(question.id)) {
+            span.classList.add("lit");
+            if (!targetEl) targetEl = span;
+          }
+        });
+        if (targetEl) {
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      } else if (question.blankNum) {
+        const activeBlank = elPassageScrollBox.querySelector(`.blank-sync-badge[data-blank="${question.blankNum}"]`);
+        if (activeBlank) {
+          setTimeout(() => {
+            activeBlank.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      } else {
+        // Scroll to synchronized keyword if present (e.g., Q31 famous, Q35 delicious)
+        const activeKw = elPassageScrollBox.querySelector(`.sync-keyword[data-kw="${question.id}"]`);
+        if (activeKw) {
+          setTimeout(() => {
+            activeKw.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      }
+    }
+
+    function renderQuestion(question) {
+      elQInstruction.textContent = question.instruction;
+      elQNumberBadge.textContent = question.stage === 4
+        ? `👑 BOSS • Question ${question.id}`
+        : `Stage ${question.stage + 1} • Question ${question.id}`;
+
+      elQText.innerHTML = question.text;
+
+      // Match blank badge color in question stem to the reading panel blank
+      elQText.querySelectorAll(".q-blank-pill").forEach(pill => {
+        const bId = Number(pill.dataset.blank);
+        pill.style.display = "inline-block";
+        pill.style.padding = "2px 12px";
+        pill.style.borderRadius = "10px";
+        pill.style.border = "3px solid transparent";
+        pill.style.fontWeight = "900";
+        applyBlankColorStyling(pill, bId, false);
+      });
+
+      const userAns = state.answers[question.id];
+      const isAnswered = userAns !== undefined;
+
+      // Q17: Highlight time-order clues ONLY after answering
+      elQText.querySelectorAll(".q17-clue").forEach(el => {
+        el.classList.toggle("clue-word", isAnswered);
+      });
+
+      elBtnDoLater.style.display = isAnswered ? "none" : "inline-flex";
+
+      elOptionsList.innerHTML = "";
+      elOptionsList.classList.toggle("grid-2x2", Boolean(question.isGrid2x2));
+
+      question.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card";
+
+        if (isAnswered) {
+          if (idx === question.answer) btn.classList.add("opt-correct");
+          else if (idx === userAns) btn.classList.add("opt-wrong");
+        }
+
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          const prevStageDone = EXAM_DATA.questions
+            .filter(item => item.stage === question.stage)
+            .every(item => state.answers[item.id] !== undefined);
+
+          state.answers[question.id] = idx;
+          delete state.skipped[question.id];
+
+          const nowStageDone = EXAM_DATA.questions
+            .filter(item => item.stage === question.stage)
+            .every(item => state.answers[item.id] !== undefined);
+
+          if (idx === question.answer) {
+            if (!prevStageDone && nowStageDone) SoundFX.stageClear();
+            else SoundFX.correct();
+          } else {
+            SoundFX.wrong();
+          }
+          renderGame();
+        });
+
+        elOptionsList.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isRight = userAns === question.answer;
+        elFeedbackBox.style.display = "block";
+        elFeedbackBox.className = "feedback-box " + (isRight ? "is-correct" : "is-wrong");
+        elFeedbackBox.innerHTML = `
+          <div class="feedback-title">
+            ${isRight
+              ? `✅ Correct! (${LETTERS[question.answer]})`
+              : `❌ Incorrect — You chose ${LETTERS[userAns]}. Correct answer: ${LETTERS[question.answer]}`}
+          </div>
+          <div>${question.reason}</div>
+        `;
+      } else {
+        elFeedbackBox.style.display = "none";
+      }
+
+      elBtnPrevQ.disabled = state.currentIndex === 0;
+      elBtnNextQ.disabled = state.currentIndex === EXAM_DATA.questions.length - 1;
+    }
+
+    function renderGame() {
+      const currentQ = EXAM_DATA.questions[state.currentIndex];
+      renderStageAndFruits();
+      renderPassage(currentQ);
+      renderQuestion(currentQ);
+    }
+
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function renderSummary() {
+      SoundFX.victory();
+      const stats = getStats();
+      const wrongOrEmpty = stats.total - stats.correct;
+      const grade10 = ((stats.correct / stats.total) * 10).toFixed(2);
+      const elapsed = state.startTime ? formatElapsed(Date.now() - state.startTime) : "00:00";
+
+      document.getElementById("sumCorrect").textContent = `${stats.correct} / ${stats.total}`;
+      document.getElementById("sumWrong").textContent = `${wrongOrEmpty}`;
+      document.getElementById("sumGrade").textContent = grade10;
+      document.getElementById("sumTime").textContent = elapsed;
+
+      // Topics to Review summary
+      const weakTopics = new Set();
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] !== q.answer) {
+          weakTopics.add(q.topic);
+        }
+      });
+
+      const bannerEl = document.getElementById("topicsReviewBanner");
+      if (weakTopics.size === 0) {
+        bannerEl.innerHTML = `<strong>🌟 Topics to Review:</strong> None! Perfect score across all grammar, vocabulary, and reading skills!`;
+      } else {
+        bannerEl.innerHTML = `<strong>📚 Topics to Review (${weakTopics.size}):</strong> ${Array.from(weakTopics).join(" • ")}`;
+      }
+
+      const listEl = document.getElementById("summaryReviewList");
+      listEl.innerHTML = "<h3 style='font-size:22px; margin-bottom:14px; color:var(--accent-sun-gold);'>📋 Question-by-Question Review (Click any item to inspect):</h3>";
+
+      EXAM_DATA.questions.forEach((q, idx) => {
+        const uAns = state.answers[q.id];
+        const isRight = uAns === q.answer;
+        const row = document.createElement("div");
+        row.style.padding = "12px 16px";
+        row.style.marginBottom = "10px";
+        row.style.borderRadius = "12px";
+        row.style.background = isRight ? "rgba(6, 214, 160, 0.16)" : "rgba(230, 57, 70, 0.16)";
+        row.style.border = `1.5px solid ${isRight ? "var(--accent-emerald)" : "var(--accent-crimson)"}`;
+        row.style.color = "var(--text-main)";
+        row.style.cursor = "pointer";
+        row.innerHTML = `
+          <strong style="font-size:20px;">Q${q.id} (${q.topic}):</strong> ${isRight ? "✅ Correct" : `❌ Wrong (Your choice: ${uAns !== undefined ? LETTERS[uAns] : "Unanswered"} • Correct: ${LETTERS[q.answer]})`}
+          <div style="font-size:18px; margin-top:6px; color:var(--text-muted);">${q.reason}</div>
+        `;
+        row.addEventListener("click", () => {
+          state.currentIndex = idx;
+          setScreen("game");
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS & LEAVE WARNINGS
+     * =========================================================================
+     */
+    function startFreshSession() {
+      state = {
+        screen: "game",
+        currentIndex: 0,
+        answers: {},
+        skipped: {},
+        startTime: Date.now()
+      };
+      setScreen("game");
+    }
+
+    document.getElementById("btnStartGame").addEventListener("click", () => {
+      SoundFX.correct();
+      startFreshSession();
+    });
+
+    // Free Stage Switcher
+    elStageTabsRow.addEventListener("click", (e) => {
+      const btn = e.target.closest(".stage-tab-btn");
+      if (!btn) return;
+      SoundFX.click();
+      const targetStage = Number(btn.dataset.stage);
+      const firstInStage = EXAM_DATA.questions.findIndex(q => q.stage === targetStage);
+      if (firstInStage !== -1) {
+        state.currentIndex = firstInStage;
+        renderGame();
+      }
+    });
+
+    // Do Later / Pick Another
+    elBtnDoLater.addEventListener("click", () => {
+      SoundFX.click();
+      const currentQ = EXAM_DATA.questions[state.currentIndex];
+      state.skipped[currentQ.id] = true;
+
+      const total = EXAM_DATA.questions.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const candidateIdx = (state.currentIndex + offset) % total;
+        const candidateQ = EXAM_DATA.questions[candidateIdx];
+        if (state.answers[candidateQ.id] === undefined) {
+          state.currentIndex = candidateIdx;
+          renderGame();
+          return;
+        }
+      }
+      renderGame();
+    });
+
+    elBtnPrevQ.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        SoundFX.click();
+        state.currentIndex--;
+        renderGame();
+      }
+    });
+
+    elBtnNextQ.addEventListener("click", () => {
+      if (state.currentIndex < EXAM_DATA.questions.length - 1) {
+        SoundFX.click();
+        state.currentIndex++;
+        renderGame();
+      }
+    });
+
+    elBtnToggleSfx.addEventListener("click", () => {
+      const on = SoundFX.toggle();
+      elBtnToggleSfx.textContent = on ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      elBtnToggleSfx.classList.toggle("muted", !on);
+      if (on) SoundFX.click();
+    });
+
+    // Leave warning when clicking HOME
+    elBtnHome.addEventListener("click", () => {
+      SoundFX.click();
+      if (state.screen === "start") return;
+      if (state.screen === "game") {
+        openModal({
+          title: "⚠️ Leave Knowledge Garden?",
+          message: "Are you sure you want to return to the Start screen? Your current progress will be cleared.",
+          buttons: [
+            { label: "Stay in Garden", className: "btn-nav" },
+            {
+              label: "Leave to Start",
+              className: "btn-home",
+              onClick: () => setScreen("start")
+            }
+          ]
+        });
+      } else {
+        setScreen("start");
+      }
+    });
+
+    // Finish & View Results confirmation
+    elBtnFinishGame.addEventListener("click", () => {
+      SoundFX.click();
+      const stats = getStats();
+      const remaining = stats.total - stats.answered;
+      openModal({
+        title: "🌻 Finish & View Results?",
+        message: remaining > 0
+          ? `You have answered ${stats.answered} of ${stats.total} questions (${remaining} unanswered). Do you want to finish now?`
+          : `Wonderful! You have answered all ${stats.total} questions. View your final harvest results?`,
+        buttons: [
+          { label: "Keep Playing", className: "btn-nav" },
+          {
+            label: "View Results",
+            className: "btn-finish",
+            onClick: () => setScreen("summary")
+          }
+        ]
+      });
+    });
+
+    document.getElementById("btnBackToStart").addEventListener("click", () => {
+      SoundFX.click();
+      setScreen("start");
+    });
+
+    document.getElementById("btnPlayAgainEnd").addEventListener("click", () => {
+      SoundFX.correct();
+      startFreshSession();
+    });
+
+    // Mobile Passage Controls
+    elBtnToggleExpand.addEventListener("click", () => {
+      const expanded = elPassageScrollBox.classList.toggle("expanded");
+      elBtnToggleExpand.textContent = expanded ? "⤡ Collapse" : "⤢ Expand";
+    });
+
+    elBtnScrollToQ.addEventListener("click", () => {
+      elQuestionPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Browser Tab Close / Reload Warning while playing
+    window.addEventListener("beforeunload", (e) => {
+      if (state.screen === "game" && Object.keys(state.answers).length > 0) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+  </script>
+<script>
+/* Nối điểm về web "Tiếng Anh cùng cô Thủy" - phần thêm vào, không đổi trò chơi */
+(function(){
+  var po=new URLSearchParams(location.search).get('po')||'';
+  if(window.parent===window||!/^https?:\/\//.test(po))return;
+  var aid='',wait=null,sent=false,t0=Date.now(),box=null,n=0;
+  function post(m){m.v=1;window.parent.postMessage(m,po)}
+  function say(t,c){
+    if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:20px;font:700 14px system-ui,sans-serif;color:#fff;max-width:92vw;text-align:center;pointer-events:none';document.body.appendChild(box)}
+    box.style.background=c;box.textContent=t;box.style.display='block';
+    if(c==='#15803d')setTimeout(function(){box.style.display='none'},6000);
+  }
+  window.addEventListener('message',function(e){
+    if(e.source!==window.parent||e.origin!==po)return;var m=e.data;if(!m||m.v!==1)return;
+    if(m.type==='GAME_INIT')aid=String(m.attemptId||'');
+    if(m.type==='GAME_ACK'&&wait&&m.submitId===wait){
+      if(m.ok){wait=null;say('✅ Đã gửi điểm cho cô giáo'+(m.late?' (nộp muộn)':''),'#15803d')}
+      else if(m.retry)say('📶 Chưa có mạng - giữ trang này, điểm sẽ tự gửi.','#b45309');
+      else{wait=null;say('⚠️ '+(m.message||'Web chưa nhận điểm'),'#b91c1c')}
+    }
+  });
+  (function hello(){if(!aid&&n++<12){post({type:'GAME_READY'});setTimeout(hello,800)}})();
+  window.__guiDiem=function(right,total,wrong){
+    if(sent||!total)return;sent=true;
+    var id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),tries=0;
+    var p={taskId:'CK',level:'L1',score:Math.round(right/total*1000)/100,max:10,seconds:Math.round((Date.now()-t0)/1000),
+      answers:'Đúng '+right+'/'+total+(wrong.length?'. Sai/chưa làm: '+wrong.map(function(x){return 'Q'+x}).join(', '):'')};
+    wait=id;say('⏳ Đang gửi điểm cho cô giáo…','#b45309');
+    (function go(){
+      if(wait!==id)return;
+      if(++tries>8){say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.','#b91c1c');return}
+      if(aid)post({type:'GAME_SUBMIT',attemptId:aid,submitId:id,payload:p});else post({type:'GAME_READY'});
+      setTimeout(go,aid?3000*tries:1000);
+    })();
+  };
+  function cham(){var w=[];EXAM_DATA.questions.forEach(function(q){if(state.answers[q.id]!==q.answer)w.push(q.id)});window.__guiDiem(EXAM_DATA.questions.length-w.length,EXAM_DATA.questions.length,w)}
+  var cu=renderSummary;renderSummary=function(){var r=cu.apply(this,arguments);cham(); return r};
+})();
+</script>
+</body>
+</html>

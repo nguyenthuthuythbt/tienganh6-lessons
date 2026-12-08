@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Up The Knowledge City — AM - Test 1</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & STARRY COASTAL VILLAGE PALETTE (FROM 121.jpg)
+       ===================================================================== */
+    :root {
+      --bg-studio-deep: #040b1a;
+      --bg-studio-panel: #08152b;
+      --bg-studio-card: #0c213d;
+      --bg-studio-elevated: #123154;
+      --border-subtle: rgba(251, 191, 36, 0.22);
+      --border-glow: rgba(251, 191, 36, 0.65);
+
+      --text-primary: #fefce8;
+      --text-secondary: #e2e8f0;
+      --text-muted: #93c5fd;
+
+      --accent-cyan: #2dd4bf;      /* Sea turquoise */
+      --accent-gold: #fbbf24;      /* Full moon golden amber */
+      --accent-terracotta: #ea580c;/* Warm tiled roof / stone */
+      --accent-emerald: #10b981;   /* Coastal foliage */
+      --accent-rose: #f43f5e;
+      --accent-violet: #c084fc;    /* Mosaic cobblestone purple */
+
+      /* Reading & Question Typography - Extra large Studio scale */
+      --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --fs-passage: clamp(23px, 1.95vw, 28px);
+      --fs-question: clamp(25px, 2.25vw, 32px);
+      --fs-option: clamp(22px, 1.85vw, 27px);
+      --fs-guide: clamp(19px, 1.45vw, 22px);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-studio: 0 20px 50px rgba(2, 6, 18, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-studio-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =====================================================================
+       2. CUSTOM HIGH-CONTRAST SCROLLBARS (12PX FOR EASY DRAGGING)
+       ===================================================================== */
+    .studio-scroll {
+      overflow-y: scroll;
+      scrollbar-width: thick;
+      scrollbar-color: #fbbf24 #071326;
+    }
+    .studio-scroll::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: #071326;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #fbbf24, #ea580c);
+      border-radius: 8px;
+      border: 2px solid #071326;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb:hover {
+      background: #fde047;
+    }
+
+    /* =====================================================================
+       3. STUDIO HEADER & APP SHELL
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      background: radial-gradient(circle at 20% 15%, #0d254c 0%, #040b1a 75%);
+    }
+
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      background: rgba(6, 17, 36, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #ea580c);
+      color: #090d16;
+      font-weight: 900;
+      font-size: clamp(18px, 1.8vw, 22px);
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+    }
+
+    .brand-title {
+      font-size: clamp(20px, 2.1vw, 27px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fef9c3, #fbbf24, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hud-pill strong {
+      color: var(--accent-gold);
+      font-size: 22px;
+    }
+
+    .btn-studio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      min-width: 52px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: var(--bg-studio-elevated);
+      color: var(--text-primary);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-studio:hover {
+      background: #184270;
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-studio:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: #2dd4bf;
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(13, 148, 136, 0.45);
+    }
+
+    .btn-primary-glow:hover {
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+    }
+
+    .btn-gold-glow {
+      background: linear-gradient(135deg, #fbbf24, #ea580c);
+      border-color: #fef08a;
+      color: #090d16;
+      font-weight: 900;
+      box-shadow: 0 6px 25px rgba(251, 191, 36, 0.5);
+    }
+
+    .btn-gold-glow:hover {
+      background: linear-gradient(135deg, #fde047, #f97316);
+    }
+
+    .btn-emerald-glow {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #6ee7b7;
+      color: #04130d;
+      font-weight: 900;
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
+    }
+
+    /* =====================================================================
+       4. SCREENS: START SCREEN, SPLIT GAME WORKSPACE, SUMMARY SCREEN
+       ===================================================================== */
+    .screen {
+      display: none;
+      width: 100%;
+      flex: 1;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* START SCREEN */
+    .start-hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 1120px;
+      background: rgba(8, 21, 43, 0.94);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 46px);
+      box-shadow: var(--shadow-studio);
+      text-align: center;
+    }
+
+    .start-tag {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      color: #5eead4;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .start-title {
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fef9c3, #fbbf24, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .start-subtitle {
+      font-size: clamp(19px, 1.8vw, 24px);
+      color: var(--text-secondary);
+      max-width: 840px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .district-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .district-card {
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .district-card h4 {
+      color: var(--accent-gold);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .district-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       5. STAGE BAR & 40-QUESTION NAVIGATION STRIP
+       ===================================================================== */
+    .nav-dock {
+      background: rgba(6, 17, 36, 0.96);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stage-tab {
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--text-secondary);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stage-tab.active {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--accent-gold);
+      color: #fef9c3;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+    }
+
+    .stage-tab .stage-count {
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(4, 11, 26, 0.55);
+      font-size: 13px;
+      color: var(--accent-gold);
+    }
+
+    .q-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .q-pill {
+      position: relative;
+      min-width: 48px;
+      height: 48px;
+      padding: 0 8px;
+      border-radius: 12px;
+      background: #0b1b34;
+      border: 2px solid #1e3a63;
+      color: #cbd5e1;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+
+    .q-pill:hover {
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    .q-pill.unanswered {
+      background: #0b1b34;
+      border-color: #1e3a63;
+    }
+
+    .q-pill.answered {
+      background: rgba(251, 191, 36, 0.26);
+      border-color: #fbbf24;
+      color: #fef08a;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .q-pill.answered-correct {
+      background: rgba(16, 185, 129, 0.3) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .q-pill.answered-wrong {
+      background: rgba(244, 63, 94, 0.32) !important;
+      border-color: #f43f5e !important;
+      color: #fecdd3 !important;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.4);
+    }
+
+    .q-pill.current {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: #5eead4;
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.75);
+      z-index: 2;
+    }
+
+    .q-pill.flagged::after {
+      content: '★';
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 13px;
+      color: #fb7185;
+      text-shadow: 0 0 4px #000;
+    }
+
+    .q-pill.missing-alert {
+      border-color: #f43f5e !important;
+      background: rgba(244, 63, 94, 0.3) !important;
+      color: #fecdd3 !important;
+      animation: pulseWarn 1s infinite alternate;
+    }
+
+    .q-pill.review-correct {
+      background: rgba(16, 185, 129, 0.3) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+    }
+
+    .q-pill.review-wrong {
+      background: rgba(244, 63, 94, 0.32) !important;
+      border-color: #f43f5e !important;
+      color: #fecdd3 !important;
+    }
+
+    @keyframes pulseWarn {
+      from { box-shadow: 0 0 4px rgba(244, 63, 94, 0.4); }
+      to { box-shadow: 0 0 16px rgba(244, 63, 94, 0.95); }
+    }
+
+    /* =====================================================================
+       6. SPLIT STUDIO WORKSPACE: LEFT = GAME SCENE, RIGHT = QUESTION + 2-ROW GRID
+       ===================================================================== */
+    .split-workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 16px 20px 24px;
+      display: grid;
+      grid-template-columns: minmax(340px, 0.88fr) minmax(440px, 1.22fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .split-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* LEFT PANEL: STARRY COASTAL VILLAGE ARTWORK & LIVE ILLUMINATION */
+    .game-scene-panel {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      background: #040b1a;
+      box-shadow: var(--shadow-studio);
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #city-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scene-overlay-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, rgba(4, 11, 26, 0.88) 0%, rgba(4, 11, 26, 0) 100%);
+    }
+
+    .scene-district-badge {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(8, 21, 43, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde047;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .scene-overlay-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 14px 18px;
+      background: linear-gradient(0deg, rgba(4, 11, 26, 0.92) 0%, rgba(4, 11, 26, 0) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scene-caption {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fef9c3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    /* RIGHT PANEL: QUESTION STAGE BOARD */
+    .stage-board {
+      background: rgba(8, 21, 43, 0.95);
+      backdrop-filter: blur(16px);
+      border: 2px solid rgba(45, 212, 191, 0.35);
+      border-radius: 24px;
+      padding: clamp(18px, 2.2vw, 28px);
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(18, 49, 84, 0.95), rgba(12, 33, 61, 0.85));
+      border-left: 6px solid var(--accent-gold);
+    }
+
+    .section-instruction {
+      font-size: clamp(19px, 1.55vw, 23px);
+      font-weight: 800;
+      color: #fef9c3;
+      line-height: 1.45;
+    }
+
+    /* Reading / Cloze Passage Box inside Right Column */
+    .passage-panel {
+      background: #061124;
+      border: 2px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .passage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #0c213d;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .passage-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      letter-spacing: 0.4px;
+    }
+
+    .mobile-passage-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .passage-body.collapsed-mobile {
+      max-height: 235px;
+    }
+
+    .passage-body {
+      padding: 18px 22px;
+      max-height: 360px;
+      font-size: var(--fs-passage);
+      line-height: 1.82;
+      color: #f8fafc;
+      transition: max-height 0.25s ease;
+    }
+
+    .passage-title {
+      font-size: clamp(22px, 2vw, 28px);
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* Synchronized Blank Badge */
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.98em;
+      background: rgba(251, 191, 36, 0.25);
+      border: 2px solid #fbbf24;
+      color: #fde047;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+      vertical-align: baseline;
+    }
+
+    .blank-badge.filled {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .target-keyword-hl {
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(234, 88, 12, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid #fbbf24;
+    }
+
+    .evidence-hl {
+      font-weight: 900;
+      color: #04130d;
+      background: #34d399;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.75);
+    }
+
+    /* Question Box */
+    .question-panel {
+      background: var(--bg-studio-card);
+      border: 2px solid rgba(45, 212, 191, 0.28);
+      border-radius: 18px;
+      padding: clamp(18px, 2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.18);
+      border: 2px solid #2dd4bf;
+      color: #5eead4;
+      font-size: clamp(20px, 1.8vw, 25px);
+      font-weight: 900;
+    }
+
+    .q-number-badge.sync-blank {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: #fbbf24;
+      color: #fde047;
+    }
+
+    .btn-flag {
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(18, 49, 84, 0.9);
+      border: 2px solid #2dd4bf;
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-flag.active {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #f43f5e;
+      color: #fda4af;
+    }
+
+    .question-stem {
+      font-size: var(--fs-question);
+      font-weight: 700;
+      line-height: 1.55;
+      color: #fefce8;
+    }
+
+    .phonetic-u {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      text-decoration-color: #fbbf24;
+      color: #fde047;
+      font-weight: 900;
+      padding: 0 2px;
+    }
+
+    .writing-clue {
+      color: #fde047;
+      font-weight: 900;
+      background: rgba(234, 88, 12, 0.25);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .visual-stimulus-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      background: #061124;
+      border: 2px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+    }
+
+    /* =====================================================================
+       2-ROW GRID FOR ANSWER OPTIONS (2x2 ON TABLET/DESKTOP, 1-COL ON SMALL PHONES)
+       ===================================================================== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto);
+      gap: 14px;
+    }
+
+    .options-grid.single-col-list {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 78px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: #08162c;
+      border: 2px solid #1e4273;
+      color: #fefce8;
+      font-size: var(--fs-option);
+      font-weight: 800;
+      text-align: left;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-card:hover {
+      background: #102a4f;
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.2);
+    }
+
+    .option-card.selected {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.26), rgba(234, 88, 12, 0.24));
+      border-color: #fbbf24;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #123154;
+      border: 2px solid #2dd4bf;
+      color: #5eead4;
+      font-weight: 900;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .option-letter {
+      background: #fbbf24;
+      border-color: #fef9c3;
+      color: #090d16;
+    }
+
+    /* Review Mode Option States */
+    .option-card.review-is-correct {
+      background: rgba(16, 185, 129, 0.28) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+    }
+    .option-card.review-is-correct .option-letter {
+      background: #10b981 !important;
+      border-color: #a7f3d0 !important;
+      color: #04130d !important;
+    }
+
+    .option-card.review-is-wrong {
+      background: rgba(244, 63, 94, 0.28) !important;
+      border-color: #f43f5e !important;
+    }
+    .option-card.review-is-wrong .option-letter {
+      background: #f43f5e !important;
+      border-color: #fecdd3 !important;
+      color: #ffffff !important;
+    }
+
+    /* Explanation Box (Visible ONLY after Submit) */
+    .review-explanation-box {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid rgba(16, 185, 129, 0.5);
+      font-size: 18px;
+      line-height: 1.6;
+      color: #ecfdf5;
+    }
+
+    .review-explanation-box.wrong-box {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #ffe4e6;
+    }
+
+    .evidence-chip {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.22);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    /* Bottom Action Bar */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+    }
+
+    .nav-prev-next {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       7. MODAL DIALOG (NO alert() OR confirm())
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: #08152b;
+      border: 2px solid #fbbf24;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fef9c3;
+      margin-bottom: 12px;
+    }
+
+    .modal-card p {
+      font-size: 19px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       8. SUMMARY / RESULTS SCREEN
+       ===================================================================== */
+    .summary-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .summary-banner {
+      background: rgba(8, 21, 43, 0.95);
+      border: 2px solid #fbbf24;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.28);
+    }
+
+    .summary-banner h2 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .stat-box {
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-box .stat-label {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box .stat-val {
+      font-size: 32px;
+      font-weight: 900;
+      color: #2dd4bf;
+    }
+
+    .review-list-card {
+      background: rgba(8, 21, 43, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .review-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .review-item {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--bg-studio-card);
+      border-left: 6px solid #10b981;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-item.is-wrong {
+      border-left-color: #f43f5e;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STUDIO HEADER -->
+    <header class="studio-header">
+      <div class="brand-cluster">
+        <span class="brand-badge">AM - Test 1</span>
+        <h1 class="brand-title">LIGHT UP THE KNOWLEDGE CITY</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="hud-pill" title="City Illumination Progress">
+          <span>🌕 Village Lit:</span>
+          <strong id="hud-lit-count">0 / 40</strong>
+        </div>
+        <button id="btn-sfx-toggle" class="btn-studio" type="button" aria-label="Toggle Sound Effects">
+          🔊 SFX: ON
+        </button>
+        <button id="btn-home" class="btn-studio" type="button">
+          🏠 HOME
+        </button>
+        <button id="btn-restart" class="btn-studio" type="button">
+          🔄 RESTART
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         SCREEN 1: START SCREEN
+         =================================================================== -->
+    <main id="screen-start" class="screen active">
+      <div class="start-hero">
+        <div class="start-card">
+          <div class="start-tag">GRADE 6 ENGLISH STUDIO • FULL 40-QUESTION PRACTICE</div>
+          <h2 class="start-title">LIGHT UP THE KNOWLEDGE CITY</h2>
+          <p class="start-subtitle">
+            Beneath the starry coastal night, the hillside village houses and mosaic cobblestone path await your energy.
+            Answer all 40 questions freely across 8 districts to light up every window, cottage, and golden moonbeam!
+          </p>
+
+          <div class="district-preview-grid">
+            <div class="district-card">
+              <h4>District 1 • Q1–Q4</h4>
+              <p>Pronunciation &amp; Word Stress Towers</p>
+            </div>
+            <div class="district-card">
+              <h4>District 2 • Q5–Q12</h4>
+              <p>Vocabulary, Grammar &amp; Communication Plaza</p>
+            </div>
+            <div class="district-card">
+              <h4>District 3 • Q13–Q16</h4>
+              <p>House Decoration Guide (Cloze Hall)</p>
+            </div>
+            <div class="district-card">
+              <h4>District 4 • Q17–Q18</h4>
+              <p>Tet Customs Logic Bridge</p>
+            </div>
+            <div class="district-card">
+              <h4>District 5 • Q19–Q24</h4>
+              <p>Travelling in Viet Nam Avenue</p>
+            </div>
+            <div class="district-card">
+              <h4>District 6 • Q25–Q28</h4>
+              <p>Sentence Transformation &amp; Cues Lab</p>
+            </div>
+            <div class="district-card">
+              <h4>District 7 • Q29–Q30</h4>
+              <p>Signs &amp; Public Notices Station</p>
+            </div>
+            <div class="district-card">
+              <h4>District 8 • Q31–Q40</h4>
+              <p>Nick's Neighbourhood &amp; Best Friend Mai</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
+            <button id="btn-start-game" class="btn-studio btn-gold-glow" style="font-size:22px; padding:16px 36px;" type="button">
+              ⚡ START MISSION
+            </button>
+            <button id="btn-resume-game" class="btn-studio btn-primary-glow" style="font-size:20px; padding:16px 28px; display:none;" type="button">
+              ▶ RESUME SAVED PROGRESS
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         SCREEN 2: SPLIT GAME / EXAM STUDIO WORKSPACE
+         LEFT = INTERACTIVE STARRY VILLAGE GAME ART
+         RIGHT = PASSAGE + QUESTION WITH 2-ROW OPTION GRID
+         =================================================================== -->
+    <section id="screen-play" class="screen">
+      <!-- Stage & 40-Question Navigation Dock -->
+      <div class="nav-dock">
+        <div id="stage-tabs-bar" class="stage-tabs"></div>
+        <div id="question-strip-bar" class="q-strip"></div>
+      </div>
+
+      <!-- Split 2-Column Main Workspace -->
+      <div class="split-workspace">
+        <!-- LEFT SIDE: INTERACTIVE GAME VISUAL (STARRY COASTAL VILLAGE) -->
+        <aside class="game-scene-panel" aria-label="Knowledge City Visual Stage">
+          <div class="scene-overlay-top">
+            <span id="scene-stage-tag" class="scene-district-badge">Stage 1: Phonetics &amp; Stress</span>
+            <span id="mode-indicator-badge" class="hud-pill" style="padding:6px 12px; font-size:15px;">
+              <span>Mode:</span>
+              <strong id="mode-label" style="color:#2dd4bf; font-size:16px;">PRACTICE</strong>
+            </span>
+          </div>
+
+          <canvas id="city-bg-canvas"></canvas>
+
+          <div class="scene-overlay-bottom">
+            <span id="scene-status-caption" class="scene-caption">
+              ✨ Each answered question lights a window &amp; mosaic stone!
+            </span>
+          </div>
+        </aside>
+
+        <!-- RIGHT SIDE: QUESTION & 2-ROW ANSWER GRID -->
+        <div class="stage-board">
+          <!-- Section Instruction Banner -->
+          <div class="section-banner">
+            <div id="section-instruction-text" class="section-instruction"></div>
+          </div>
+
+          <!-- Passage Panel (shown only on Reading / Cloze questions) -->
+          <div id="passage-panel" class="passage-panel" style="display:none;">
+            <div class="passage-toolbar">
+              <span id="passage-header-label" class="passage-label">READING PASSAGE</span>
+              <div class="mobile-passage-actions">
+                <button id="btn-toggle-passage" class="btn-studio" style="min-height:44px; padding:4px 12px; font-size:14px;" type="button">
+                  Expand Passage
+                </button>
+                <button id="btn-jump-question" class="btn-studio btn-primary-glow" style="min-height:44px; padding:4px 12px; font-size:14px;" type="button">
+                  To Question ↓
+                </button>
+              </div>
+            </div>
+            <div id="passage-body" class="passage-body studio-scroll"></div>
+          </div>
+
+          <!-- Question & 2-Row Options Card -->
+          <div id="question-panel" class="question-panel">
+            <div>
+              <div class="q-header-row">
+                <div id="q-number-badge" class="q-number-badge">Question 1</div>
+                <button id="btn-flag-question" class="btn-flag" type="button">
+                  ☆ Flag for Review
+                </button>
+              </div>
+
+              <!-- Optional Visual Sign/Notice -->
+              <div id="visual-stimulus-box" class="visual-stimulus-box" style="display:none; margin-top:14px;"></div>
+
+              <!-- Question Stem -->
+              <div id="question-stem" class="question-stem" style="margin-top:14px;"></div>
+            </div>
+
+            <!-- 2-Row Grid of 4 Answer Cards -->
+            <div id="options-grid" class="options-grid"></div>
+
+            <!-- Post-Submit Evidence & Explanation Box -->
+            <div id="review-explanation-box" class="review-explanation-box" style="display:none;"></div>
+          </div>
+
+          <!-- Footer Controls -->
+          <div class="stage-footer">
+            <div class="nav-prev-next" style="width:100%; justify-content:space-between;">
+              <button id="btn-prev-q" class="btn-studio" style="min-width:150px;" type="button">
+                ← Previous
+              </button>
+              <button id="btn-back-summary" class="btn-studio btn-primary-glow" style="display:none;" type="button">
+                📊 Back to Scoreboard
+              </button>
+              <button id="btn-next-q" class="btn-studio btn-gold-glow" style="min-width:170px; font-size:21px;" type="button">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 3: FINAL SCOREBOARD & EVIDENCE REVIEW
+         =================================================================== -->
+    <section id="screen-summary" class="screen">
+      <div class="summary-wrapper">
+        <div class="summary-banner">
+          <h2 id="summary-headline">CITY POWER GRID REPORT</h2>
+          <p id="summary-subtext" style="font-size:20px; color:#cbd5e1;">
+            Click any question below to jump back to the stage and see the highlighted evidence inside the passage!
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Correct Answers</div>
+              <div id="stat-correct" class="stat-val" style="color:#10b981;">0 / 40</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Incorrect / Blank</div>
+              <div id="stat-wrong" class="stat-val" style="color:#f43f5e;">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">10-Point Scale Score</div>
+              <div id="stat-scale10" class="stat-val" style="color:#fbbf24;">0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">City Illumination</div>
+              <div id="stat-percent" class="stat-val" style="color:#38bdf8;">0%</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+            <button id="btn-review-all-stage" class="btn-studio btn-primary-glow" type="button">
+              🔍 Inspect Answers &amp; Evidence on Stage
+            </button>
+            <button id="btn-summary-restart" class="btn-studio btn-gold-glow" type="button">
+              🔄 Play Again (Reset)
+            </button>
+          </div>
+        </div>
+
+        <div class="review-list-card">
+          <div class="review-filter-bar">
+            <h3 style="font-size:24px; font-weight:900; color:#f8fafc;">Detailed Answer Key &amp; Topics to Review</h3>
+            <div style="display:flex; gap:10px;">
+              <button id="filter-all" class="btn-studio btn-primary-glow" type="button">All (40)</button>
+              <button id="filter-wrong" class="btn-studio" type="button">Needs Review Only (✕)</button>
+            </div>
+          </div>
+          <div id="summary-review-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CUSTOM MODAL DIALOG (Replaces alert / confirm) -->
+  <div id="studio-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title">Notice</h3>
+      <p id="modal-message"></p>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+(function(){
+  var po=new URLSearchParams(location.search).get('po')||'';
+  if(window.parent===window||!/^https?:\/\//.test(po))return;
+  var P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,k=function(x){return 'web:'+x};
+  P.getItem=function(x){var v=g.call(this,k(x));try{if(v&&JSON.parse(v).submitted)return null}catch(e){}return v};
+  P.setItem=function(x,v){return s.call(this,k(x),v)};
+  P.removeItem=function(x){return r.call(this,k(x))};
+})();
+</script>
+<script>
+    /* =====================================================================
+       1. EXAM_DATA — 100% AUTHENTIC GRADE 6 EXAM (40 QUESTIONS, VERIFIED KEY)
+       ===================================================================== */
+    const EXAM_DATA = {
+      examId: "AM_G6_CK1_601",
+      title: "AM - Test 1",
+      stages: [
+        { id: 1, name: "Stage 1: Phonetics & Stress", range: [1, 4] },
+        { id: 2, name: "Stage 2: Lexico-Grammar", range: [5, 12] },
+        { id: 3, name: "Stage 3: Decorate Guide", range: [13, 16] },
+        { id: 4, name: "Stage 4: Logical Text", range: [17, 18] },
+        { id: 5, name: "Stage 5: Travel Cloze", range: [19, 24] },
+        { id: 6, name: "Stage 6: Sentence Writing", range: [25, 28] },
+        { id: 7, name: "Stage 7: Signs & Notices", range: [29, 30] },
+        { id: 8, name: "Stage 8: Reading & Gap-Fill", range: [31, 40] }
+      ],
+      passages: {
+        decorating: {
+          label: "HOW TO DECORATE YOUR HOUSE (Single-Blank Focus)",
+          title: "HOW TO DECORATE YOUR HOUSE",
+          type: "single-blank-cloze",
+          lines: [
+            { num: 1, qId: 13, template: "1. {BLANK:13} the wall with colors you like." },
+            { num: 2, qId: 14, template: "2. Open the curtains to let {BLANK:14} sun in." },
+            { num: 3, qId: 15, template: "3. Buy some plants to make your house {BLANK:15}." },
+            { num: 4, qId: 16, template: "4. Hang pictures {BLANK:16} the walls to make your room look nice." },
+            { num: 5, qId: null, template: "5. Display things that show your hobbies." }
+          ]
+        },
+        tetLogic: {
+          label: "LOGICAL PARAGRAPH ORDERING",
+          title: "TET CUSTOMS IN VIETNAM",
+          type: "reading",
+          html: `
+            <p style="margin-bottom:14px;">
+              Tet is the biggest and most important holiday in Vietnam. There are many customs in Vietnam dictating what to do these days.
+            </p>
+            <div style="background:#131f38; border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+              <p><strong style="color:#fbbf24;">a.</strong> <span data-ev="17">Then they say best wishes together</span>, which expresses their expectation of taking and giving luck, prosperity and happiness to all their family and neighbors.</p>
+              <p><strong style="color:#fbbf24;">b.</strong> <span data-ev="17">In the last few days of the old year</span>, the Vietnamese will clean the houses, gardens and altars.</p>
+              <p><strong style="color:#fbbf24;">c.</strong> <span data-ev="17">On the first day of Tet</span>, adults will give some lucky money to children who visit their homes.</p>
+            </div>
+            <p style="margin-top:14px; color:#94a3b8; font-style:italic;">
+              [Ending sentence slot — Question 18]
+            </p>
+          `
+        },
+        travelCloze: {
+          label: "TRAVELLING IN VIET NAM (Single-Blank Focus)",
+          title: "TRAVELLING IN VIET NAM",
+          type: "single-blank-cloze",
+          lines: [
+            {
+              num: 1,
+              qId: 19,
+              template: "My family loves travelling and we have been to {BLANK:19} in Viet Nam."
+            },
+            {
+              num: 2,
+              qId: 20,
+              template: "In spring, we usually travel to the northwest of the country. In places {BLANK:20} Moc Chau or Bac Ha, we can enjoy beautiful apricot and peach blossoms together with the cold fresh air."
+            },
+            {
+              num: 3,
+              qId: 21,
+              template: "In summer, we go the south {BLANK:21} amazing beaches in Nha Trang or Quy Nhon."
+            },
+            {
+              num: 4,
+              qId: 22,
+              template: "We {BLANK:22} water sports, go swimming, have seafood and visit special places."
+            },
+            {
+              num: 5,
+              qId: 23,
+              template: "In autumn, my family {BLANK:23} in Ba Vi National Park. We collect cones and climb the mountain."
+            },
+            {
+              num: 6,
+              qId: 24,
+              template: "The more we travel, the more we love {BLANK:24} country."
+            }
+          ]
+        },
+        nickReading: {
+          label: "READING PASSAGE — NICK'S NEIGHBOURHOOD",
+          title: "NICK'S NEIGHBOURHOOD",
+          type: "reading",
+          html: `
+            <p style="margin-bottom:14px;">
+              My name is Nick. <span data-ev="31">My neighbourhood</span> is not in the city. <span data-ev="36">It’s in the suburbs</span>. It is very <span class="target-keyword-hl" data-ev="32">peaceful</span> and <span data-ev="32,33">quiet</span>. It is a new neighbourhood, and there are a lot of big houses and some apartment buildings. There are a lot of big trees and there aren’t many cars so the streets are very <span class="target-keyword-hl" data-ev="35">clean</span>.
+            </p>
+            <p style="margin-bottom:14px;">
+              There’s a park in my neighbourhood, which has <span data-ev="34">a small playground</span> for children, <span data-ev="34">I like to play baseball there</span> with my friends after school.
+            </p>
+            <p style="margin-bottom:14px;">
+              There aren’t any restaurants, bars or cinemas on my road. But, if you go to Main Street, you can find a lot of things to do.
+            </p>
+            <p>
+              I like my neighbourhood because <span data-ev="36">it is very safe. There is no crime</span>, and all of my neighbours take care of each other. I think I am lucky to live in my neighbourhood.
+            </p>
+          `
+        },
+        maiGapFill: {
+          label: "SENTENCE INSERTION (Single-Blank Focus)",
+          title: "MY BEST FRIEND, MAI",
+          type: "single-blank-cloze",
+          lines: [
+            {
+              num: 1,
+              qId: 37,
+              template: "This writing is about my best friend, Mai. We go to the same school, and we’ve been together for three years. Mai is very pretty. {BLANK:37}."
+            },
+            {
+              num: 2,
+              qId: 38,
+              template: "She is clever and hard-working, and she is also very funny. She makes jokes, and {BLANK:38}."
+            },
+            {
+              num: 3,
+              qId: 39,
+              template: "She loves reading and writing short poems. I like being with her. {BLANK:39}, and she helps me a lot."
+            },
+            {
+              num: 4,
+              qId: 40,
+              template: "I also like her because she knows a lot about astronomy, and we can chat about it for hours. At the moment we’re making a space minibook. We’re doing a lot of searching on the internet. I hope that in the future {BLANK:40}."
+            }
+          ]
+        }
+      },
+      questions: [
+        /* Q1 - Q2: Pronunciation */
+        {
+          id: 1,
+          stage: 1,
+          instruction: "Mark the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+          stem: "Choose the word whose underlined part is pronounced differently:",
+          options: [
+            { key: "A", html: 'l<span class="phonetic-u">ea</span>ve' },
+            { key: "B", html: 'br<span class="phonetic-u">ea</span>k' },
+            { key: "C", html: 'rep<span class="phonetic-u">ea</span>t' },
+            { key: "D", html: 'p<span class="phonetic-u">ea</span>ceful' }
+          ],
+          correct: "B",
+          evidence: 'br<span class="phonetic-u">ea</span>k /eɪ/ ≠ /iː/',
+          explanation: 'Từ "break" có âm gạch chân "ea" phát âm là /eɪ/, trong khi "leave", "repeat", "peaceful" đều phát âm là /iː/.'
+        },
+        {
+          id: 2,
+          stage: 1,
+          instruction: "Mark the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+          stem: "Choose the word whose underlined part is pronounced differently:",
+          options: [
+            { key: "A", html: 'deli<span class="phonetic-u">c</span>ious' },
+            { key: "B", html: '<span class="phonetic-u">c</span>ity' },
+            { key: "C", html: 'offi<span class="phonetic-u">c</span>e' },
+            { key: "D", html: 'ni<span class="phonetic-u">c</span>e' }
+          ],
+          correct: "A",
+          evidence: 'deli<span class="phonetic-u">c</span>ious /ʃ/ ≠ /s/',
+          explanation: 'Từ "delicious" có chữ "c" phát âm là /ʃ/, còn "city", "office", "nice" phát âm là /s/.'
+        },
+
+        /* Q3 - Q4: Primary Stress */
+        {
+          id: 3,
+          stage: 1,
+          instruction: "Mark the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.",
+          stem: "Choose the word with a different primary stress position:",
+          options: [
+            { key: "A", html: "plaster" },
+            { key: "B", html: "backpack" },
+            { key: "C", html: "compass" },
+            { key: "D", html: "balloon" }
+          ],
+          correct: "D",
+          evidence: "ba'lloon (stress 2) ≠ 'plaster, 'backpack, 'compass (stress 1)",
+          explanation: '"balloon" nhấn âm tiết thứ 2 (/bəˈluːn/), các từ còn lại nhấn âm tiết thứ 1.'
+        },
+        {
+          id: 4,
+          stage: 1,
+          instruction: "Mark the letter A, B, C or D to indicate the word that differs from the other three in the position of primary stress.",
+          stem: "Choose the word with a different primary stress position:",
+          options: [
+            { key: "A", html: "neighborhood" },
+            { key: "B", html: "relative" },
+            { key: "C", html: "occasion" },
+            { key: "D", html: "decorate" }
+          ],
+          correct: "C",
+          evidence: "oc'casion (stress 2) ≠ 'neighborhood, 'relative, 'decorate (stress 1)",
+          explanation: '"occasion" nhấn âm tiết thứ 2 (/əˈkeɪʒn/), các từ còn lại nhấn âm tiết thứ 1.'
+        },
+
+        /* Q5 - Q12: Multiple Choice */
+        {
+          id: 5,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "I love my neighbourhood because it is _____________ . There are not many cars.",
+          options: [
+            { key: "A", html: "peaceful" },
+            { key: "B", html: "crowded" },
+            { key: "C", html: "expensive" },
+            { key: "D", html: "inconvenient" }
+          ],
+          correct: "A",
+          evidence: "There are not many cars → peaceful",
+          explanation: 'Vì không có nhiều xe cộ ("There are not many cars") nên khu phố yên bình ("peaceful").'
+        },
+        {
+          id: 6,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Staying in a hotel is often _____________ than in a guest house.",
+          options: [
+            { key: "A", html: "more good" },
+            { key: "B", html: "more better" },
+            { key: "C", html: "better" },
+            { key: "D", html: "best" }
+          ],
+          correct: "C",
+          evidence: "often _____ than → better (comparative of good)",
+          explanation: 'Dấu hiệu so sánh hơn "than" và dạng so sánh hơn bất quy tắc của "good" là "better".'
+        },
+        {
+          id: 7,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Bring some ____________ in case you have a headache.",
+          options: [
+            { key: "A", html: "backpacks" },
+            { key: "B", html: "maps" },
+            { key: "C", html: "compass" },
+            { key: "D", html: "painkillers" }
+          ],
+          correct: "D",
+          evidence: "have a headache → painkillers",
+          explanation: 'Phòng trường hợp bị đau đầu ("have a headache") thì cần mang thuốc giảm đau ("painkillers").'
+        },
+        {
+          id: 8,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Hurry up! We only have ____________ time before the train leaves.",
+          options: [
+            { key: "A", html: "many" },
+            { key: "B", html: "a few" },
+            { key: "C", html: "much" },
+            { key: "D", html: "a little" }
+          ],
+          correct: "D",
+          evidence: "Hurry up! + only + time (uncountable) → a little",
+          explanation: '"time" (thời gian) là danh từ không đếm được và mang nghĩa "chỉ còn một chút ít" ("only ... time") nên dùng "a little".'
+        },
+        {
+          id: 9,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "Mai doesn't feel well. She's got a stomachache. She __________ go to see the doctor.",
+          options: [
+            { key: "A", html: "have to" },
+            { key: "B", html: "should" },
+            { key: "C", html: "shouldn’t" },
+            { key: "D", html: "mustn’t" }
+          ],
+          correct: "B",
+          evidence: "got a stomachache → should go to see the doctor",
+          explanation: 'Đưa ra lời khuyên nên làm gì khi bị đau bụng: dùng "should" + V nguyên thể.'
+        },
+        {
+          id: 10,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "I need __________ eggs for the cake.",
+          options: [
+            { key: "A", html: "some" },
+            { key: "B", html: "an" },
+            { key: "C", html: "any" },
+            { key: "D", html: "a little" }
+          ],
+          correct: "A",
+          evidence: "affirmative sentence + eggs (plural) → some",
+          explanation: 'Câu khẳng định với danh từ đếm được số nhiều ("eggs") dùng "some".'
+        },
+        {
+          id: 11,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: 'Linda is finding the way to the cinema.<br>Linda: “Excuse me. Could you tell us the way to the cinema?"<br>Mike: “____________________.”',
+          options: [
+            { key: "A", html: "Don't do that." },
+            { key: "B", html: "I'm sorry I don't like films." },
+            { key: "C", html: "Sure. Go straight ahead. Then turn right." },
+            { key: "D", html: "I have a class." }
+          ],
+          correct: "C",
+          evidence: "Could you tell us the way...? → Go straight ahead. Then turn right.",
+          explanation: 'Đáp lại lời hỏi đường một cách lịch sự và chỉ dẫn hướng đi.'
+        },
+        {
+          id: 12,
+          stage: 2,
+          instruction: "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+          stem: "We often __________ our houses with peach flowers at Tet.",
+          options: [
+            { key: "A", html: "display" },
+            { key: "B", html: "decorate" },
+            { key: "C", html: "celebrate" },
+            { key: "D", html: "perform" }
+          ],
+          correct: "B",
+          evidence: "houses with peach flowers at Tet → decorate",
+          explanation: 'Cụm từ "decorate houses with peach flowers" (trang trí nhà cửa bằng hoa đào).'
+        },
+
+        /* Q13 - Q16: Cloze 1 (How to decorate your house - Single blank per screen) */
+        {
+          id: 13,
+          stage: 3,
+          passageId: "decorating",
+          blankNum: 13,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(13)</span>',
+          options: [
+            { key: "A", html: "Painting" },
+            { key: "B", html: "Paint" },
+            { key: "C", html: "Write" },
+            { key: "D", html: "Writing" }
+          ],
+          correct: "B",
+          evidence: "Imperative verb → Paint",
+          explanation: 'Câu mệnh lệnh hướng dẫn bắt đầu bằng động từ nguyên thể: "Paint the wall..." (Sơn bức tường...).'
+        },
+        {
+          id: 14,
+          stage: 3,
+          passageId: "decorating",
+          blankNum: 14,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(14)</span>',
+          options: [
+            { key: "A", html: "a" },
+            { key: "B", html: "the" },
+            { key: "C", html: "an" },
+            { key: "D", html: "no article" }
+          ],
+          correct: "B",
+          evidence: "unique object: sun → the sun",
+          explanation: 'Dùng mạo từ xác định "the" trước vật thể duy nhất ("the sun").'
+        },
+        {
+          id: 15,
+          stage: 3,
+          passageId: "decorating",
+          blankNum: 15,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(15)</span>',
+          options: [
+            { key: "A", html: "healthy" },
+            { key: "B", html: "delicious" },
+            { key: "C", html: "fresh" },
+            { key: "D", html: "dark" }
+          ],
+          correct: "C",
+          evidence: "Buy some plants → fresh",
+          explanation: 'Mua cây xanh giúp ngôi nhà trở nên tươi mát, trong lành ("fresh").'
+        },
+        {
+          id: 16,
+          stage: 3,
+          passageId: "decorating",
+          blankNum: 16,
+          instruction: "Read the following instructions and mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(16)</span>',
+          options: [
+            { key: "A", html: "on" },
+            { key: "B", html: "in" },
+            { key: "C", html: "under" },
+            { key: "D", html: "next to" }
+          ],
+          correct: "A",
+          evidence: "Hang pictures _____ the walls → on",
+          explanation: 'Treo tranh lên bề mặt tường dùng giới từ "on" ("on the walls").'
+        },
+
+        /* Q17 - Q18: Logical Text Ordering */
+        {
+          id: 17,
+          stage: 4,
+          passageId: "tetLogic",
+          instruction: "Put the sentences (a-c) in the correct order to make a logical text.",
+          stem: "Choose the correct sequence of sentences (a–c):",
+          options: [
+            { key: "A", html: "b – c – a" },
+            { key: "B", html: "b – a – c" },
+            { key: "C", html: "c – b – a" },
+            { key: "D", html: "c – a – b" }
+          ],
+          correct: "A",
+          evidence: "In the last few days (b) → On the first day (c) → Then they say best wishes (a)",
+          explanation: 'Trình tự thời gian: Những ngày cuối năm cũ (b) → Ngày mùng 1 Tết (c) → Sau đó chúc Tết nhau (a).'
+        },
+        {
+          id: 18,
+          stage: 4,
+          passageId: "tetLogic",
+          instruction: "Choose the sentence that can end the text (in Question 17) most appropriately.",
+          stem: "Select the best concluding sentence for the paragraph:",
+          options: [
+            { key: "A", html: "When visiting a Vietnamese house in Tet, you shouldn’t throw trash onto the floor." },
+            { key: "B", html: "This is considered as a symbol of luck for the New Year." },
+            { key: "C", html: "All in all, you should keep these customs in mind to have a joyful Tet in Vietnam." },
+            { key: "D", html: "Many delicious dishes will also be served for this special occasion." }
+          ],
+          correct: "C",
+          evidence: "All in all + keep these customs in mind",
+          explanation: 'Câu kết đoạn tổng kết lại các phong tục ("these customs") đã nêu ở trên bằng cụm từ "All in all".'
+        },
+
+        /* Q19 - Q24: Travel Cloze (Single blank per screen) */
+        {
+          id: 19,
+          stage: 5,
+          passageId: "travelCloze",
+          blankNum: 19,
+          instruction: "Mark the letter A, B, C or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(19)</span>',
+          options: [
+            { key: "A", html: "many beautiful places" },
+            { key: "B", html: "many places beautiful" },
+            { key: "C", html: "any beautiful places" },
+            { key: "D", html: "any places beautiful" }
+          ],
+          correct: "A",
+          evidence: "Adj + Noun → many beautiful places",
+          explanation: 'Câu khẳng định dùng "many", và tính từ "beautiful" đứng trước danh từ "places".'
+        },
+        {
+          id: 20,
+          stage: 5,
+          passageId: "travelCloze",
+          blankNum: 20,
+          instruction: "Mark the letter A, B, C or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(20)</span>',
+          options: [
+            { key: "A", html: "such that" },
+            { key: "B", html: "like that" },
+            { key: "C", html: "such as" },
+            { key: "D", html: "so as" }
+          ],
+          correct: "C",
+          evidence: "listing examples → such as",
+          explanation: 'Liệt kê ví dụ tiêu biểu dùng cụm từ "such as" (như là).'
+        },
+        {
+          id: 21,
+          stage: 5,
+          passageId: "travelCloze",
+          blankNum: 21,
+          instruction: "Mark the letter A, B, C or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(21)</span>',
+          options: [
+            { key: "A", html: "visit" },
+            { key: "B", html: "to visit" },
+            { key: "C", html: "visiting" },
+            { key: "D", html: "to visiting" }
+          ],
+          correct: "B",
+          evidence: "purpose → to visit",
+          explanation: 'Chỉ mục đích ("để tham quan những bãi biển tuyệt đẹp") dùng động từ nguyên thể có "to": "to visit".'
+        },
+        {
+          id: 22,
+          stage: 5,
+          passageId: "travelCloze",
+          blankNum: 22,
+          instruction: "Mark the letter A, B, C or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(22)</span>',
+          options: [
+            { key: "A", html: "play" },
+            { key: "B", html: "have" },
+            { key: "C", html: "study" },
+            { key: "D", html: "visit" }
+          ],
+          correct: "A",
+          evidence: "collocation: play water sports",
+          explanation: 'Cụm từ cố định: "play water sports" (chơi các môn thể thao dưới nước).'
+        },
+        {
+          id: 23,
+          stage: 5,
+          passageId: "travelCloze",
+          blankNum: 23,
+          instruction: "Mark the letter A, B, C or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(23)</span>',
+          options: [
+            { key: "A", html: "goes camping" },
+            { key: "B", html: "goes camp" },
+            { key: "C", html: "went camping" },
+            { key: "D", html: "went camp" }
+          ],
+          correct: "A",
+          evidence: "my family (singular) + present simple → goes camping",
+          explanation: 'Thì hiện tại đơn diễn tả thói quen theo mùa, chủ ngữ "my family" chia số ít nên dùng "goes camping".'
+        },
+        {
+          id: 24,
+          stage: 5,
+          passageId: "travelCloze",
+          blankNum: 24,
+          instruction: "Mark the letter A, B, C or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct option for blank <span class="blank-badge">(24)</span>',
+          options: [
+            { key: "A", html: "my" },
+            { key: "B", html: "mine" },
+            { key: "C", html: "our" },
+            { key: "D", html: "ours" }
+          ],
+          correct: "C",
+          evidence: "we + country → our country",
+          explanation: 'Chủ ngữ là "we" và phía sau có danh từ "country" nên dùng tính từ sở hữu "our".'
+        },
+
+        /* Q25 - Q26: Closest in meaning */
+        {
+          id: 25,
+          stage: 6,
+          instruction: "Mark the letter A, B, C or D to indicate the sentence that is closest in meaning to the original sentence.",
+          stem: 'No building in the town is older than this church.',
+          options: [
+            { key: "A", html: "The building is older than this church." },
+            { key: "B", html: "This church is older than any other buildings in the town." },
+            { key: "C", html: "This church is the older building in the town." },
+            { key: "D", html: "No building in the town is the oldest but this church." }
+          ],
+          correct: "B",
+          evidence: "No building ... older than this church = This church is older than any other buildings",
+          explanation: 'Không tòa nhà nào cổ hơn nhà thờ này = Nhà thờ này cổ hơn bất kỳ tòa nhà nào khác trong thị trấn.'
+        },
+        {
+          id: 26,
+          stage: 6,
+          instruction: "Mark the letter A, B, C or D to indicate the sentence that is closest in meaning to the original sentence.",
+          stem: 'It is not good to stay up so late to listen to music.',
+          options: [
+            { key: "A", html: "You shouldn’t stay up so late to listen to music." },
+            { key: "B", html: "You need to stay up so late to listen to music." },
+            { key: "C", html: "You must stay up so late to listen to music." },
+            { key: "D", html: "You should stay up so late to listen to music." }
+          ],
+          correct: "A",
+          evidence: "It is not good to... → You shouldn’t...",
+          explanation: '"It is not good to V" (không tốt khi làm gì) tương đương với lời khuyên "You shouldn’t V" (bạn không nên làm gì).'
+        },
+
+        /* Q27 - Q28: Sentence from cues */
+        {
+          id: 27,
+          stage: 6,
+          instruction: "Mark the letter A, B, C, or D to indicate the sentence that is made from the given cues.",
+          stem: 'Lan / like / listen / music / and / read / comic books.',
+          options: [
+            { key: "A", html: "Lan likes listening to music and reading comic books." },
+            { key: "B", html: "Lan likes listening music and reading comic books." },
+            { key: "C", html: "Lan like listening music and reading comic books." },
+            { key: "D", html: "Lan like listening to music and reading comic books." }
+          ],
+          correct: "A",
+          evidence: "Lan (singular) → likes + listening to music + reading",
+          explanation: 'Chủ ngữ số ít "Lan" chia "likes"; sau "like" dùng V-ing ("listening to music" và "reading").'
+        },
+        {
+          id: 28,
+          stage: 6,
+          instruction: "Mark the letter A, B, C, or D to indicate the sentence that is made from the given cues.",
+          stem: 'you / must / do / homework / before / school.',
+          options: [
+            { key: "A", html: "You must doing your homework before go to school" },
+            { key: "B", html: "You must do your homework before going to school" },
+            { key: "C", html: "You must to do your homework before going to school" },
+            { key: "D", html: "You must do your homework before go to school" }
+          ],
+          correct: "B",
+          evidence: "must + do (V-inf) / before + going (V-ing)",
+          explanation: 'Sau động từ khuyết thiếu "must" dùng động từ nguyên thể "do"; sau giới từ "before" dùng V-ing "going".'
+        },
+
+        /* Q29 - Q30: Signs & Notices */
+        {
+          id: 29,
+          stage: 7,
+          instruction: "Read the following sign or notice and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "What does this sign mean?",
+          visualType: "sign-no-swimming",
+          options: [
+            { key: "A", html: "You must swim at any time." },
+            { key: "B", html: "You need teacher’s permission if you want to swim." },
+            { key: "C", html: "Swimming is not allowed at certain times." },
+            { key: "D", html: "You mustn’t swim in this area." }
+          ],
+          correct: "D",
+          evidence: "NO SWIMMING sign → You mustn’t swim in this area.",
+          explanation: 'Biển báo cấm bơi ("NO SWIMMING") có nghĩa là bạn không được phép bơi ở khu vực này ("mustn’t swim").'
+        },
+        {
+          id: 30,
+          stage: 7,
+          instruction: "Read the following sign or notice and mark the letter A, B, C, or D to indicate the correct answer.",
+          stem: "What does this notice mean?",
+          visualType: "notice-wet-floor",
+          options: [
+            { key: "A", html: "There is no need to be careful on the floor." },
+            { key: "B", html: "The floor is wet, stand still and be quiet." },
+            { key: "C", html: "The floor is always wet and slippery." },
+            { key: "D", html: "You should walk carefully because it is wet on the floor." }
+          ],
+          correct: "D",
+          evidence: "The floor is wet. Be careful! → walk carefully because it is wet",
+          explanation: 'Thông báo "The floor is wet. Be careful!" khuyên bạn nên đi lại cẩn thận vì sàn nhà đang ướt.'
+        },
+
+        /* Q31 - Q36: Reading Passage (Nick's Neighbourhood) */
+        {
+          id: 31,
+          stage: 8,
+          passageId: "nickReading",
+          instruction: "Read the passage and mark the letter A, B, C or D to indicate the correct answer.",
+          stem: "What is the main idea of the reading passage?",
+          options: [
+            { key: "A", html: "Nick and his family" },
+            { key: "B", html: "Nick’s neighbourhood" },
+            { key: "C", html: "The reasons why Nick loves his neighbourhood" },
+            { key: "D", html: "Nick lives in the suburbs." }
+          ],
+          correct: "B",
+          evidence: "My neighbourhood",
+          explanation: 'Toàn bộ bài đọc miêu tả tổng quát về khu phố của Nick (vị trí, không gian, công viên, con đường và sự an toàn).'
+        },
+        {
+          id: 32,
+          stage: 8,
+          passageId: "nickReading",
+          instruction: "Read the passage and mark the letter A, B, C or D to indicate the correct answer.",
+          stem: "What is his neighbourhood like?",
+          options: [
+            { key: "A", html: "peaceful and quiet" },
+            { key: "B", html: "old and noisy" },
+            { key: "C", html: "small and noisy" },
+            { key: "D", html: "peaceful and old" }
+          ],
+          correct: "A",
+          evidence: "peaceful and quiet",
+          explanation: 'Câu thứ 3 đoạn 1 nêu rõ: "It is very peaceful and quiet."'
+        },
+        {
+          id: 33,
+          stage: 8,
+          passageId: "nickReading",
+          instruction: "Read the passage and mark the letter A, B, C or D to indicate the correct answer.",
+          stem: 'The word <span class="target-keyword-hl">peaceful</span> in the text is CLOSEST in meaning to _____.',
+          options: [
+            { key: "A", html: "quiet" },
+            { key: "B", html: "noisy" },
+            { key: "C", html: "violent" },
+            { key: "D", html: "lively" }
+          ],
+          correct: "A",
+          evidence: "quiet",
+          explanation: '"peaceful" (yên bình) đồng nghĩa với "quiet" (yên tĩnh).'
+        },
+        {
+          id: 34,
+          stage: 8,
+          passageId: "nickReading",
+          instruction: "Read the passage and mark the letter A, B, C or D to indicate the correct answer.",
+          stem: "Where does Nick like to play baseball?",
+          options: [
+            { key: "A", html: "in a large playground" },
+            { key: "B", html: "on the streets" },
+            { key: "C", html: "in a small playground" },
+            { key: "D", html: "around his school" }
+          ],
+          correct: "C",
+          evidence: "a small playground ... I like to play baseball there",
+          explanation: 'Đoạn 2 viết: "...has a small playground for children, I like to play baseball there".'
+        },
+        {
+          id: 35,
+          stage: 8,
+          passageId: "nickReading",
+          instruction: "Read the passage and mark the letter A, B, C or D to indicate the correct answer.",
+          stem: 'The word <span class="target-keyword-hl">clean</span> in the text is OPPOSITE in meaning to _____.',
+          options: [
+            { key: "A", html: "bright" },
+            { key: "B", html: "fresh" },
+            { key: "C", html: "polluted" },
+            { key: "D", html: "quiet" }
+          ],
+          correct: "C",
+          evidence: "clean ↔ polluted",
+          explanation: '"clean" (sạch sẽ) trái nghĩa với "polluted" (ô nhiễm).'
+        },
+        {
+          id: 36,
+          stage: 8,
+          passageId: "nickReading",
+          instruction: "Read the passage and mark the letter A, B, C or D to indicate the correct answer.",
+          stem: "According to the passage, what is NOT true about Nick’s neighbourhood?",
+          options: [
+            { key: "A", html: "His neighbourhood is in the suburbs." },
+            { key: "B", html: "There is no crime, so his neighbourhood is unsafe." },
+            { key: "C", html: "There aren’t any restaurants, bars or cinemas on the road." },
+            { key: "D", html: "There aren’t many cars and there are a lot of big trees." }
+          ],
+          correct: "B",
+          evidence: "it is very safe. There is no crime",
+          explanation: 'Bài đọc nói "it is very safe. There is no crime" (rất an toàn, không có tội phạm), nên phương án B nói "unsafe" (không an toàn) là SAI.'
+        },
+
+        /* Q37 - Q40: Four phrases/sentences removed (Single blank per screen) */
+        {
+          id: 37,
+          stage: 8,
+          passageId: "maiGapFill",
+          blankNum: 37,
+          instruction: "Four phrases/sentences have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct sentence for blank <span class="blank-badge">(37)</span>',
+          options: [
+            { key: "A", html: "Mai and I often do our homework together" },
+            { key: "B", html: "we’ll still be best friends" },
+            { key: "C", html: "people all laugh" },
+            { key: "D", html: "She has short black hair and big brown eyes" }
+          ],
+          correct: "D",
+          evidence: "Mai is very pretty → short black hair and big brown eyes",
+          explanation: 'Câu trước khen ngoại hình ("Mai is very pretty"), câu tiếp theo miêu tả chi tiết tóc và mắt (D).'
+        },
+        {
+          id: 38,
+          stage: 8,
+          passageId: "maiGapFill",
+          blankNum: 38,
+          instruction: "Four phrases/sentences have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct clause for blank <span class="blank-badge">(38)</span>',
+          options: [
+            { key: "A", html: "Mai and I often do our homework together" },
+            { key: "B", html: "we’ll still be best friends" },
+            { key: "C", html: "people all laugh" },
+            { key: "D", html: "She has short black hair and big brown eyes" }
+          ],
+          correct: "C",
+          evidence: "makes jokes → people all laugh",
+          explanation: 'Bạn ấy kể chuyện cười ("makes jokes") và mọi người đều bật cười ("people all laugh").'
+        },
+        {
+          id: 39,
+          stage: 8,
+          passageId: "maiGapFill",
+          blankNum: 39,
+          instruction: "Four phrases/sentences have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct clause for blank <span class="blank-badge">(39)</span>',
+          options: [
+            { key: "A", html: "Mai and I often do our homework together" },
+            { key: "B", html: "we’ll still be best friends" },
+            { key: "C", html: "people all laugh" },
+            { key: "D", html: "She has short black hair and big brown eyes" }
+          ],
+          correct: "A",
+          evidence: "do our homework together → helps me a lot",
+          explanation: 'Hai bạn thường làm bài tập về nhà cùng nhau và Mai giúp đỡ bạn rất nhiều.'
+        },
+        {
+          id: 40,
+          stage: 8,
+          passageId: "maiGapFill",
+          blankNum: 40,
+          instruction: "Four phrases/sentences have been removed from the text. Mark the letter A, B, C, or D to indicate the correct option that best fits the numbered blank.",
+          stem: 'Choose the correct clause for blank <span class="blank-badge">(40)</span>',
+          options: [
+            { key: "A", html: "Mai and I often do our homework together" },
+            { key: "B", html: "we’ll still be best friends" },
+            { key: "C", html: "people all laugh" },
+            { key: "D", html: "She has short black hair and big brown eyes" }
+          ],
+          correct: "B",
+          evidence: "in the future → we’ll still be best friends",
+          explanation: 'Hy vọng trong tương lai ("in the future") hai đứa vẫn sẽ là bạn thân của nhau (B).'
+        }
+      ]
+    };
+
+    /* =====================================================================
+       2. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO FILES, SAFE AUTOPLAY)
+       ===================================================================== */
+    class StudioSoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playTone(freq, type = "sine", duration = 0.14, gainVal = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        this.ensureContext();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      clickSelect() {
+        this.playTone(587.33, "triangle", 0.11, 0.12, 0);
+        this.playTone(880, "sine", 0.15, 0.1, 0.06);
+      }
+
+      playCorrect() {
+        this.playTone(523.25, "triangle", 0.12, 0.14, 0);
+        this.playTone(659.25, "triangle", 0.14, 0.14, 0.08);
+        this.playTone(783.99, "sine", 0.2, 0.15, 0.16);
+      }
+
+      playWrong() {
+        this.playTone(293.66, "sawtooth", 0.16, 0.11, 0);
+        this.playTone(233.08, "sawtooth", 0.22, 0.11, 0.12);
+      }
+
+      navStep() {
+        this.playTone(440, "sine", 0.08, 0.07, 0);
+      }
+
+      warningPop() {
+        this.playTone(260, "sawtooth", 0.18, 0.09, 0);
+        this.playTone(220, "sawtooth", 0.22, 0.09, 0.12);
+      }
+
+      fanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, "triangle", 0.26, 0.14, idx * 0.09);
+        });
+      }
+    }
+
+    const sfx = new StudioSoundFX();
+
+    /* =====================================================================
+       3. STARRY COASTAL VILLAGE CANVAS ENGINE (INSPIRED BY 121.jpg)
+       40 ILLUMINATED WINDOWS + MOSAIC COBBLESTONE PATH + FULL MOON
+       ===================================================================== */
+    class KnowledgeCityCanvas {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext("2d");
+        this.houses = [];
+        this.stones = [];
+        this.stars = [];
+        this.animId = null;
+        this.time = 0;
+
+        this.buildVillageScene();
+        this.resize();
+        window.addEventListener("resize", () => this.resize());
+      }
+
+      buildVillageScene() {
+        // 8 charming hillside houses corresponding to 8 stages (total 40 windows)
+        this.houses = [
+          // Foreground warm ochre & terracotta cottages
+          { xPct: 0.62, yPct: 0.56, wPct: 0.25, hPct: 0.20, wall: "#e9b949", roof: "#b45309", cols: 2, rows: 2, qStart: 1 },  // 4
+          { xPct: 0.36, yPct: 0.60, wPct: 0.22, hPct: 0.16, wall: "#f59e0b", roof: "#9a3412", cols: 4, rows: 2, qStart: 5 },  // 8
+          { xPct: 0.85, yPct: 0.63, wPct: 0.14, hPct: 0.14, wall: "#cbd5e1", roof: "#7c2d12", cols: 2, rows: 2, qStart: 13 }, // 4
+          // Midground hillside bay houses
+          { xPct: 0.78, yPct: 0.45, wPct: 0.17, hPct: 0.13, wall: "#eab308", roof: "#9a3412", cols: 2, rows: 1, qStart: 17 }, // 2
+          { xPct: 0.60, yPct: 0.42, wPct: 0.16, hPct: 0.12, wall: "#f472b6", roof: "#be123c", cols: 3, rows: 2, qStart: 19 }, // 6
+          { xPct: 0.72, yPct: 0.33, wPct: 0.14, hPct: 0.10, wall: "#fef08a", roof: "#b45309", cols: 2, rows: 2, qStart: 25 }, // 4
+          { xPct: 0.87, yPct: 0.35, wPct: 0.11, hPct: 0.10, wall: "#93c5fd", roof: "#1e3a8a", cols: 2, rows: 1, qStart: 29 }, // 2
+          { xPct: 0.64, yPct: 0.24, wPct: 0.28, hPct: 0.10, wall: "#fde68a", roof: "#9a3412", cols: 5, rows: 2, qStart: 31 }  // 10
+        ];
+
+        // 40 colorful mosaic cobblestones along the winding coastal path
+        const stonePalette = ["#c084fc", "#f59e0b", "#38bdf8", "#fb7185", "#34d399", "#ea580c", "#fde047"];
+        this.stones = Array.from({ length: 40 }, (_, i) => {
+          const t = i / 39; // 0 = hill top near tree, 1 = foreground bottom
+          const centerX = 0.24 - Math.sin(t * Math.PI * 1.15) * 0.13 + t * 0.22;
+          const y = 0.50 + t * 0.47;
+          const spread = (i % 3 - 1) * (0.025 + t * 0.055);
+          return {
+            qNum: i + 1,
+            xPct: centerX + spread,
+            yPct: y,
+            rx: 8 + t * 18,
+            ry: 5 + t * 10,
+            color: stonePalette[i % stonePalette.length]
+          };
+        });
+
+        this.stars = Array.from({ length: 75 }, () => ({
+          x: Math.random(),
+          y: Math.random() * 0.38,
+          r: Math.random() * 1.8 + 0.6,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(420, rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = w * dpr;
+        this.canvas.height = h * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      start() {
+        if (this.animId) cancelAnimationFrame(this.animId);
+        const loop = () => {
+          this.time += 0.028;
+          this.draw();
+          this.animId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+
+      draw() {
+        if (!this.canvas || !this.canvas.parentElement) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const ctx = this.ctx;
+
+        const litCount = Object.keys(state.answers).length;
+        const litRatio = litCount / EXAM_DATA.questions.length;
+
+        // 1. Deep Starry Night Sky + Golden Horizon
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+        skyGrad.addColorStop(0, "#030919");
+        skyGrad.addColorStop(0.55, "#0a244d");
+        skyGrad.addColorStop(0.85, "#0f5268");
+        skyGrad.addColorStop(1, litRatio > 0.5 ? "#fbbf24" : "#d97706");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h * 0.46);
+
+        // Swirling night clouds
+        ctx.fillStyle = "rgba(14, 45, 92, 0.45)";
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.ellipse(w * (0.15 + i * 0.16), h * (0.14 + (i % 2) * 0.06), w * 0.18, h * 0.04, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Twinkling Stars
+        this.stars.forEach((s) => {
+          const alpha = 0.35 + 0.55 * Math.sin(this.time + s.phase);
+          ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. Giant Golden Full Moon (Top Right) + Setting Sun/Moon (Center Horizon)
+        const moonX = w * 0.78;
+        const moonY = h * 0.11;
+        const moonR = Math.min(w, h) * 0.095;
+        const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * (1.7 + litRatio * 0.6));
+        moonGlow.addColorStop(0, "#fef08a");
+        moonGlow.addColorStop(0.45, "#f59e0b");
+        moonGlow.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Horizon small golden orb
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(w * 0.56, h * 0.32, moonR * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Distant Coastal Mountains
+        ctx.fillStyle = "#062c30";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.45, h * 0.41);
+        ctx.quadraticCurveTo(w * 0.72, h * 0.27, w, h * 0.36);
+        ctx.lineTo(w, h * 0.45);
+        ctx.closePath();
+        ctx.fill();
+
+        // 4. Turquoise Bay Water + Moon Shimmer Reflection
+        const seaGrad = ctx.createLinearGradient(0, h * 0.40, 0, h * 0.72);
+        seaGrad.addColorStop(0, "#0e7490");
+        seaGrad.addColorStop(0.5, "#084c61");
+        seaGrad.addColorStop(1, "#042f40");
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, h * 0.40, w, h * 0.34);
+
+        // Shimmering water ripples
+        ctx.strokeStyle = "rgba(103, 232, 249, 0.32)";
+        ctx.lineWidth = 2;
+        for (let r = 0; r < 10; r++) {
+          const ry = h * (0.42 + r * 0.024);
+          const rx = w * 0.48 + Math.sin(this.time + r) * 14;
+          ctx.beginPath();
+          ctx.moveTo(rx - 35 + r * 2, ry);
+          ctx.lineTo(rx + 45 - r * 2, ry);
+          ctx.stroke();
+        }
+
+        // Tiny white & gold sailboats
+        [
+          { x: 0.08, y: 0.43 },
+          { x: 0.21, y: 0.44 },
+          { x: 0.42, y: 0.42 },
+          { x: 0.51, y: 0.41 }
+        ].forEach((b, idx) => {
+          ctx.fillStyle = idx % 2 === 0 ? "#fef9c3" : "#fde047";
+          ctx.beginPath();
+          ctx.moveTo(w * b.x, h * b.y);
+          ctx.lineTo(w * b.x + 8, h * b.y);
+          ctx.lineTo(w * b.x + 3, h * b.y - 13);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // 5. Right Hillside Land & Left Emerald Cliff Slope
+        ctx.fillStyle = "#063b2c";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.55, h * 0.42);
+        ctx.quadraticCurveTo(w * 0.78, h * 0.36, w, h * 0.38);
+        ctx.lineTo(w, h);
+        ctx.lineTo(w * 0.30, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Foreground green grass & dark foliage embankment
+        const hillGrad = ctx.createLinearGradient(0, h * 0.48, 0, h);
+        hillGrad.addColorStop(0, "#0d5c46");
+        hillGrad.addColorStop(0.5, "#063729");
+        hillGrad.addColorStop(1, "#021318");
+        ctx.fillStyle = hillGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.49);
+        ctx.quadraticCurveTo(w * 0.36, h * 0.47, w * 0.44, h * 0.65);
+        ctx.quadraticCurveTo(w * 0.65, h * 0.72, w, h * 0.70);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // 6. Winding Mosaic Cobblestone Path (40 Stones = 40 Questions)
+        this.stones.forEach((st) => {
+          const sx = st.xPct * w;
+          const sy = st.yPct * h;
+          const isAnswered = Boolean(state.answers[st.qNum]);
+          const isCurrent = state.currentQ === st.qNum;
+
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(-0.15);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, st.rx, st.ry, 0, 0, Math.PI * 2);
+
+          if (isCurrent) {
+            ctx.fillStyle = "#fde047";
+            ctx.shadowColor = "#fbbf24";
+            ctx.shadowBlur = 18;
+          } else if (isAnswered) {
+            ctx.fillStyle = st.color;
+            ctx.shadowColor = st.color;
+            ctx.shadowBlur = 10;
+          } else {
+            ctx.fillStyle = "rgba(30, 41, 59, 0.72)";
+          }
+          ctx.fill();
+          ctx.strokeStyle = "#040b1a";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 7. Signature Winding Golden-Trunk Fruit Tree on Left Cliff
+        const treeX = w * 0.25;
+        const treeY = h * 0.49;
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 11;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(treeX, treeY);
+        ctx.quadraticCurveTo(treeX + 26, treeY - 45, treeX - 10, treeY - 95);
+        ctx.stroke();
+
+        // Tree Canopy
+        ctx.fillStyle = "#064e3b";
+        ctx.beginPath();
+        ctx.ellipse(treeX - 8, treeY - 122, w * 0.16, h * 0.085, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Glowing Orange & Gold Fruits in Canopy
+        const fruitOffsets = [
+          [-45, -125, "#fbbf24"], [-20, -142, "#ea580c"], [12, -138, "#fde047"],
+          [38, -122, "#f97316"], [-32, -108, "#f59e0b"], [5, -112, "#fbbf24"],
+          [28, -104, "#ea580c"], [-58, -114, "#fde047"]
+        ];
+        fruitOffsets.forEach(([dx, dy, col]) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(treeX + dx * (w / 620), treeY + dy * (h / 720), 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 8. Multi-Story Coastal Houses & 40 Illuminated Arched Windows
+        this.houses.forEach((house, hIdx) => {
+          const hx = house.xPct * w;
+          const hy = house.yPct * h;
+          const hw = house.wPct * w;
+          const hh = house.hPct * h;
+
+          // House facade with warm depth shading
+          const wallGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
+          wallGrad.addColorStop(0, house.wall);
+          wallGrad.addColorStop(1, "#92400e");
+          ctx.fillStyle = wallGrad;
+          ctx.fillRect(hx, hy, hw, hh);
+          ctx.strokeStyle = "#090d16";
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(hx, hy, hw, hh);
+
+          // Multi-story floor cornice divider & balcony rail
+          if (house.rows > 1) {
+            const midY = hy + hh * 0.5;
+            ctx.strokeStyle = "#451a03";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(hx - 2, midY);
+            ctx.lineTo(hx + hw + 2, midY);
+            ctx.stroke();
+
+            // Wrought-iron decorative balcony on select multi-story houses
+            if (hIdx % 2 === 0) {
+              ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
+              ctx.fillRect(hx + hw * 0.12, midY - 5, hw * 0.76, 5);
+            }
+          }
+
+          // Chimney & warm puff on taller villas
+          if (hIdx < 4) {
+            ctx.fillStyle = house.roof;
+            ctx.fillRect(hx + hw * 0.72, hy - hh * 0.44, Math.max(6, hw * 0.1), hh * 0.25);
+          }
+
+          // Terracotta pitched roof with shingle ribs
+          ctx.fillStyle = house.roof;
+          ctx.beginPath();
+          ctx.moveTo(hx - 5, hy);
+          ctx.lineTo(hx + hw * 0.5, hy - hh * 0.36);
+          ctx.lineTo(hx + hw + 5, hy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Roof ridge highlight
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(hx - 2, hy - 1);
+          ctx.lineTo(hx + hw * 0.5, hy - hh * 0.34);
+          ctx.stroke();
+
+          // Windows (1 arched window = 1 question)
+          const padX = hw * 0.13;
+          const padY = hh * 0.14;
+          const cellW = (hw - padX * 2) / house.cols;
+          const cellH = (hh - padY * 1.3) / house.rows;
+          const winW = Math.max(8, cellW * 0.62);
+          const winH = Math.max(10, Math.min(22, cellH * 0.62));
+
+          let qNum = house.qStart;
+          for (let r = 0; r < house.rows; r++) {
+            for (let c = 0; c < house.cols; c++) {
+              const wx = hx + padX + c * cellW + (cellW - winW) / 2;
+              const wy = hy + padY + r * cellH;
+              const isAnswered = Boolean(state.answers[qNum]);
+              const isCurrent = state.currentQ === qNum && state.screen === "play";
+
+              ctx.save();
+              if (state.submitted || isAnswered) {
+                const qObj = EXAM_DATA.questions[qNum - 1];
+                const isRight = state.answers[qNum] === qObj.correct;
+                ctx.fillStyle = isRight ? "#10b981" : "#f43f5e";
+                ctx.shadowColor = isRight ? "#10b981" : "#f43f5e";
+                ctx.shadowBlur = isCurrent ? 16 : 11;
+              } else if (isCurrent) {
+                ctx.fillStyle = "#2dd4bf";
+                ctx.shadowColor = "#2dd4bf";
+                ctx.shadowBlur = 14;
+              } else {
+                ctx.fillStyle = "#091326";
+              }
+
+              // Arched top window silhouette
+              const archR = winW / 2;
+              ctx.beginPath();
+              ctx.arc(wx + archR, wy + archR, archR, Math.PI, 0);
+              ctx.lineTo(wx + winW, wy + winH);
+              ctx.lineTo(wx, wy + winH);
+              ctx.closePath();
+              ctx.fill();
+
+              ctx.strokeStyle = "#090d16";
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+
+              // Window cross-pane mullion
+              ctx.beginPath();
+              ctx.moveTo(wx + winW * 0.5, wy + 2);
+              ctx.lineTo(wx + winW * 0.5, wy + winH);
+              ctx.stroke();
+              ctx.restore();
+
+              qNum++;
+            }
+          }
+        });
+      }
+    }
+
+    /* =====================================================================
+       4. APPLICATION STATE & LOCALSTORAGE DRAFT PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = "LIGHT_UP_CITY_AM_TEST_1_DRAFT";
+
+    const state = {
+      screen: "start", // 'start' | 'play' | 'summary'
+      currentQ: 1,
+      answers: {}, // { 1: 'B', 2: 'A', ... }
+      flags: {},   // { 5: true, ... }
+      submitted: false,
+      highlightMissing: false,
+      passageExpandedMobile: false,
+      summaryFilter: "all" // 'all' | 'wrong'
+    };
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            currentQ: state.currentQ,
+            answers: state.answers,
+            flags: state.flags,
+            submitted: state.submitted
+          })
+        );
+      } catch (e) {
+        // Ignore storage quota issues safely
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          state.currentQ = data.currentQ || 1;
+          state.answers = data.answers || {};
+          state.flags = data.flags || {};
+          state.submitted = Boolean(data.submitted);
+          return Object.keys(state.answers).length > 0 || state.submitted;
+        }
+      } catch (e) {
+        return false;
+      }
+      return false;
+    }
+
+    function clearDraft() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       5. MODAL HELPER (NO alert() OR confirm())
+       ===================================================================== */
+    function showModal({ title, message, buttons }) {
+      const modal = document.getElementById("studio-modal");
+      const titleEl = document.getElementById("modal-title");
+      const msgEl = document.getElementById("modal-message");
+      const actionsEl = document.getElementById("modal-actions");
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = message;
+      actionsEl.innerHTML = "";
+
+      buttons.forEach((btn) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `btn-studio ${btn.className || ""}`;
+        b.textContent = btn.label;
+        b.addEventListener("click", () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        });
+        actionsEl.appendChild(b);
+      });
+
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("studio-modal").classList.remove("open");
+    }
+
+    /* =====================================================================
+       6. VISUAL SVG SIGNS FOR Q29 & Q30
+       ===================================================================== */
+    function renderVisualStimulus(type) {
+      if (type === "sign-no-swimming") {
+        return `
+          <svg width="170" height="220" viewBox="0 0 170 220" aria-label="No Swimming Sign">
+            <rect x="6" y="6" width="158" height="208" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+            <rect x="13" y="13" width="144" height="194" rx="11" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="85" cy="76" r="46" fill="none" stroke="#dc2626" stroke-width="10"/>
+            <!-- Swimmer silhouette -->
+            <circle cx="64" cy="64" r="7" fill="#0f172a"/>
+            <path d="M72 68 L90 58 L108 62 L94 74 L106 82 L66 82 Z" fill="#0f172a"/>
+            <path d="M48 88 Q60 82 72 88 T96 88 T120 88" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M48 97 Q60 91 72 97 T96 97 T120 97" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="53" y1="44" x2="117" y2="108" stroke="#dc2626" stroke-width="10"/>
+            <text x="85" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#0f172a">NO</text>
+            <text x="85" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#0f172a">SWIMMING</text>
+          </svg>
+        `;
+      }
+      if (type === "notice-wet-floor") {
+        return `
+          <svg width="260" height="130" viewBox="0 0 260 130" aria-label="Wet Floor Notice">
+            <rect x="6" y="6" width="248" height="118" rx="14" fill="#fef08a" stroke="#ca8a04" stroke-width="5"/>
+            <polygon points="130,18 152,54 108,54" fill="#dc2626"/>
+            <text x="130" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#ffffff">!</text>
+            <text x="130" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#0f172a">The floor is wet.</text>
+            <text x="130" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#b91c1c">Be careful!</text>
+          </svg>
+        `;
+      }
+      return "";
+    }
+
+    /* =====================================================================
+       7. RENDERING ENGINE (NAVIGATION, PASSAGE, QUESTION, SUMMARY)
+       ===================================================================== */
+    function switchScreen(screenName) {
+      state.screen = screenName;
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(`screen-${screenName}`).classList.add("active");
+      updateHud();
+    }
+
+    function updateHud() {
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById("hud-lit-count").textContent = `${answeredCount} / ${EXAM_DATA.questions.length}`;
+    }
+
+    function renderStageTabs() {
+      const bar = document.getElementById("stage-tabs-bar");
+      bar.innerHTML = "";
+      const currentQuestionObj = EXAM_DATA.questions[state.currentQ - 1];
+
+      EXAM_DATA.stages.forEach((st) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stage-tab" + (currentQuestionObj.stage === st.id ? " active" : "");
+
+        let doneInStage = 0;
+        const totalInStage = st.range[1] - st.range[0] + 1;
+        for (let q = st.range[0]; q <= st.range[1]; q++) {
+          if (state.answers[q]) doneInStage++;
+        }
+
+        btn.innerHTML = `${st.name} <span class="stage-count">${doneInStage}/${totalInStage}</span>`;
+        btn.addEventListener("click", () => {
+          sfx.navStep();
+          goToQuestion(st.range[0]);
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderQuestionStrip() {
+      const strip = document.getElementById("question-strip-bar");
+      strip.innerHTML = "";
+
+      EXAM_DATA.questions.forEach((q) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = q.id;
+        pill.className = "q-pill";
+
+        const userAns = state.answers[q.id];
+        if (state.submitted) {
+          if (userAns === q.correct) {
+            pill.classList.add("review-correct");
+          } else {
+            pill.classList.add("review-wrong");
+          }
+        } else {
+          if (userAns) {
+            if (userAns === q.correct) {
+              pill.classList.add("answered-correct");
+            } else {
+              pill.classList.add("answered-wrong");
+            }
+          } else {
+            pill.classList.add("unanswered");
+            if (state.highlightMissing) {
+              pill.classList.add("missing-alert");
+            }
+          }
+        }
+
+        if (state.flags[q.id]) {
+          pill.classList.add("flagged");
+        }
+
+        if (state.currentQ === q.id) {
+          pill.classList.add("current");
+        }
+
+        pill.addEventListener("click", () => {
+          sfx.navStep();
+          goToQuestion(q.id);
+        });
+        strip.appendChild(pill);
+      });
+    }
+
+    function renderPassage(qObj) {
+      const panel = document.getElementById("passage-panel");
+      const body = document.getElementById("passage-body");
+      const label = document.getElementById("passage-header-label");
+
+      if (!qObj.passageId) {
+        panel.style.display = "none";
+        return;
+      }
+
+      const pData = EXAM_DATA.passages[qObj.passageId];
+      panel.style.display = "flex";
+      label.textContent = pData.label;
+
+      if (state.passageExpandedMobile) {
+        body.classList.remove("collapsed-mobile");
+      } else {
+        body.classList.add("collapsed-mobile");
+      }
+
+      if (pData.type === "single-blank-cloze") {
+        // Render full text cleanly, showing ONLY the active question's numbered blank badge
+        // so students never see distracting "(13)...(14)...(15)...(16)" clusters!
+        const renderedParagraphs = pData.lines
+          .map((line) => {
+            let text = line.template;
+            // Replace active blank with matching colored badge
+            text = text.replace(/\{BLANK:(\d+)\}/g, (_, numStr) => {
+              const num = Number(numStr);
+              const targetQ = EXAM_DATA.questions[num - 1];
+              const chosenKey = state.answers[num];
+              const chosenOpt = targetQ.options.find((o) => o.key === chosenKey);
+
+              if (num === qObj.id) {
+                const displayInner = chosenOpt ? `${chosenKey}. ${chosenOpt.html}` : "______";
+                const filledClass = chosenOpt ? " filled" : "";
+                return `<span class="blank-badge${filledClass}">(${num}) ${displayInner}</span>`;
+              } else {
+                // Other blanks appear cleanly as solved text if answered, or clean subtle line if not yet reached
+                if (chosenOpt) {
+                  return `<span style="color:#93c5fd; font-weight:700;">${chosenOpt.html}</span>`;
+                }
+                return `<span style="color:#64748b;">______</span>`;
+              }
+            });
+
+            const isActiveLine = line.qId === qObj.id;
+            const lineStyle = isActiveLine
+              ? "background:rgba(251,191,36,0.09); border-left:4px solid #fbbf24; padding:8px 14px; border-radius:10px; margin-bottom:12px;"
+              : "margin-bottom:12px; opacity:0.88;";
+
+            return `<p style="${lineStyle}">${text}</p>`;
+          })
+          .join("");
+
+        body.innerHTML = `<div class="passage-title">${pData.title}</div>${renderedParagraphs}`;
+      } else {
+        // Standard Reading Passage
+        body.innerHTML = `<div class="passage-title">${pData.title}</div>${pData.html}`;
+
+        // Toggle keyword highlights:
+        // - Target keyword highlights (e.g., "peaceful", "clean" in Q33/Q35) are visible during practice
+        // - Evidence highlights ([data-ev]) are revealed immediately once this question is answered or after submit!
+        const isCurrentAnswered = Boolean(state.answers[qObj.id]);
+        const evSpans = body.querySelectorAll("[data-ev]");
+        evSpans.forEach((span) => {
+          const evList = span.getAttribute("data-ev").split(",");
+          if ((state.submitted || isCurrentAnswered) && evList.includes(String(qObj.id))) {
+            span.classList.add("evidence-hl");
+            setTimeout(() => {
+              span.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 60);
+          } else {
+            span.classList.remove("evidence-hl");
+          }
+        });
+      }
+    }
+
+    function renderQuestionStage() {
+      const qObj = EXAM_DATA.questions[state.currentQ - 1];
+
+      renderStageTabs();
+      renderQuestionStrip();
+      updateHud();
+
+      // Update left game scene stage badge & live caption
+      const stageObj = EXAM_DATA.stages.find((s) => s.id === qObj.stage);
+      const sceneStageTag = document.getElementById("scene-stage-tag");
+      if (sceneStageTag && stageObj) {
+        sceneStageTag.textContent = stageObj.name;
+      }
+
+      const sceneCaption = document.getElementById("scene-status-caption");
+      if (sceneCaption) {
+        const answeredCount = Object.keys(state.answers).length;
+        sceneCaption.textContent = state.submitted
+          ? "🌟 Review Mode: Green windows = Correct, Red = Needs Review!"
+          : `✨ Window & Cobblestone #${qObj.id} selected • ${answeredCount}/40 lit!`;
+      }
+
+      // Mode badge
+      const modeLabel = document.getElementById("mode-label");
+      const modeBadge = document.getElementById("mode-indicator-badge");
+      if (state.submitted) {
+        modeLabel.textContent = "COMPLETED • KEY & EVIDENCE";
+        modeLabel.style.color = "#10b981";
+        modeBadge.style.borderColor = "#10b981";
+      } else {
+        modeLabel.textContent = "INSTANT KEY & EVIDENCE";
+        modeLabel.style.color = "#2dd4bf";
+        modeBadge.style.borderColor = "#2dd4bf";
+      }
+
+      // Instruction banner
+      document.getElementById("section-instruction-text").textContent = qObj.instruction;
+
+      // Render passage if present
+      renderPassage(qObj);
+
+      // Question Number Badge (synchronizes color with blank badge when blankNum exists)
+      const qBadge = document.getElementById("q-number-badge");
+      if (qObj.blankNum) {
+        qBadge.classList.add("sync-blank");
+        qBadge.textContent = `Question ${qObj.id} • Blank (${qObj.blankNum})`;
+      } else {
+        qBadge.classList.remove("sync-blank");
+        qBadge.textContent = `Question ${qObj.id} of ${EXAM_DATA.questions.length}`;
+      }
+
+      // Flag button state
+      const flagBtn = document.getElementById("btn-flag-question");
+      if (state.flags[qObj.id]) {
+        flagBtn.classList.add("active");
+        flagBtn.textContent = "★ Flagged for Review";
+      } else {
+        flagBtn.classList.remove("active");
+        flagBtn.textContent = "☆ Flag for Review";
+      }
+
+      // Visual Sign / Notice Stimulus
+      const visBox = document.getElementById("visual-stimulus-box");
+      if (qObj.visualType) {
+        visBox.style.display = "flex";
+        visBox.innerHTML = renderVisualStimulus(qObj.visualType);
+      } else {
+        visBox.style.display = "none";
+        visBox.innerHTML = "";
+      }
+
+      // Question Stem
+      document.getElementById("question-stem").innerHTML = qObj.stem;
+
+      // Answer Options (4 vertical single-line rows for Q18, 25-32, 36-40; 2-row grid for others)
+      const optsGrid = document.getElementById("options-grid");
+      optsGrid.innerHTML = "";
+      const verticalOptionQuestions = [18, 25, 26, 27, 28, 29, 30, 31, 32, 36, 37, 38, 39, 40];
+      if (verticalOptionQuestions.includes(qObj.id)) {
+        optsGrid.classList.add("single-col-list");
+      } else {
+        optsGrid.classList.remove("single-col-list");
+      }
+
+      const userChoice = state.answers[qObj.id];
+      const showInstantKey = state.submitted || Boolean(userChoice);
+
+      qObj.options.forEach((opt) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "option-card";
+
+        if (!showInstantKey) {
+          card.addEventListener("click", () => {
+            selectOption(qObj.id, opt.key);
+          });
+        } else {
+          // Immediate or post-submit key & evidence styling
+          if (opt.key === qObj.correct) {
+            card.classList.add("review-is-correct");
+          } else if (userChoice === opt.key && userChoice !== qObj.correct) {
+            card.classList.add("review-is-wrong");
+          }
+          card.style.cursor = "default";
+        }
+
+        card.innerHTML = `
+          <span class="option-letter">${opt.key}</span>
+          <span>${opt.html}</span>
+        `;
+        optsGrid.appendChild(card);
+      });
+
+      // Explanation & Evidence Box (Shown immediately once answered or after Submit)
+      const expBox = document.getElementById("review-explanation-box");
+      if (showInstantKey) {
+        const isCorrect = userChoice === qObj.correct;
+        expBox.style.display = "block";
+        expBox.className = "review-explanation-box" + (isCorrect ? "" : " wrong-box");
+        const statusText = isCorrect
+          ? `✅ Correct! Key: ${qObj.correct}`
+          : userChoice
+          ? `❌ Wrong! Your choice: ${userChoice} — Correct Key: ${qObj.correct}`
+          : `⚠️ Unanswered — Correct Key: ${qObj.correct}`;
+
+        expBox.innerHTML = `
+          <div style="font-weight:900; font-size:21px; margin-bottom:6px;">${statusText}</div>
+          <div>${qObj.explanation}</div>
+          <div class="evidence-chip">🔑 Key Evidence: ${qObj.evidence}</div>
+        `;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      // Prev / Next / Submit button visibility
+      document.getElementById("btn-prev-q").disabled = state.currentQ === 1;
+
+      const nextBtn = document.getElementById("btn-next-q");
+      const backSummaryBtn = document.getElementById("btn-back-summary");
+      if (state.submitted) {
+        backSummaryBtn.style.display = "inline-flex";
+        nextBtn.textContent = "Next →";
+        nextBtn.disabled = state.currentQ === EXAM_DATA.questions.length;
+      } else {
+        backSummaryBtn.style.display = "none";
+        nextBtn.disabled = false;
+        nextBtn.textContent =
+          state.currentQ === EXAM_DATA.questions.length ? "Finish & Check →" : "Next →";
+      }
+    }
+
+    function goToQuestion(qNum) {
+      if (qNum < 1 || qNum > EXAM_DATA.questions.length) return;
+      state.currentQ = qNum;
+      saveDraft();
+      renderQuestionStage();
+      if (window.cityCanvasInstance) {
+        window.cityCanvasInstance.resize();
+      }
+    }
+
+    function selectOption(qId, optKey) {
+      if (state.submitted || state.answers[qId]) return;
+      const qObj = EXAM_DATA.questions[qId - 1];
+      if (optKey === qObj.correct) {
+        sfx.playCorrect();
+      } else {
+        sfx.playWrong();
+      }
+      state.answers[qId] = optKey;
+      saveDraft();
+      renderQuestionStage();
+    }
+
+    function toggleFlag(qId) {
+      sfx.navStep();
+      if (state.flags[qId]) {
+        delete state.flags[qId];
+      } else {
+        state.flags[qId] = true;
+      }
+      saveDraft();
+      renderQuestionStage();
+    }
+
+    /* =====================================================================
+       8. SUBMIT VALIDATION & SUMMARY REPORT
+       ===================================================================== */
+    function handleAttemptSubmit() {
+      const unanswered = [];
+      const flagged = [];
+
+      EXAM_DATA.questions.forEach((q) => {
+        if (!state.answers[q.id]) unanswered.push(q.id);
+        if (state.flags[q.id]) flagged.push(q.id);
+      });
+
+      if (unanswered.length > 0) {
+        sfx.warningPop();
+        state.highlightMissing = true;
+        renderQuestionStrip();
+
+        const previewList = unanswered.slice(0, 12).join(", ") + (unanswered.length > 12 ? "..." : "");
+        showModal({
+          title: "⚠️ Incomplete City Power Grid!",
+          message: `You still have <strong>${unanswered.length} unanswered question(s)</strong> (Q: ${previewList}).<br>Unanswered questions are now highlighted in red on the top bar.<br><br>Would you like to jump to the first missing question or submit anyway?`,
+          buttons: [
+            {
+              label: `Jump to Question ${unanswered[0]}`,
+              className: "btn-primary-glow",
+              onClick: () => goToQuestion(unanswered[0])
+            },
+            {
+              label: "Submit Anyway",
+              className: "btn-gold-glow",
+              onClick: () => finalizeSubmission()
+            }
+          ]
+        });
+        return;
+      }
+
+      const flagNote =
+        flagged.length > 0
+          ? `<br>You have <strong>${flagged.length} flagged question(s)</strong> (Q: ${flagged.join(", ")}).`
+          : "";
+
+      showModal({
+        title: "🚀 Submit All 40 Answers?",
+        message: `All 40 city windows are powered!${flagNote}<br>Confirm submission to view your score and unlock highlighted passage evidence.`,
+        buttons: [
+          {
+            label: "Keep Checking",
+            className: ""
+          },
+          {
+            label: "Confirm & Submit",
+            className: "btn-emerald-glow",
+            onClick: () => finalizeSubmission()
+          }
+        ]
+      });
+    }
+
+    function finalizeSubmission() {
+      state.submitted = true;
+      state.highlightMissing = false;
+      saveDraft();
+      sfx.fanfare();
+      renderSummaryScreen();
+      switchScreen("summary");
+    }
+
+    function renderSummaryScreen() {
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach((q) => {
+        if (state.answers[q.id] === q.correct) correctCount++;
+      });
+
+      const total = EXAM_DATA.questions.length;
+      const wrongCount = total - correctCount;
+      const scale10 = ((correctCount / total) * 10).toFixed(2);
+      const pct = Math.round((correctCount / total) * 100);
+
+      document.getElementById("stat-correct").textContent = `${correctCount} / ${total}`;
+      document.getElementById("stat-wrong").textContent = `${wrongCount}`;
+      document.getElementById("stat-scale10").textContent = scale10;
+      document.getElementById("stat-percent").textContent = `${pct}%`;
+
+      document.getElementById("summary-headline").textContent =
+        correctCount >= 32
+          ? "🌟 KNOWLEDGE CITY ILLUMINATED!"
+          : "⚡ CITY POWER REPORT — REVIEW & IMPROVE";
+
+      const listContainer = document.getElementById("summary-review-list");
+      listContainer.innerHTML = "";
+
+      EXAM_DATA.questions.forEach((q) => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.correct;
+        if (state.summaryFilter === "wrong" && isCorrect) return;
+
+        const row = document.createElement("div");
+        row.className = "review-item" + (isCorrect ? "" : " is-wrong");
+
+        row.innerHTML = `
+          <div style="flex:1; min-width:260px;">
+            <div style="font-size:19px; font-weight:900; color:${isCorrect ? "#34d399" : "#fb7185"};">
+              ${isCorrect ? "✓" : "✕"} Question ${q.id} — Correct: ${q.correct} ${userAns ? `(Your choice: ${userAns})` : "(Blank)"}
+            </div>
+            <div style="font-size:17px; color:#cbd5e1; margin-top:4px;">
+              🔑 <strong>Evidence:</strong> ${q.evidence}
+            </div>
+          </div>
+          <button type="button" class="btn-studio btn-primary-glow" style="min-height:44px; padding:8px 16px;">
+            View on Stage →
+          </button>
+        `;
+
+        row.querySelector("button").addEventListener("click", () => {
+          sfx.navStep();
+          switchScreen("play");
+          goToQuestion(q.id);
+        });
+
+        listContainer.appendChild(row);
+      });
+    }
+
+    /* =====================================================================
+       9. CLEAN RESET & EVENT BINDINGS
+       ===================================================================== */
+    function resetAllGameData() {
+      state.currentQ = 1;
+      state.answers = {};
+      state.flags = {};
+      state.submitted = false;
+      state.highlightMissing = false;
+      state.passageExpandedMobile = false;
+      state.summaryFilter = "all";
+      clearDraft();
+      updateHud();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Start skyline animation
+      window.cityCanvasInstance = new KnowledgeCityCanvas("city-bg-canvas");
+      window.cityCanvasInstance.start();
+
+      // Check existing saved draft
+      const hasDraft = loadDraft();
+      updateHud();
+      if (hasDraft) {
+        const resumeBtn = document.getElementById("btn-resume-game");
+        resumeBtn.style.display = "inline-flex";
+        resumeBtn.addEventListener("click", () => {
+          sfx.clickSelect();
+          if (state.submitted) {
+            renderSummaryScreen();
+            switchScreen("summary");
+          } else {
+            switchScreen("play");
+            goToQuestion(state.currentQ);
+          }
+        });
+      }
+
+      // Start fresh mission
+      document.getElementById("btn-start-game").addEventListener("click", () => {
+        resetAllGameData();
+        sfx.fanfare();
+        switchScreen("play");
+        goToQuestion(1);
+      });
+
+      // SFX Toggle
+      const sfxBtn = document.getElementById("btn-sfx-toggle");
+      sfxBtn.addEventListener("click", () => {
+        sfx.enabled = !sfx.enabled;
+        sfxBtn.textContent = sfx.enabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+        if (sfx.enabled) sfx.navStep();
+      });
+
+      // Home button
+      document.getElementById("btn-home").addEventListener("click", () => {
+        sfx.navStep();
+        const hasProgress = Object.keys(state.answers).length > 0;
+        document.getElementById("btn-resume-game").style.display = hasProgress || state.submitted ? "inline-flex" : "none";
+        switchScreen("start");
+      });
+
+      // Restart buttons
+      const triggerRestartConfirm = () => {
+        sfx.warningPop();
+        showModal({
+          title: "🔄 Restart from Scratch?",
+          message: "This will clear all 40 answers, flags, and saved draft progress.",
+          buttons: [
+            { label: "Cancel", className: "" },
+            {
+              label: "Yes, Reset All",
+              className: "btn-gold-glow",
+              onClick: () => {
+                resetAllGameData();
+                switchScreen("play");
+                goToQuestion(1);
+              }
+            }
+          ]
+        });
+      };
+
+      document.getElementById("btn-restart").addEventListener("click", triggerRestartConfirm);
+      document.getElementById("btn-summary-restart").addEventListener("click", () => {
+        resetAllGameData();
+        sfx.fanfare();
+        switchScreen("play");
+        goToQuestion(1);
+      });
+
+      // Prev / Next / Flag / Submit
+      document.getElementById("btn-prev-q").addEventListener("click", () => {
+        if (state.currentQ > 1) {
+          sfx.navStep();
+          goToQuestion(state.currentQ - 1);
+        }
+      });
+
+      document.getElementById("btn-next-q").addEventListener("click", () => {
+        if (state.currentQ < EXAM_DATA.questions.length) {
+          sfx.navStep();
+          goToQuestion(state.currentQ + 1);
+        } else if (!state.submitted) {
+          handleAttemptSubmit();
+        }
+      });
+
+      document.getElementById("btn-flag-question").addEventListener("click", () => {
+        toggleFlag(state.currentQ);
+      });
+
+      document.getElementById("btn-back-summary").addEventListener("click", () => {
+        sfx.navStep();
+        renderSummaryScreen();
+        switchScreen("summary");
+      });
+
+      // Mobile Passage Expand & Jump-to-Question helpers
+      document.getElementById("btn-toggle-passage").addEventListener("click", (e) => {
+        state.passageExpandedMobile = !state.passageExpandedMobile;
+        e.target.textContent = state.passageExpandedMobile ? "Collapse" : "Expand";
+        renderPassage(EXAM_DATA.questions[state.currentQ - 1]);
+      });
+
+      document.getElementById("btn-jump-question").addEventListener("click", () => {
+        document.getElementById("question-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Summary filter buttons
+      document.getElementById("filter-all").addEventListener("click", (e) => {
+        state.summaryFilter = "all";
+        e.target.classList.add("btn-primary-glow");
+        document.getElementById("filter-wrong").classList.remove("btn-primary-glow");
+        renderSummaryScreen();
+      });
+
+      document.getElementById("filter-wrong").addEventListener("click", (e) => {
+        state.summaryFilter = "wrong";
+        e.target.classList.add("btn-primary-glow");
+        document.getElementById("filter-all").classList.remove("btn-primary-glow");
+        renderSummaryScreen();
+      });
+
+      document.getElementById("btn-review-all-stage").addEventListener("click", () => {
+        sfx.navStep();
+        switchScreen("play");
+        goToQuestion(1);
+      });
+
+      // Keyboard shortcuts (A/B/C/D or 1/2/3/4, Left/Right arrows)
+      window.addEventListener("keydown", (e) => {
+        if (state.screen !== "play") return;
+        if (document.getElementById("studio-modal").classList.contains("open")) return;
+
+        const key = e.key.toUpperCase();
+        if (["A", "B", "C", "D"].includes(key) && !state.submitted && !state.answers[state.currentQ]) {
+          selectOption(state.currentQ, key);
+        } else if (["1", "2", "3", "4"].includes(key) && !state.submitted && !state.answers[state.currentQ]) {
+          const map = { "1": "A", "2": "B", "3": "C", "4": "D" };
+          selectOption(state.currentQ, map[key]);
+        } else if (e.key === "ArrowLeft" && state.currentQ > 1) {
+          sfx.navStep();
+          goToQuestion(state.currentQ - 1);
+        } else if (e.key === "ArrowRight" && state.currentQ < EXAM_DATA.questions.length) {
+          sfx.navStep();
+          goToQuestion(state.currentQ + 1);
+        }
+      });
+
+      // Warn on page unload if in-progress and unsubmitted
+      window.addEventListener("beforeunload", (e) => {
+        if (state.screen === "play" && !state.submitted && Object.keys(state.answers).length > 0) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+    });
+  </script>
+<script>
+/* Nối điểm về web "Tiếng Anh cùng cô Thủy" - phần thêm vào, không đổi trò chơi */
+(function(){
+  var po=new URLSearchParams(location.search).get('po')||'';
+  if(window.parent===window||!/^https?:\/\//.test(po))return;
+  var aid='',wait=null,sent=false,t0=Date.now(),box=null,n=0;
+  function post(m){m.v=1;window.parent.postMessage(m,po)}
+  function say(t,c){
+    if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:20px;font:700 14px system-ui,sans-serif;color:#fff;max-width:92vw;text-align:center;pointer-events:none';document.body.appendChild(box)}
+    box.style.background=c;box.textContent=t;box.style.display='block';
+    if(c==='#15803d')setTimeout(function(){box.style.display='none'},6000);
+  }
+  window.addEventListener('message',function(e){
+    if(e.source!==window.parent||e.origin!==po)return;var m=e.data;if(!m||m.v!==1)return;
+    if(m.type==='GAME_INIT')aid=String(m.attemptId||'');
+    if(m.type==='GAME_ACK'&&wait&&m.submitId===wait){
+      if(m.ok){wait=null;say('✅ Đã gửi điểm cho cô giáo'+(m.late?' (nộp muộn)':''),'#15803d')}
+      else if(m.retry)say('📶 Chưa có mạng - giữ trang này, điểm sẽ tự gửi.','#b45309');
+      else{wait=null;say('⚠️ '+(m.message||'Web chưa nhận điểm'),'#b91c1c')}
+    }
+  });
+  (function hello(){if(!aid&&n++<12){post({type:'GAME_READY'});setTimeout(hello,800)}})();
+  window.__guiDiem=function(right,total,wrong){
+    if(sent||!total)return;sent=true;
+    var id='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),tries=0;
+    var p={taskId:'CK',level:'L1',score:Math.round(right/total*1000)/100,max:10,seconds:Math.round((Date.now()-t0)/1000),
+      answers:'Đúng '+right+'/'+total+(wrong.length?'. Sai/chưa làm: '+wrong.map(function(x){return 'Q'+x}).join(', '):'')};
+    wait=id;say('⏳ Đang gửi điểm cho cô giáo…','#b45309');
+    (function go(){
+      if(wait!==id)return;
+      if(++tries>8){say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.','#b91c1c');return}
+      if(aid)post({type:'GAME_SUBMIT',attemptId:aid,submitId:id,payload:p});else post({type:'GAME_READY'});
+      setTimeout(go,aid?3000*tries:1000);
+    })();
+  };
+  function cham(){var w=[];EXAM_DATA.questions.forEach(function(q){if(state.answers[q.id]!==q.correct)w.push(q.id)});window.__guiDiem(EXAM_DATA.questions.length-w.length,EXAM_DATA.questions.length,w)}
+  var cu=finalizeSubmission;finalizeSubmission=function(){var r=cu.apply(this,arguments);cham(); return r};
+})();
+</script>
+</body>
+</html>
