@@ -979,30 +979,42 @@ const PbcUI = (() => {
     '#pbcRes .b1{background:#16a34a;color:#fff}#pbcRes .b2{background:#e2e8f0;color:#0f172a}';
   document.head.appendChild(css);
 
-  /* ---------- trạng thái bảng câu hỏi ---------- */
+  /* ---------- điều khiển bài: dùng "móc" PBC_HOOK của từng trò; trò kiểu đề thi (gốm/thành phố/cứu hỏa/DJ) dùng bảng .nv ---------- */
+  const H = () => window.PBC_HOOK || null;
   const navs = () => [...document.querySelectorAll('.nv')].filter(e => e.offsetParent !== null || e.getClientRects().length);
-  const gameOn = () => { const n = navs(); return n.length > 0; };
-  const qIdx = i => QUESTIONS[i];
+  const q$ = sel => { try { return sel ? document.querySelector(sel) : null; } catch (e) { return null; } };
+  const shown = e => !!e && (e.offsetParent !== null || e.getClientRects().length > 0);
+  function navList() { /* [{i, done, cur}] */
+    const h = H();
+    if (h) { const n = h.n(), c = h.cur(); return Array.from({ length: n }, (_, i) => ({ i, done: !!h.done(i), cur: i === c })); }
+    return navs().map((nv, k) => ({ i: isNaN(+nv.dataset.i) ? k : +nv.dataset.i, done: nv.classList.contains('done'), cur: nv.classList.contains('cur') }));
+  }
+  const canGo = () => { const h = H(); return h ? !!h.go : navs().length > 0; };
+  function goTo(i) {
+    const h = H(); if (h) { if (h.go) h.go(i); return; }
+    const nv = navs().find(e => +e.dataset.i === i) || navs()[i]; if (nv) nv.click();
+  }
+  const nextEl = () => { const h = H(); return h ? q$(h.next) : document.getElementById('btnSkip'); };
+  const submitEls = () => { const h = H(); return h ? (h.submit ? [...document.querySelectorAll(h.submit)] : []) : [document.getElementById('btnSubmit')].filter(Boolean); };
   const paperNo = q => { if (q.typed && q.typed.kind === 'group') { const it = q.typed.items; return 'Listening (questions ' + it[0].n + '–' + it[it.length - 1].n + ')'; } const m = /Question (\d+)/.exec(String(q.question || '')); return m ? 'Question ' + m[1] : 'Question ?'; };
 
   /* trả về danh sách câu CHƯA làm đủ: {i, label} */
   function missing() {
     const out = [];
-    navs().forEach((nv, k) => {
-      const i = +nv.dataset.i; const q = qIdx(isNaN(i) ? k : i); if (!q) return;
-      if (nv.classList.contains('done')) return;
+    navList().forEach(nv => {
+      const q = QUESTIONS[nv.i]; if (!q || nv.done) return;
       const st = T && q.typed ? T.S[q.typed.n] : null;
       if (q.typed && q.typed.kind === 'group') {
         const a = T.gAns(st || { text: '' }), blank = q.typed.items.filter(x => a[x.n] == null || String(a[x.n]).trim() === '');
-        if (!blank.length) return; // đủ rồi, chỉ chưa bấm Submit trong phần nghe → tự chốt hộ
-        out.push({ i: isNaN(i) ? k : i, label: paperNo(q) + ' – blank: ' + blank.map(x => x.n).join(', ') }); return;
+        if (!blank.length && canGo()) return; // đủ rồi, chỉ chưa bấm Submit trong phần nghe → tự chốt hộ
+        out.push({ i: nv.i, label: paperNo(q) + (blank.length ? ' – blank: ' + blank.map(x => x.n).join(', ') : ' – press its Submit') }); return;
       }
-      if (q.typed && st && String(st.text || '').trim()) return;
-      out.push({ i: isNaN(i) ? k : i, label: paperNo(q) });
+      if (q.typed && st && String(st.text || '').trim() && canGo()) return;
+      out.push({ i: nv.i, label: paperNo(q) });
     });
     return out;
   }
-  const jump = i => { const nv = navs().find(e => +e.dataset.i === i) || navs()[i]; if (nv) { nv.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+  const jump = i => { goTo(i); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   function dlgMissing(list) {
     close('pbcMiss');
@@ -1024,33 +1036,32 @@ const PbcUI = (() => {
       for (let k = 0; k < QUESTIONS.length; k++) {
         const q = QUESTIONS[k]; if (!q.typed) continue; const n = q.typed.n, st = T.S[n];
         if (!st || st.locked || !String(st.text || '').trim()) continue;
-        const nv = navs().find(e => +e.dataset.i === k) || navs()[k]; if (nv) nv.click();
+        goTo(k);
         for (let t = 0; t < 30; t++) { await sleep(100); if (T.opt[n] && T.opt[n].ok && T.opt[n].ok.isConnected && document.querySelector('.pbt[data-n="' + n + '"]')) break; }
         T.lock(n); await sleep(250);
       }
+      const h = H();
+      if (h) { h.finish(); return; }
       const nb = document.getElementById('btnSubmit'); if (!nb) return;
       U.bypass = true; try { nb.click(); } finally { U.bypass = false; }
       await sleep(400);
-      /* nếu trò còn hỏi xác nhận "chưa làm hết", bấm đồng ý (đã kiểm tra đủ ở trên) */
     } finally { busy = false; }
   }
+  const lastNow = () => { const l = navList(); return l.length > 0 && l.findIndex(x => x.cur) === l.length - 1; };
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('#btnSubmit'); if (!b || U.bypass) return;
+    if (U.bypass || !e.target.closest) return;
+    const hit = submitEls().some(b => b.contains(e.target));
+    const nx = nextEl(), hitNext = !!nx && nx.contains(e.target) && lastNow();
+    if (!hit && !hitNext) return;
     e.preventDefault(); e.stopImmediatePropagation(); trySubmit();
   }, true);
 
   /* ---------- nút Next của câu CUỐI đổi thành Submit (nộp bài) ---------- */
   function lastBtn() {
-    const b = document.getElementById('btnSkip'); if (!b) return;
-    const ns = navs(), cur = ns.findIndex(e => e.classList.contains('cur')), last = ns.length > 0 && cur === ns.length - 1;
-    if (last) { if (!b.dataset.pbcOrig) b.dataset.pbcOrig = b.innerHTML; if (b.dataset.pbcSub !== '1') { b.dataset.pbcSub = '1'; b.innerHTML = '📤 Submit (Nộp bài)'; } }
+    const b = nextEl(); if (!b || !shown(b)) return;
+    if (lastNow()) { if (!b.dataset.pbcOrig) b.dataset.pbcOrig = b.innerHTML; if (b.dataset.pbcSub !== '1') { b.dataset.pbcSub = '1'; b.innerHTML = '📤 Submit (Nộp bài)'; } b.disabled = false; b.removeAttribute('disabled'); }
     else if (b.dataset.pbcSub === '1') { b.dataset.pbcSub = ''; b.innerHTML = b.dataset.pbcOrig || b.innerHTML; }
   }
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('#btnSkip'); if (!b) return;
-    const ns = navs(), cur = ns.findIndex(x => x.classList.contains('cur')); if (!(ns.length && cur === ns.length - 1)) return;
-    e.preventDefault(); e.stopImmediatePropagation(); trySubmit();
-  }, true);
 
   /* ---------- Teacher thay cho Student Info ---------- */
   function teacher() {
