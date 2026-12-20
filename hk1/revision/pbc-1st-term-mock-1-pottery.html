@@ -132,7 +132,7 @@ u{color:#fcd34d;font-weight:800;text-decoration:underline;text-decoration-thickn
   <div class="split">
     <div class="card studio">
       <div class="tp"><b>🏺 Virtual Pottery Wheel</b><span id="stage">Stage: Centering Clay</span></div>
-      <div class="cv"><canvas id="cv" width="300" height="300"></canvas><div class="tip" id="tip">✋ Drag the clay to shape your pot!</div></div>
+      <div class="cv"><canvas id="cv" width="600" height="600"></canvas><div class="tip" id="tip">✋ Drag the clay to shape your pot!</div></div>
       <div class="glz">Selected Glaze Paint:<div id="glz"></div></div>
     </div>
     <div class="card qpane">
@@ -965,6 +965,8 @@ const PbcUI = (() => {
   css.textContent =
     '#passage,.passage{font-size:1.45rem!important;line-height:1.75!important;max-height:min(46vh,430px)!important;overflow-y:scroll!important;scrollbar-width:auto;scrollbar-color:#f59e0b rgba(255,255,255,.18)}' +
     '#passage::-webkit-scrollbar,.passage::-webkit-scrollbar{width:16px}#passage::-webkit-scrollbar-track,.passage::-webkit-scrollbar-track{background:rgba(255,255,255,.15);border-radius:10px}#passage::-webkit-scrollbar-thumb,.passage::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:10px;border:3px solid transparent;background-clip:padding-box}' +
+    '@media(min-width:1024px){.split{grid-template-columns:1fr 1fr!important}.studio{position:sticky;top:92px;align-self:start;padding:22px!important}.studio .cv{max-width:min(520px,calc(100vh - 300px))!important;min-width:300px}.studio .tp b{font-size:.9rem!important}.studio .tp span{font-size:.85rem!important}.studio .tip{font-size:.85rem!important}}' +
+    '@media(max-width:1023px){.studio .cv{max-width:340px!important}}' +
     '#qt,#qText,#qtext,.qt,.qtxt{font-size:1.9rem!important;line-height:1.4!important}' +
     '#pbcFinal{position:fixed;left:0;right:0;bottom:0;z-index:900;display:none;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;background:rgba(15,23,42,.96);border-top:3px solid #f59e0b;color:#fff;font:700 18px system-ui,sans-serif;text-align:center}' +
     '#pbcFinal button{font:800 22px system-ui,sans-serif;padding:12px 34px;border-radius:14px;border:0;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}' +
@@ -1145,7 +1147,7 @@ function drawVase(ctx, W, H, o) {
   if (o.spin !== undefined) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; const x = W / 2 + Math.sin(o.spin) * (pts[Math.floor(pts.length / 3)][0] * .8); ctx.beginPath(); ctx.moveTo(x, pts[2][1]); ctx.lineTo(x, pts[pts.length - 2][1]); ctx.stroke(); }
 }
 function shade(hex, a) { const n = parseInt(hex.slice(1), 16); const c = v => Math.max(0, Math.min(255, v + a)); return 'rgb(' + c(n >> 16) + ',' + c((n >> 8) & 255) + ',' + c(n & 255) + ')'; }
-function drawWheel() { const c = $('cv'); drawVase(c.getContext('2d'), 300, 300, { h: S.h, w: S.w, bulge: S.bulge, glaze: S.glaze, deco: S.deco, spin: angle }); }
+function drawWheel() { const c = $('cv'), x = c.getContext('2d'); x.setTransform(c.width / 300, 0, 0, c.width / 300, 0, 0); drawVase(x, 300, 300, { h: S.h, w: S.w, bulge: S.bulge, glaze: S.glaze, deco: S.deco, spin: angle }); }
 function loop() { angle += 0.04; drawWheel(); rafId = requestAnimationFrame(loop); }
 function pt(e) { const r = $('cv').getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) / r.width, y: (t.clientY - r.top) / r.height }; }
 function drag(e) { if (!dragging) return; e.preventDefault(); const p = pt(e); S.bulge = Math.max(.6, Math.min(1.4, .6 + Math.abs(p.x - .5) * 3.2)); $('tip').style.opacity = 0; }
