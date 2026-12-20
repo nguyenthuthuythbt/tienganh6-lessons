@@ -970,7 +970,7 @@ const Typed = (() => {
 /* ===== PBC-dethi · GIAO DIỆN CHUNG cho đề thi thử (nối sau grader.js + typed.js) =====
    (20/12 cô góp ý khi làm thử Mock test 1)
    1. Chữ đề bài + bài đọc to hơn, khung bài đọc có thanh trượt kéo lên xuống.
-   2. Nút "Submit" ngay cuối bài (dưới câu cuối cùng): chưa làm đủ thì báo các câu còn thiếu, KHÔNG cho nộp.
+   2. Câu cuối: nút Next đổi thành "Submit (Nộp bài)" (các câu trước vẫn Next): chưa làm đủ thì báo các câu còn thiếu, KHÔNG cho nộp.
    3. Sau khi nộp: bảng điểm thang 10 (theo phần + 0,25 điểm/câu, đoạn văn 1,25), "Teacher: Miss Thủy", nút Back to assignment.
    4. Không hiện tên người đăng nhập ở "Student Info": ghi Teacher · Miss Thủy.
    Chỉ dựa vào .nv (bảng câu hỏi), #btnSubmit và Typed → chạy được với pottery / city / dj / fire. */
@@ -986,9 +986,9 @@ const PbcUI = (() => {
   css.textContent =
     '#passage,.passage{font-size:1.45rem!important;line-height:1.75!important;max-height:min(46vh,430px)!important;overflow-y:scroll!important;scrollbar-width:auto;scrollbar-color:#f59e0b rgba(255,255,255,.18)}' +
     '#passage::-webkit-scrollbar,.passage::-webkit-scrollbar{width:16px}#passage::-webkit-scrollbar-track,.passage::-webkit-scrollbar-track{background:rgba(255,255,255,.15);border-radius:10px}#passage::-webkit-scrollbar-thumb,.passage::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:10px;border:3px solid transparent;background-clip:padding-box}' +
+    '@media(min-width:1024px){.split{grid-template-columns:1fr 1fr!important}.studio{position:sticky;top:92px;align-self:start;padding:22px!important}.studio .cv{max-width:min(520px,calc(100vh - 300px))!important;min-width:300px}.studio .tp b{font-size:.9rem!important}.studio .tp span{font-size:.85rem!important}.studio .tip{font-size:.85rem!important}}' +
+    '@media(max-width:1023px){.studio .cv{max-width:340px!important}}' +
     '#qt,#qText,#qtext,.qt,.qtxt{font-size:1.9rem!important;line-height:1.4!important}' +
-    '#pbcFinal{position:fixed;left:0;right:0;bottom:0;z-index:900;display:none;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;background:rgba(15,23,42,.96);border-top:3px solid #f59e0b;color:#fff;font:700 18px system-ui,sans-serif;text-align:center}' +
-    '#pbcFinal button{font:800 22px system-ui,sans-serif;padding:12px 34px;border-radius:14px;border:0;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}' +
     '#pbcMiss,#pbcRes{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.82);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif}' +
     '#pbcMiss .bx,#pbcRes .bx{background:#fff;color:#0f172a;border-radius:22px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}' +
     '#pbcMiss h3{font-size:26px;margin:0 0 8px;color:#b91c1c}#pbcMiss p{font-size:19px;margin:6px 0 12px;line-height:1.45}' +
@@ -1060,19 +1060,17 @@ const PbcUI = (() => {
     e.preventDefault(); e.stopImmediatePropagation(); trySubmit();
   }, true);
 
-  /* ---------- thanh Submit cuối bài ---------- */
-  function bar() {
-    let b = document.getElementById('pbcFinal');
-    if (!b) {
-      b = document.createElement('div'); b.id = 'pbcFinal';
-      b.innerHTML = '<span class="tx"></span><button type="button">📤 Submit</button>'; document.body.appendChild(b);
-      b.querySelector('button').onclick = trySubmit;
-    }
-    const ns = navs(), cur = ns.findIndex(e => e.classList.contains('cur')), allDone = ns.length && ns.every(e => e.classList.contains('done'));
-    const show = ns.length && !document.getElementById('pbcRes') && (cur === ns.length - 1 || allDone);
-    b.style.display = show ? 'flex' : 'none'; document.body.style.paddingBottom = show ? '84px' : '';
-    if (show) { const left = ns.filter(e => !e.classList.contains('done')).length; b.querySelector('.tx').textContent = left ? '✍️ Last question. ' + left + ' question(s) not marked as done yet.' : '🎉 You have finished every question!'; }
+  /* ---------- nút Next của câu CUỐI đổi thành Submit (nộp bài) ---------- */
+  function lastBtn() {
+    const b = document.getElementById('btnSkip'); if (!b) return;
+    const ns = navs(), cur = ns.findIndex(e => e.classList.contains('cur')), last = ns.length > 0 && cur === ns.length - 1;
+    if (last) { if (!b.dataset.pbcOrig) b.dataset.pbcOrig = b.innerHTML; if (b.dataset.pbcSub !== '1') { b.dataset.pbcSub = '1'; b.innerHTML = '📤 Submit (Nộp bài)'; } }
+    else if (b.dataset.pbcSub === '1') { b.dataset.pbcSub = ''; b.innerHTML = b.dataset.pbcOrig || b.innerHTML; }
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#btnSkip'); if (!b || b.dataset.pbcSub !== '1') return;
+    e.preventDefault(); e.stopImmediatePropagation(); trySubmit();
+  }, true);
 
   /* ---------- Teacher thay cho Student Info ---------- */
   function teacher() {
@@ -1095,13 +1093,13 @@ const PbcUI = (() => {
     let rows = '';
     Object.keys(s.parts).forEach(k => {
       const p = s.parts[k], L = lv.find(l => String(l.id) === String(k)) || lv[+k - 1] || { name: 'Part ' + k };
-      rows += '<tr><td>' + esc(String(L.name).replace(/^PART\s+[A-Z0-9]+\.\s*/i, '')) + '</td><td>' + r2(p.got * unit) + ' / ' + r2(p.tot * unit) + '</td></tr>';
+      rows += '<tr><td>' + esc(String(L.name).replace(/^PART\s+[A-Z0-9]+\.\s*/i, '')) + '</td><td>' + r2(p.got) + ' / ' + r2(p.tot) + '</td><td>' + r2(p.got * unit) + ' / ' + r2(p.tot * unit) + '</td></tr>';
     });
     const para = QUESTIONS.filter(q => q.typed && q.typed.kind === 'paragraph').map(q => T.weight(q) * unit);
     close('pbcRes'); const d = document.createElement('div'); d.id = 'pbcRes';
     d.innerHTML = '<div class="bx"><div class="tc">Teacher · ' + TEACHER + '</div><div style="font-size:24px;font-weight:800;margin-top:4px">Your result</div>' +
-      '<div class="big">' + r2(s.score10) + '<small> / 10</small></div><table><tr><th>Part</th><th>Marks</th></tr>' + rows + '<tr><td><b>Total</b></td><td>' + r2(s.score10) + ' / 10</td></tr></table>' +
-      '<div class="nt">Each question is worth ' + r2(unit) + ' marks' + (para.length ? '; the paragraph is worth ' + r2(para[0]) + ' marks (graded by the machine – your teacher may adjust it)' : '') + '. The score is based on your first attempt.</div>' +
+      '<div class="tc" style="font-size:22px;color:#0f172a">You got ' + r2(s.got) + ' / ' + s.tot + ' questions right</div><div class="big">' + r2(s.score10) + '<small> / 10</small></div><table><tr><th>Part</th><th>Questions</th><th>Marks</th></tr>' + rows + '<tr><td><b>Total</b></td><td><b>' + r2(s.got) + ' / ' + s.tot + '</b></td><td>' + r2(s.score10) + ' / 10</td></tr></table>' +
+      '<div class="nt">Score = questions right ÷ ' + s.tot + ' × 10, so each question is worth ' + r2(unit) + ' marks. Each listening gap or question counts as one question' + (para.length ? '; the paragraph counts as ' + r2(T.weight(QUESTIONS.find(q => q.typed && q.typed.kind === 'paragraph'))) + ' questions (' + r2(para[0]) + ' marks) and is graded by the machine – your teacher may adjust it' : '') + '. The score is based on your first attempt.</div>' +
       '<div class="st ' + '">' + esc(status) + '</div><button type="button" class="b1">← Back to assignment</button><button type="button" class="b2">📋 Review my answers</button></div>';
     document.body.appendChild(d);
     d.querySelector('.b2').onclick = () => d.remove();
@@ -1120,7 +1118,7 @@ const PbcUI = (() => {
   Report.send = function (r) { const x = rep.call(Report, r); setTimeout(() => { result(); teacher(); stats(); }, 350); return x; };
 
   /* ---------- vòng cập nhật nhẹ ---------- */
-  setInterval(() => { try { bar(); teacher(); } catch (e) { } }, 500);
+  setInterval(() => { try { lastBtn(); teacher(); } catch (e) { } }, 500);
   const gb2 = Guard.begin; Guard.begin = function () { close('pbcRes'); close('pbcMiss'); status = ''; return gb2.apply(Guard, arguments); };
   U.missing = missing; U.submit = trySubmit;
   return U;
