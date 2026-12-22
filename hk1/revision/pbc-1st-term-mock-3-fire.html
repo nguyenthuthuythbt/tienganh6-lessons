@@ -882,9 +882,13 @@ const Typed = (() => {
     // 2. dấu của câu gõ tay
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.indexOf('⟦T:') > -1 && !/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(n.parentElement ? n.parentElement.tagName : 'X')) ? 1 : 3 });
     const by = {}; let nd; const all = [];
-    while ((nd = w.nextNode())) { all.push(nd); const m = /⟦T:(\d+):(OK|NO)⟧/.exec(nd.nodeValue); if (m) { (by[m[1]] = by[m[1]] || {})[m[2]] = by[m[1]][m[2]] || nd; } }
+    while ((nd = w.nextNode())) { all.push(nd); const m = /⟦T:(\d+):(OK|NO)⟧/.exec(nd.nodeValue); if (m && !(nd.parentElement && nd.parentElement.closest('.rv-item'))) { const g = by[m[1]] || (by[m[1]] = { OK: [], NO: [] }); g[m[2]].push(nd); } }
     Object.keys(by).forEach(k => {
-      const g = by[k]; if (!(g.OK && g.NO)) return;
+      /* Làm SAI thì dòng "Correct: …" cũng mang dấu OK: phải lấy cặp OK–NO nằm GẦN nhau nhất (2 nút chọn), nếu không sẽ ẩn mất khung có nút Next */
+      const deep = e => { let d = 0; for (; e; e = e.parentElement) d++; return d; };
+      let g = null, gd = -1;
+      by[k].OK.forEach(ok => by[k].NO.forEach(no => { const d = deep(lcaOf(ok.parentElement, no.parentElement)); if (d > gd) { gd = d; g = { OK: ok, NO: no }; } }));
+      if (!g) return;
       const lca = lcaOf(g.OK.parentElement, g.NO.parentElement);
       let a = childUnder(lca, g.OK), b = childUnder(lca, g.NO);
       if (a === b || lca === g.OK.parentElement || lca === g.NO.parentElement) { a = g.OK.parentElement; b = g.NO.parentElement; mount(+k, a.parentElement || lca, a, b); } else mount(+k, lca, a, b);
