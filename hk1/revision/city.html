@@ -1393,16 +1393,16 @@
           type: "reading",
           html: `
             <p style="margin-bottom:14px;">
-              My name is Nick. <span data-ev="31">My neighbourhood</span> is not in the city. <span data-ev="36">It’s in the suburbs</span>. It is very <span class="target-keyword-hl" data-ev="32">peaceful</span> and <span data-ev="32,33">quiet</span>. It is a new neighbourhood, and there are a lot of big houses and some apartment buildings. There are a lot of big trees and there aren’t many cars so the streets are very <span class="target-keyword-hl" data-ev="35">clean</span>.
+              My name is Nick. <span data-ev="31">My neighbourhood</span> is not in the city. <span data-ev="36">It’s in the suburbs</span>. It is very <span class="target-keyword-hl" data-ev="32">peaceful</span> and <span data-ev="32,33">quiet</span>. It is a new neighbourhood, and there are a lot of big houses and some apartment buildings. <span data-ev="36">There are a lot of big trees and there aren’t many cars</span>, so the streets are very <span class="target-keyword-hl" data-ev="35">clean</span>.
             </p>
             <p style="margin-bottom:14px;">
               There’s a park in my neighbourhood, which has <span data-ev="34">a small playground</span> for children, <span data-ev="34">I like to play baseball there</span> with my friends after school.
             </p>
             <p style="margin-bottom:14px;">
-              There aren’t any restaurants, bars or cinemas on my road. But, if you go to Main Street, you can find a lot of things to do.
+              <span data-ev="36">There aren’t any restaurants, bars or cinemas on my road.</span> But if you go to Main Street, you can find a lot of things to do.
             </p>
             <p>
-              I like my neighbourhood because <span data-ev="36">it is very safe. There is no crime</span>, and all of my neighbours take care of each other. I think I am lucky to live in my neighbourhood.
+              I like my neighbourhood because it is very safe. There is no crime, and all of my neighbours take care of each other. I think I am lucky to live in my neighbourhood.
             </p>
           `
         },
@@ -1597,7 +1597,7 @@
           stem: 'Linda is finding the way to the cinema.<br>Linda: “Excuse me. Could you tell us the way to the cinema?"<br>Mike: “____________________.”',
           options: [
             { key: "A", html: "Don't do that." },
-            { key: "B", html: "I'm sorry I don't like films." },
+            { key: "B", html: "I'm sorry. I don't like films." },
             { key: "C", html: "Sure. Go straight ahead. Then turn right." },
             { key: "D", html: "I have a class." }
           ],
@@ -1837,12 +1837,12 @@
           stem: 'No building in the town is older than this church.',
           options: [
             { key: "A", html: "The building is older than this church." },
-            { key: "B", html: "This church is older than any other buildings in the town." },
+            { key: "B", html: "This church is older than any other building in the town." },
             { key: "C", html: "This church is the older building in the town." },
             { key: "D", html: "No building in the town is the oldest but this church." }
           ],
           correct: "B",
-          evidence: "No building ... older than this church = This church is older than any other buildings",
+          evidence: "No building ... older than this church = This church is older than any other building",
           explanation: 'Không tòa nhà nào cổ hơn nhà thờ này = Nhà thờ này cổ hơn bất kỳ tòa nhà nào khác trong thị trấn.'
         },
         {
@@ -1902,7 +1902,7 @@
           visualType: "sign-no-swimming",
           options: [
             { key: "A", html: "You must swim at any time." },
-            { key: "B", html: "You need teacher’s permission if you want to swim." },
+            { key: "B", html: "You need a teacher’s permission if you want to swim." },
             { key: "C", html: "Swimming is not allowed at certain times." },
             { key: "D", html: "You mustn’t swim in this area." }
           ],
@@ -1918,9 +1918,9 @@
           visualType: "notice-wet-floor",
           options: [
             { key: "A", html: "There is no need to be careful on the floor." },
-            { key: "B", html: "The floor is wet, stand still and be quiet." },
+            { key: "B", html: "The floor is wet, so stand still and be quiet." },
             { key: "C", html: "The floor is always wet and slippery." },
-            { key: "D", html: "You should walk carefully because it is wet on the floor." }
+            { key: "D", html: "You should walk carefully because the floor is wet." }
           ],
           correct: "D",
           evidence: "The floor is wet. Be careful! → walk carefully because it is wet",

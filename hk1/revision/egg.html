@@ -1220,7 +1220,9 @@
               p2 = p2.replace("sticky rice, green beans and fatty pork", `<span class="evidence-mark">sticky rice, green beans and fatty pork</span>`);
             }
             if (activeQ === 36) {
-              p2 = p2.replace("Peach blossom is traditional at Tet in the North", `<span class="evidence-mark">Peach blossom is traditional at Tet in the North</span>`);
+              p1 = p1.replace("Tet marks the beginning of spring and the start of a new year", `<span class="evidence-mark">Tet marks the beginning of spring and the start of a new year</span>`);
+              p1 = p1.replace("falls sometime between 19th January and 20th February on the Western calendar", `<span class="evidence-mark">falls sometime between 19th January and 20th February on the Western calendar</span>`);
+              p2 = p2.replace("Mut, which is candied fruits", `<span class="evidence-mark">Mut, which is candied fruits</span>`);
             }
           }
 
@@ -1771,7 +1773,7 @@
         options: [
           { key: "A", html: "Tet marks the beginning of spring and the start of a new year." },
           { key: "B", html: "Peach blossom is a traditional Tet decoration in the South of Vietnam." },
-          { key: "C", html: "Tet occurs on 19th January and 20th February on the Western calendar." },
+          { key: "C", html: "Tet falls between 19th January and 20th February on the Western calendar." },
           { key: "D", html: "Mut, or candied fruits, is popular during Tet celebrations." }
         ],
         correct: "B",

@@ -1480,10 +1480,10 @@
         P3: {
           title: "Reading Passage: London",
           renderHtml: () => `
-            <p><span class="ev-phrase" data-ev="31">London, the capital of England and the United Kingdom, is the largest city in Europe.</span> It is located on the River Thames and <span class="ev-phrase" data-ev="32">has a history of about 2,000 years</span>. Over eight million people live in London. Hundreds of thousand people travel each day into London to work.</p>
-            <p>London has an oceanic climate, but <span class="target-keyword ev-phrase" data-ev="33">generally</span> it is a dry city. However, London is often very cloudy. <span class="ev-phrase" data-ev="36">On average it rains mildly just about every other day.</span> Temperature extremes for all sites in the London area range from 38.1°C at Kew during August 2003, down to −16.1°C at Northolt during January 1962.</p>
+            <p><span class="ev-phrase" data-ev="31 36">London, the capital of England and the United Kingdom, is one of the largest cities in Europe.</span> It is located on the River Thames and <span class="ev-phrase" data-ev="32">has a history of about 2,000 years</span>. Over eight million people live in London. Hundreds of thousands of people travel each day into London to work.</p>
+            <p><span class="ev-phrase" data-ev="36">London has an oceanic climate</span>, but <span class="target-keyword ev-phrase" data-ev="33">generally</span> it is a dry city. However, London is often very cloudy. On average it rains mildly just about every other day. Temperature extremes for all sites in the London area range from 38.1°C at Kew during August 2003, down to −16.1°C at Northolt during January 1962.</p>
             <p>London's largest industry is finance. <span class="ev-phrase" data-ev="34">Together with New York, the City of London is one of the world's largest financial centres</span>, making London a <span class="target-keyword ev-phrase" data-ev="35">major</span> world influence.</p>
-            <p>However, like many big cities, London has problems with traffic and pollution. Millions of people use the London Underground a day, but there are still too many buses and trams in the streets. The air isn’t clean, but it is cleaner than it was 100 years ago.</p>
+            <p>However, like many big cities, London has problems with traffic and pollution. Millions of people use the London Underground every day, but there are <span class="ev-phrase" data-ev="36">still too many buses and trams</span> in the streets. The air isn’t clean, but it is cleaner than it was 100 years ago.</p>
           `
         },
         P4: {
@@ -1494,7 +1494,7 @@
               : `______`;
             return `
               <p>Korean New Year is on the first day of the Korean Lunar calendar. It is one of the most important and traditional Korean holidays. ${b(37)}<span class="ev-phrase" data-ev="37">: the day before Korean New Year’s Day, Korean New Year’s Day itself, and the day after Korean New Year’s Day</span>.</p>
-              <p>Korean New Year is a family holiday. <span class="ev-phrase" data-ev="38">It is an important tradition to spend the holiday at home together</span>, so most people ${b(38)}. During the first morning of New Year, Koreans show their respect to their ancestors. They ${b(39)} <span class="ev-phrase" data-ev="39">as an offering to their ancestors</span>. ${b(40)}. <span class="ev-phrase" data-ev="40">Gifts are given to family members.</span> Koreans wear new beautiful traditional clothes called Hanbok during New Year.</p>
+              <p>Korean New Year is a family holiday. <span class="ev-phrase" data-ev="38">It is an important tradition to spend the holiday at home together</span>, so most people ${b(38)}. During the first morning of New Year, Koreans show their respect to their ancestors. They ${b(39)} <span class="ev-phrase" data-ev="39">as an offering to their ancestors</span>. ${b(40)}. <span class="ev-phrase" data-ev="40">Gifts are given to family members.</span> Koreans wear beautiful new traditional clothes called Hanbok during New Year.</p>
               <div class="sentence-pool-box">
                 <div><strong>A.</strong> return home with their family members</div>
                 <div><strong>B.</strong> The celebration lasts three days</div>
@@ -1611,10 +1611,10 @@
           id: 10,
           instructionEn: "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
           questionHtml: "Question 10. Tom_______eat so many lollipops. It’s bad for his teeth.",
-          optionsHtml: ["shall", "should", "shoudn’t", "must"],
+          optionsHtml: ["shall", "should", "shouldn’t", "must"],
           correct: 2,
-          evidenceKeyword: "bad for his teeth → shoudn’t (shouldn't)",
-          explanation: "Answer C: 'shoudn’t' (shouldn't) gives negative advice because eating too many lollipops is bad for teeth."
+          evidenceKeyword: "bad for his teeth → shouldn’t",
+          explanation: "Answer C: 'shouldn’t' (shouldn't) gives negative advice because eating too many lollipops is bad for teeth."
         },
         {
           id: 11,
@@ -1700,10 +1700,10 @@
             "Therefore, it is understandable that nobody particularly welcomes this occasion at all.",
             "After the Tet holiday, people must return to work and their routines.",
             "However, there are a lot of activities and traditions to enjoy during Tet.",
-            "Therefore, Tet is perfect time for family and celebration, bringing people together to welcome a prosperous new year."
+            "Therefore, Tet is a perfect time for family and celebration, bringing people together to welcome a prosperous new year."
           ],
           correct: 3,
-          evidenceKeyword: "exchange lucky money and wishes for happiness and good fortune → Therefore, Tet is perfect time for family and celebration...",
+          evidenceKeyword: "exchange lucky money and wishes for happiness and good fortune → Therefore, Tet is a perfect time for family and celebration...",
           explanation: "Answer D: Concludes the paragraph positively, summarizing family gathering and wishes for a prosperous new year."
         },
         // Questions 19 - 24: Cloze Passage 2 (Single blank per screen, no repeated sentence)
@@ -1722,7 +1722,7 @@
           passageId: "P2",
           instructionEn: "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank from 19 to 24.",
           questionHtml: "Choose the best option for blank (20).",
-          optionsHtml: ["much friendly as", "more friendly than", "much friendlier than", "friendlier as"],
+          optionsHtml: ["much friendly as", "more friendlier than", "much friendlier than", "friendlier as"],
           correct: 2,
           evidenceKeyword: "People here are + much friendlier than + those in a city",
           explanation: "Answer C: Two-syllable adjective ending in '-y' ('friendly' → 'friendlier'), intensified with 'much' + 'than'."
@@ -1857,7 +1857,7 @@
           `,
           optionsHtml: [
             "You should bring your mobile phone inside.",
-            "You should not answer your mobile phone.",
+            "You can answer your mobile phone here.",
             "You should not use your mobile phone.",
             "You should keep your mobile phone silent."
           ],
@@ -1893,7 +1893,7 @@
             "You must prepare football boots.",
             "The football lessons are free",
             "The football lessons are in the morning.",
-            "Each lesson last for three hours."
+            "Each lesson lasts for three hours."
           ],
           correct: 0,
           evidenceKeyword: "Must wear football boots → You must prepare football boots",
@@ -1912,7 +1912,7 @@
             "transportation issues in London"
           ],
           correct: 1,
-          evidenceKeyword: "London, the capital of England and the United Kingdom, is the largest city in Europe",
+          evidenceKeyword: "London, the capital of England and the United Kingdom, is one of the largest cities in Europe",
           explanation: "Answer B: The passage gives a broad overview covering location, history, climate, finance, and transport."
         },
         {

@@ -1389,9 +1389,9 @@ const sound = new SoundEngine();
  * ============================================================================
  */
 const PASSAGE_PHUC_LONG = `<strong>PHUC LONG RESTAURANT</strong><br>
-Right now, in your neighbourhood! Come and enjoy amazing tradition Vietnamese food at Phuc Long Restaurant! Our menu has (13) _________ dishes from all over Vietnam. Spring rolls, bun bo hue, bun cha,…etc. You name it, we have it! (14) _________ the fun with our flavorful dishes that bring the taste of Vietnam to your table. There are some delicious desserts (15) _________ the menu, and we don’t have any boring meals here—everything (16) _________ tasty and exciting! Our dishes are better than those in any other restaurant in town.`;
+Right now, in your neighbourhood! Come and enjoy amazing traditional Vietnamese food at Phuc Long Restaurant! Our menu has (13) _________ dishes from all over Vietnam. Spring rolls, bun bo hue, bun cha,…etc. You name it, we have it! (14) _________ the fun with our flavorful dishes that bring the taste of Vietnam to your table. There are some delicious desserts (15) _________ the menu, and we don’t have any boring meals here—everything (16) _________ tasty and exciting! Our dishes are better than those in any other restaurant in town.`;
 
-const PASSAGE_VIETNAM = `Viet Nam is in the South-East Asia. It has (19) _________ beautiful mountains, rivers and beaches. There are (20) _________ in Viet Nam: the Red River in the north and the Mekong River in the south. The Mekong River is the longest river in the South-East Asia and of course it is (21) _________ the Red River. The Mekong River starts in Tibet and flows to the East Sea. Fansipan is the highest (22) _________ in Viet Nam. It's 3,143 (23) _________. Viet Nam also has many (24) _________ beaches such as Tra Co, Sam Son, Nha Trang, Vung Tau.`;
+const PASSAGE_VIETNAM = `Viet Nam is in South-East Asia. It has (19) _________ beautiful mountains, rivers and beaches. There are (20) _________ in Viet Nam: the Red River in the north and the Mekong River in the south. The Mekong River is the longest river in South-East Asia and of course it is (21) _________ the Red River. The Mekong River starts in Tibet and flows to the East Sea. Fansipan is the highest (22) _________ in Viet Nam. It's 3,143 (23) _________. Viet Nam also has many (24) _________ beaches such as Tra Co, Sam Son, Nha Trang, Vung Tau.`;
 
 const PASSAGE_COLOURS = `Colours are important to our life. They can affect our feelings. Each room in your house should have a different colour to make you feel comfortable. Here are some colours to help you to eat, sleep, work, and relax in your own home. First, the paint colour of your dining room should be orange. You will feel hungry at mealtime in an orange dining room. Second, blue is for your bedroom. It can make you feel happy when waking up in the morning. In addition, yellow helps you to think easily, so your study room should be painted yellow. Finally, pink is the perfect colour for your living room because it helps you relax. Colours like black, red, or purple can make your rooms look terrible, so don't use them.`;
 
@@ -1615,10 +1615,10 @@ const QUESTIONS_DB = [
         id: 9, basket: 2, label: 'Q9', category: 'Quantifiers',
         type: 'choice',
         prompt: 'This is a difficult lesson, but ________ students can still understand it.',
-        options: ['A. many', 'B. some', 'C. much', 'D. a little'],
-        answer: 'B. some',
-        hint: 'Because the lesson is difficult, only "some" countable plural "students" can understand it.',
-        reviewText: 'Q9: Use "some" before plural countable nouns ("some students").'
+        options: ['A. many', 'B. a lot', 'C. much', 'D. a little'],
+        answer: 'A. many',
+        hint: '"students" is a plural countable noun -> "many". "a lot" needs "of"; "much" and "a little" go with uncountable nouns.',
+        reviewText: 'Q9: Use "many" before plural countable nouns ("many students").'
     },
     {
         id: 10, basket: 2, label: 'Q10', category: 'Communication',
@@ -1687,12 +1687,12 @@ const QUESTIONS_DB = [
     {
         id: 13, basket: 3, label: 'Q13', category: 'Cloze Reading (Phuc Long)',
         type: 'choice', context: PASSAGE_PHUC_LONG, highlightNums: [13],
-        evidencePhrases: ['amazing tradition Vietnamese food', 'flavorful dishes'],
+        evidencePhrases: ['amazing traditional Vietnamese food', 'flavorful dishes'],
         prompt: 'Choose the best option for blank <span class="blank-highlight">(13)</span>:',
         options: ['A. bad', 'B. awful', 'C. tasty', 'D. cheap'],
         answer: 'C. tasty',
         hint: 'A restaurant advertisement describes its food positively as "tasty".',
-        explain: 'Key clues: "amazing tradition Vietnamese food" & "flavorful dishes" -> positive adjective "tasty".',
+        explain: 'Key clues: "amazing traditional Vietnamese food" & "flavorful dishes" -> positive adjective "tasty".',
         reviewText: 'Q13: tasty dishes.'
     },
     {
@@ -1794,7 +1794,7 @@ const QUESTIONS_DB = [
         chips: [
             { id: 'a', html: 'a. <span class="clue-word">One of them</span> is that people give rice to wish for enough food and buy salt for good luck.' },
             { id: 'c', html: 'c. <span class="clue-word">They also</span> believe that dogs are lucky animals but cats are not.' },
-            { id: 'b', html: 'b. <span class="clue-word">That is because</span> a cat’s cry sounds like “poor” in Vietnam.' }
+            { id: 'b', html: 'b. <span class="clue-word">That is because</span> a cat’s cry sounds like “poor” in Vietnamese.' }
         ],
         answerOrder: ['a', 'c', 'b'],
         hint: '(a) introduces the first custom ("One of them..."), (c) adds another belief ("They also believe..."), and (b) explains (c) ("That is because...").',
@@ -1804,11 +1804,11 @@ const QUESTIONS_DB = [
     {
         id: 18, basket: 4, label: 'Q18', category: 'Concluding Sentence',
         type: 'choice',
-        context: 'Tet, the Vietnamese New Year, is a very special holiday. During Tet, families share traditions with their children. I learn some customs about Tet from my parents. One of them is that people give rice to wish for enough food and buy salt for good luck. They also believe that dogs are lucky animals but cats are not. That is because a cat’s cry sounds like “poor” in Vietnam. <span class="blank-highlight">(18) _____________</span>',
+        context: 'Tet, the Vietnamese New Year, is a very special holiday. During Tet, families share traditions with their children. I learn some customs about Tet from my parents. One of them is that people give rice to wish for enough food and buy salt for good luck. They also believe that dogs are lucky animals but cats are not. That is because a cat’s cry sounds like “poor” in Vietnamese. <span class="blank-highlight">(18) _____________</span>',
         evidencePhrases: ['very special holiday', 'some customs about Tet'],
         prompt: 'Choose the sentence that best ends the text <span class="blank-highlight">(18)</span>:',
         options: [
-            'A. Addtionally, many people travel during Tet to visit family.',
+            'A. Additionally, many people travel during Tet to visit family.',
             'B. To sum up, these customs make Tet a unique holiday in Vietnam.',
             'C. Tet is a time to clean the house and decorate with flowers.',
             'D. To conclude, people often enjoy traditional foods during Tet.'
@@ -1947,7 +1947,7 @@ const QUESTIONS_DB = [
     {
         id: 35, basket: 5, label: 'Q35', category: 'True/False Reading',
         type: 'choice', context: PASSAGE_COLOURS,
-        evidencePhrases: ['pink is the perfect colour for your living room', "red, or purple can make your rooms look terrible, so don't use them"],
+        evidencePhrases: ['yellow helps you to think easily, so your study room should be painted yellow', 'Colours are important to our life.', 'Here are some colours to help you to eat, sleep, work, and relax in your own home.'],
         prompt: 'According to the passage, which statement is NOT TRUE?',
         options: [
             'A. You can think easily in a yellow study room.',
