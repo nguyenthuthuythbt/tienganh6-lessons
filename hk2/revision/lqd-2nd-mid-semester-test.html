@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LQD - 2nd Mid-Semester Test – Grade 6</title>
+<style>
+:root{
+  --bg:#070b1f; --card:#101a3e; --deck:#173560;
+  --cyan:#45c8c8; --magenta:#f08a24; --gold:#ffc233; --green:#4cc98a; --red:#e8564a; --purple:#8a6bbf;
+  --text:#ffffff; --dim:#c3d3e6;
+  --pad-a:#c24e36; --pad-b:#1c7fa6; --pad-c:#8a6bbf; --pad-d:#c98512;
+  --font:'Segoe UI','Nunito',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;overflow-x:hidden;
+  background-image:radial-gradient(circle at 90% 9%,#ffc233 0 46px,rgba(255,160,30,.45) 60px,transparent 170px),radial-gradient(ellipse at 50% 108%,rgba(240,138,36,.45),transparent 55%),linear-gradient(#070b1f,#14286b 45%,#0f5c78);background-attachment:fixed}
+.app{width:100%;max-width:960px;background:rgba(16,26,62,.95);border:2px solid rgba(69,200,200,.3);border-radius:28px;box-shadow:0 0 36px rgba(69,200,200,.18),0 0 24px rgba(240,138,36,.14);padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.09)}
+.brand{display:flex;align-items:center;gap:14px}
+.vinyl{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#333 25%,#111 65%,#222 70%);border:3px solid var(--cyan);display:flex;align-items:center;justify-content:center;animation:spin 3s linear infinite paused}
+.vinyl::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--magenta)}
+.vinyl.playing{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title{font-size:1.8rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:.85rem;color:var(--dim);font-weight:600}
+.ctrls{display:flex;gap:10px;align-items:center}
+.btn-icon{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;padding:9px 16px;border-radius:14px;cursor:pointer;font-weight:700;font-size:.95rem;display:flex;gap:8px;align-items:center;transition:.2s}
+.btn-icon:hover{background:rgba(69,200,200,.22);border-color:var(--cyan);transform:translateY(-2px)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:26px}
+.eq i{width:5px;height:20%;background:var(--cyan);border-radius:3px}
+.eq.on i{animation:eqb .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.3s}.eq i:nth-child(3){animation-delay:.15s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.25s}
+@keyframes eqb{0%{height:15%}100%{height:100%;background:var(--magenta)}}
+.screen{display:none}.screen.active{display:block}
+.start{text-align:center;padding:16px 8px}
+.badge{display:inline-block;background:rgba(69,200,200,.14);color:var(--cyan);padding:8px 20px;border-radius:20px;font-weight:800;font-size:.9rem;margin-bottom:14px;border:1px solid rgba(69,200,200,.4);text-transform:uppercase;letter-spacing:1px}
+.start h2{font-size:2.3rem;font-weight:800;margin-bottom:10px}
+.start p.lead{color:var(--dim);font-size:1.1rem;line-height:1.5;max-width:700px;margin:0 auto 24px}
+.fg{max-width:440px;margin:0 auto 18px;text-align:left}
+.fg label{display:block;margin-bottom:7px;font-weight:700;color:var(--cyan);font-size:.9rem;text-transform:uppercase;letter-spacing:.5px}
+.fg input{width:100%;padding:13px 17px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.2);border-radius:14px;color:#fff;font-size:1.15rem;outline:none;-webkit-user-select:text;user-select:text}
+.fg input:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(69,200,200,.35)}
+.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0;text-align:left}
+.lvl{background:rgba(255,255,255,.04);padding:13px 17px;border-radius:16px;border:1px solid rgba(255,255,255,.1)}
+.lvl:hover{border-color:var(--gold)}
+.lvl h4{color:var(--gold);font-size:1rem;margin-bottom:3px}.lvl p{color:var(--dim);font-size:.85rem}
+.btn-primary{background:linear-gradient(45deg,var(--magenta),#c24e36);color:#fff;border:0;padding:17px 46px;font-size:1.25rem;font-weight:900;border-radius:50px;cursor:pointer;box-shadow:0 0 22px rgba(240,138,36,.5);transition:.2s;text-transform:uppercase;letter-spacing:1.4px}
+.btn-primary:hover{transform:scale(1.05)}
+.btn-secondary{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:16px 36px;font-size:1.15rem;font-weight:800;border-radius:50px;cursor:pointer}
+.btn-secondary:hover{background:rgba(255,255,255,.22)}
+.deck{display:flex;align-items:center;justify-content:space-between;background:var(--deck);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:12px 20px;margin-bottom:16px;gap:12px}
+.vinyl-lg{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle,#222 20%,#111 60%,#000);border:4px solid var(--cyan);position:relative;animation:spin 2s linear infinite paused;flex-shrink:0}
+.vinyl-lg.playing{animation-play-state:running}
+.vinyl-lg::before{content:'';position:absolute;top:50%;left:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:var(--magenta);border:2px solid #fff}
+.hud{display:flex;gap:22px;flex-wrap:wrap;justify-content:space-around;flex-grow:1}
+.hs{display:flex;flex-direction:column;align-items:center}
+.hl{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.hv{font-size:1.35rem;font-weight:900}.hv.c{color:var(--cyan)}.hv.g{color:var(--gold)}
+.combo{background:linear-gradient(45deg,var(--gold),#f59e42);color:#1a1200;padding:3px 14px;border-radius:20px;font-weight:900;font-size:.95rem;display:inline-block}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:5px;margin-bottom:16px;overflow:hidden}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--magenta));border-radius:5px;transition:width .3s}
+.pw{display:flex;gap:12px;justify-content:center;margin-bottom:16px}
+.btn-pw{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;padding:9px 18px;border-radius:14px;cursor:pointer;font-size:.95rem;font-weight:700;transition:.2s}
+.btn-pw:hover:not(:disabled){background:rgba(255,194,51,.22);border-color:var(--gold);color:var(--gold)}
+.btn-pw:disabled{opacity:.4;cursor:not-allowed}
+.qcard{background:rgba(255,255,255,.04);border:2px solid rgba(69,200,200,.3);border-radius:22px;padding:24px;margin-bottom:22px}
+.qcard.boss{border-color:var(--gold);background:radial-gradient(circle,rgba(240,138,36,.2),rgba(16,26,62,.95));box-shadow:0 0 24px rgba(255,194,51,.3)}
+.tag{display:inline-block;background:rgba(69,200,200,.18);color:var(--cyan);font-size:.88rem;font-weight:800;padding:6px 14px;border-radius:10px;margin-bottom:12px;text-transform:uppercase;border:1px solid rgba(69,200,200,.4)}
+.ins{font-size:1.12rem;color:var(--dim);background:rgba(69,200,200,.07);border-left:4px solid var(--cyan);padding:10px 14px;border-radius:8px;margin-bottom:14px;line-height:1.45}
+.passage{max-height:210px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:14px;padding:14px 16px;font-size:1.15rem;line-height:1.6;margin-bottom:14px;color:#e8e6ff;-webkit-user-select:text;user-select:text}
+.passage mark.pmk{background:var(--gold);color:#1a1200;font-weight:800;padding:1px 7px;border-radius:6px}
+.qtext{font-size:2.3rem;font-weight:800;line-height:1.45;word-break:break-word}
+.qtext u,.plabel u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:680px){.pads{grid-template-columns:1fr}.qtext{font-size:1.7rem}.title{font-size:1.4rem}}
+.pad{display:flex;align-items:center;gap:16px;text-align:left;background:rgba(255,255,255,.05);border:3px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 20px;color:#fff;cursor:pointer;transition:.15s;min-height:84px}
+.pad:hover:not(.disabled){background:rgba(255,255,255,.11);transform:translateY(-3px)}
+.pad .key{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:900;flex-shrink:0;color:#fff}
+.pad.a .key{background:var(--pad-a)}.pad.b .key{background:var(--pad-b)}.pad.c .key{background:var(--pad-c)}.pad.d .key{background:var(--pad-d)}
+.plabel{font-size:1.55rem;font-weight:700;line-height:1.3}
+.pad.correct{background:rgba(74,222,128,.2)!important;border-color:var(--green)}
+.pad.wrong{background:rgba(251,113,133,.2)!important;border-color:var(--red)}
+.pad.disabled{cursor:default}.pad.eliminated{opacity:.2;pointer-events:none}
+.fb{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;font-size:1.12rem;font-weight:700;line-height:1.45}
+.fb.show{display:flex}.fb.ok{background:rgba(74,222,128,.14);border:2px solid var(--green)}.fb.no{background:rgba(251,113,133,.14);border:2px solid var(--red)}
+.fb small{font-weight:500;font-size:.95rem;display:block;margin-top:4px;color:#e8e6ff}
+.btn-next{background:linear-gradient(45deg,var(--cyan),#1c5f7e);color:#06222c;border:0;padding:12px 26px;border-radius:14px;font-size:1.1rem;font-weight:900;cursor:pointer}
+.summary{text-align:center}
+.rank{display:inline-block;font-size:1.1rem;font-weight:800;padding:8px 22px;border-radius:30px;background:rgba(255,194,51,.18);color:var(--gold);border:1px solid var(--gold);margin-bottom:12px}
+.summary h2{font-size:2.1rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:rgba(255,255,255,.05);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,.1)}
+.stat .l{font-size:.8rem;color:var(--dim);text-transform:uppercase;font-weight:700}.stat .v{font-size:1.9rem;font-weight:900;color:var(--cyan)}
+.review{text-align:left;background:rgba(0,0,0,.33);border-radius:18px;padding:18px;margin-bottom:22px;max-height:340px;overflow-y:auto}
+.review h3{color:var(--gold);margin-bottom:12px;font-size:1.2rem}
+.rv-item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:1.05rem}.rv-item:last-child{border:0}
+.rv-q{font-weight:700;margin-bottom:4px}.rv-yours{color:var(--red);font-size:.95rem}.rv-correct{color:var(--green);font-weight:700;font-size:.98rem}.rv-note{color:var(--dim);font-size:.92rem;font-style:italic;margin-top:2px}.rv-perfect{color:var(--green);font-weight:800;text-align:center;padding:12px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+u{color:#fcd34d;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;background:rgba(252,211,77,.16);border-radius:4px;padding:0 2px}
+.evd{background:#fde047;color:#1c1400;font-weight:800;padding:1px 5px;border-radius:6px;box-shadow:0 0 0 3px rgba(253,224,71,.35)}
+.tgt-word{color:#f472b6;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+:root{--nvb:rgba(255,255,255,.25);--nvbg:rgba(255,255,255,.06);--nvc:#e8e6ff;--nvdone:#1c7fa6;--nvdonec:#06222c;--nvskip:#ffc233;--nvcur:#fff}
+.navbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;margin-bottom:16px}
+.navh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:.85rem;color:var(--dim);margin-bottom:8px;font-weight:700}
+.lg{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin:0 4px 0 10px;border:2px solid var(--nvb);background:var(--nvbg)}.lg.done{background:var(--nvdone);border-color:var(--nvdone)}.lg.skip{border:2px dashed var(--nvskip)}
+.nvg{display:flex;flex-wrap:wrap;gap:6px}
+.nv{min-width:38px;height:38px;border-radius:10px;border:2px solid var(--nvb);background:var(--nvbg);color:var(--nvc);font-weight:800;cursor:pointer;font-family:inherit;font-size:.9rem}
+.nv:hover{border-color:var(--cyan)}.nv.done{background:var(--nvdone);color:var(--nvdonec);border-color:var(--nvdone)}.nv.skip{border-style:dashed;border-color:var(--nvskip);color:var(--nvskip)}.nv.cur{box-shadow:0 0 0 3px var(--nvcur)}
+.ctl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.notice{display:flex;justify-content:center;background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-bottom:12px}
+.rules{background:rgba(0,0,0,.3);border:1px dashed rgba(255,194,51,.6);border-radius:14px;padding:12px 16px;margin:0 auto 18px;max-width:700px;color:#f6e7b4;font-size:.95rem;line-height:1.5;text-align:left}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(16,26,62,.97);border:1px solid var(--gold);color:var(--gold);padding:10px 22px;border-radius:30px;font-weight:700;z-index:99;display:none}
+.btn-pw.sub{border-color:var(--magenta)}.btn-pw.pulse{animation:pulseS 1s infinite alternate}@keyframes pulseS{to{box-shadow:0 0 16px var(--magenta)}}
+.timebox.low .hv{color:var(--red)}
+.pad.locked-pick{outline:3px solid #fff}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="vinyl" id="topVinyl"></div>
+      <div><div class="title" id="gTitle"></div><div class="sub" id="gSub"></div></div></div>
+    <div class="ctrls">
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="btn-icon" id="btnAudio"><span id="aIcon">🔊</span> <span id="aText">SOUND: ON</span></button>
+      <button class="btn-icon" id="btnHome">🏠 HOME</button>
+    </div>
+  </header>
+
+  <div id="screenStart" class="screen active"><div class="start">
+    <span class="badge" id="sBadge"></span>
+    <h2 id="sTitle"></h2>
+    <p class="lead" id="sLead"></p>
+    <form id="form">
+      <input type="hidden" id="stName"><input type="hidden" id="stClass">
+      <div class="lvls" id="lvlCards"></div>
+      <div class="rules" id="rules"></div>
+      <button class="btn-primary" type="button" id="btnStart">▶ START GAME</button>
+    </form>
+  </div></div>
+
+  <div id="screenGame" class="screen">
+    <div class="deck"><div class="vinyl-lg" id="deckVinyl"></div>
+      <div class="hud">
+        <div class="hs"><span class="hl">DJ Player</span><span class="hv c" id="hPlayer"></span></div>
+        <div class="hs"><span class="hl">Level</span><span class="hv g" id="hLevel"></span></div>
+        <div class="hs"><span class="hl">Score</span><span class="hv" id="hScore">0</span></div>
+        <div class="hs"><span class="hl">Combo</span><span class="combo" id="hCombo">x0 COMBO</span></div>
+        <div class="hs"><span class="hl">Answered</span><span class="hv" id="hAns"></span></div>
+        <div class="hs timebox" id="timeBox"><span class="hl">Time left</span><span class="hv" id="hTime"></span></div>
+      </div></div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="pw">
+      <button class="btn-pw" id="pw5050">🎧 50:50 Scratch (<span id="c5050">1</span>)</button>
+      <button class="btn-pw" id="pwTime">⏳ +2 min (<span id="cTime">1</span>)</button>
+      <button class="btn-pw" id="pw2x">⚡ 2X Boost (<span id="c2x">1</span>)</button>
+      <button class="btn-pw sub" id="btnSubmit">📤 Submit (Nộp bài)</button>
+    </div>
+    <div class="navbox"><div class="navh"><span>🎛 Track list – jump to any question, any time</span><span><i class="lg done"></i>Answered (locked)<i class="lg skip"></i>Skipped<i class="lg"></i>Not done</span></div><div class="nvg" id="nav"></div></div>
+    <div class="qcard" id="qcard">
+      <span class="tag" id="qTag"></span>
+      <div class="ins" id="qIns"></div>
+      <div class="notice" id="qNotice" style="display:none"></div>
+      <div class="passage" id="qPassage" style="display:none"></div>
+      <div class="qtext" id="qText"></div>
+    </div>
+    <div class="pads" id="pads"></div>
+    <div class="fb" id="fb"><span id="fbText"></span></div>
+    <div class="ctl"><button class="btn-secondary" id="btnPrev">◀ Previous</button><button class="btn-next" id="btnSkip">Skip ↷</button></div>
+  </div>
+
+  <div id="screenSummary" class="screen"><div class="summary">
+    <span class="rank" id="rank"></span>
+    <h2 id="sumTitle"></h2>
+    <div class="stats">
+      <div class="stat"><div class="l">Total Score</div><div class="v" id="sScore"></div></div>
+      <div class="stat"><div class="l">Correct</div><div class="v" id="sOk"></div></div>
+      <div class="stat"><div class="l">Not answered</div><div class="v" id="sUn"></div></div>
+      <div class="stat"><div class="l">Accuracy</div><div class="v" id="sAcc"></div></div>
+      <div class="stat"><div class="l">Max Combo</div><div class="v" id="sCombo"></div></div>
+      <div class="stat"><div class="l">Time Spent</div><div class="v" id="sTime"></div></div>
+    </div>
+    <div class="review"><h3>📚 KIẾN THỨC CẦN ÔN LẠI (Knowledge to Review)</h3><div id="reviewList"></div></div>
+    <div class="actions"><button class="btn-primary" id="btnReplay">🔄 REPLAY (CHƠI LẠI)</button><button class="btn-secondary" id="btnHome2">🏠 HOME (TRANG CHỦ)</button></div>
+  </div></div>
+</div>
+
+<script type="application/json" id="game-data">{"meta": {"title": "LQD - 2nd Mid-Semester Test – Grade 6", "school": "LQD", "schoolCode": "LQD", "grade": 6, "gradeLabel": "Grade 6", "term": "GKII", "totalMinutes": 60, "askStudentInfo": false, "lead": "LQD - 2nd Mid-Semester Test – 40 questions in 60 minutes. Do the questions in any order, skip and come back!", "levels": [{"id": 1, "name": "Level 1: Sounds, Words & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notices, Texts & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Meaning, Cues & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "pageTitle": "LQD - 2nd Mid-Semester Test – Grade 6", "subtitle": "LQD - 2nd Mid-Semester Test • Grade 6", "badge": "LQD - 2ND MID-SEMESTER TEST • GRADE 6", "reportName": "LQD - 2nd Mid-Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["<u>th<\/u>e", "<u>th<\/u>ere", "<u>th<\/u>ink", "<u>th<\/u>ey"], "correct": 2, "explanation": "'th' in think is /θ/; in the, there, they it is /ð/.", "tag": "PRONUNCIATION", "question": "Question 1."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["<u>e<\/u>nvelope", "rack<u>e<\/u>t", "t<u>e<\/u>nnis", "cont<u>e<\/u>st"], "correct": 1, "explanation": "'e' in racket is /ɪ/; in envelope, tennis, contest it is /e/.", "tag": "PRONUNCIATION", "question": "Question 2."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["tower", "regret", "postcard", "palace"], "correct": 1, "explanation": "regret is stressed on syllable 2; tower, postcard, palace on syllable 1.", "tag": "WORD STRESS", "question": "Question 3."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["manage", "report", "resort", "undo"], "correct": 0, "explanation": "manage is stressed on syllable 1; report, resort, undo on syllable 2.", "tag": "WORD STRESS", "question": "Question 4."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["its", "his", "her", "their"], "correct": 3, "explanation": "\"My cousins\" is plural: their house.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 5. My cousins phoned me from _____________ house in Mexico City."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["Why", "Who", "How often", "How long"], "correct": 0, "explanation": "\"Because…\" answers Why.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 6. You don’t usually watch TV. _______ is that? – Because I don’t have free time."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["because", "and", "but", "so"], "correct": 3, "explanation": "Result: she is tired, so she stops studying.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 7. Daisy is tired, _______ she stops studying for a while."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["weatherman", "comedian", "newsreader", "guest"], "correct": 2, "explanation": "A newsreader reads the news on TV.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 8. A ___________ is a person who reads a report in the program."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["Don’t", "Do", "Didn’t", "Did"], "correct": 0, "explanation": "Warning: Don't run too fast. You may fall.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 9. ___________ run too fast. You may fall."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["Certainly", "Let’s go", "Good idea", "My pleasure"], "correct": 0, "explanation": "Polite yes to a request: Certainly.", "tag": "COMMUNICATION", "question": "Question 10. Lan is asking Hoa about the way :<br>Lan: “Can you tell me the way to Tan Ky House, please?” – Hoa: “ ”"}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["jogging", "swimming", "cycling", "skiing"], "correct": 2, "explanation": "To buy a bicycle, you like cycling.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 11. I like _______, so I will save money to buy a good bicycle."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions", "options": ["sport", "sports", "sporty", "sporting"], "correct": 2, "explanation": "look + adjective: sporty.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 12. I play sports very often, so I look very ___________."}, {"level": 2, "instruction": "Read the following TV Habits and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fit each of the numbered blank from 13 to 16.", "options": ["in", "on", "at", "by"], "correct": 0, "explanation": "in the evening.", "tag": "CLOZE", "question": "Question 13. Choose the best option for blank (13).", "passage": "TV Habits\n1. I like watching sports (13) _______ the evening.\n2. Watching TV while eating is not (14) _______ good habit.\n3. You (15) _______ finish your homework before watching TV.\n4. Many people enjoy (16) _______ TV on weekends.\n5. TV helps you learn about news around the world.", "highlight": "(13)"}, {"level": 2, "instruction": "Read the following TV Habits and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fit each of the numbered blank from 13 to 16.", "options": ["a", "an", "the", "no article"], "correct": 0, "explanation": "a + consonant sound: a good habit.", "tag": "CLOZE", "question": "Question 14. Choose the best option for blank (14).", "passage": "TV Habits\n1. I like watching sports (13) _______ the evening.\n2. Watching TV while eating is not (14) _______ good habit.\n3. You (15) _______ finish your homework before watching TV.\n4. Many people enjoy (16) _______ TV on weekends.\n5. TV helps you learn about news around the world.", "highlight": "(14)"}, {"level": 2, "instruction": "Read the following TV Habits and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fit each of the numbered blank from 13 to 16.", "options": ["shouldn’t", "should", "can’t", "mustn’t"], "correct": 1, "explanation": "Advice: You should finish your homework first.", "tag": "CLOZE", "question": "Question 15. Choose the best option for blank (15).", "passage": "TV Habits\n1. I like watching sports (13) _______ the evening.\n2. Watching TV while eating is not (14) _______ good habit.\n3. You (15) _______ finish your homework before watching TV.\n4. Many people enjoy (16) _______ TV on weekends.\n5. TV helps you learn about news around the world.", "highlight": "(15)"}, {"level": 2, "instruction": "Read the following TV Habits and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fit each of the numbered blank from 13 to 16.", "options": ["watch", "watched", "watching", "to watch"], "correct": 2, "explanation": "enjoy + V-ing: enjoy watching.", "tag": "CLOZE", "question": "Question 16. Choose the best option for blank (16).", "passage": "TV Habits\n1. I like watching sports (13) _______ the evening.\n2. Watching TV while eating is not (14) _______ good habit.\n3. You (15) _______ finish your homework before watching TV.\n4. Many people enjoy (16) _______ TV on weekends.\n5. TV helps you learn about news around the world.", "highlight": "(16)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["b-a-c", "c-b-a", "a-c-b", "b-c-a"], "correct": 3, "explanation": "Arrive and warm up (b) → as soon as we finished, clouds appeared (c) → suddenly it rained (a).", "tag": "TEXT ORDER", "question": "Question 17. Put the sentences (a-c) in the correct order to make a logical text.<br><br>Last Saturday, my friends and I decided to play soccer in the park. We were excited and ready for the game until something unexpected happened.<br>a. Suddenly, it started raining heavily, and we had to find shelter.<br>b. We arrived at the park early and started warming up.<br>c. As soon as we finished setting up, dark clouds appeared in the sky.", "passage": "Last Saturday, my friends and I decided to play soccer in the park. We were excited and ready for the game until something unexpected happened.\na. Suddenly, it started raining heavily, and we had to find shelter.\nb. We arrived at the park early and started warming up.\nc. As soon as we finished setting up, dark clouds appeared in the sky.", "evidence": ["We arrived at the park early and started warming up.", "As soon as we finished setting up, dark clouds appeared in the sky.", "Suddenly, it started raining heavily, and we had to find shelter."]}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["The sun was very hot, so we went swimming instead.", "We stayed at home all day and never went to the park.", "We didn’t want to play soccer at all that day.", "We decided to go home and play soccer another day."], "correct": 3, "explanation": "Heavy rain stopped the game, so they went home to play another day.", "tag": "TEXT ENDING", "question": "Question 18. Choose the sentence that can end the text (in question 17) most appropriately.", "passage": "Last Saturday, my friends and I decided to play soccer in the park. We were excited and ready for the game until something unexpected happened.\na. Suddenly, it started raining heavily, and we had to find shelter.\nb. We arrived at the park early and started warming up.\nc. As soon as we finished setting up, dark clouds appeared in the sky.", "evidence": ["Suddenly, it started raining heavily, and we had to find shelter."]}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of numbered blanks from 19 to 24.", "options": ["from", "to", "in", "at"], "correct": 2, "explanation": "in + country: in Australia.", "tag": "CLOZE", "question": "Question 19. Choose the best option for blank (19).", "passage": "Watching television is an interesting and fun activity. The first television broadcast (19)_____ Australia was in 1956. Back then, the pictures on a TV (20)______ black and white only. Television has changed a lot since then. There are several (21)_______and they show different TV programmes. In Western Australia, the main channels are ABC, Seven, Nine, Ten, and SBS. TV guides tell us (22)_______ programmes are showing on which channel, and at what time on a day. Many (23) ________ on television are episodes. They are part of a series. These episodes usually last for either 30 minutes or a full hour. At the weekend there are interesting films. You can watch them (24)_______ going to the cinema.", "highlight": "(19)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of numbered blanks from 19 to 24.", "options": ["is", "were", "was", "are"], "correct": 1, "explanation": "\"the pictures\" is plural and \"Back then\" is past: were.", "tag": "CLOZE", "question": "Question 20. Choose the best option for blank (20).", "passage": "Watching television is an interesting and fun activity. The first television broadcast (19)_____ Australia was in 1956. Back then, the pictures on a TV (20)______ black and white only. Television has changed a lot since then. There are several (21)_______and they show different TV programmes. In Western Australia, the main channels are ABC, Seven, Nine, Ten, and SBS. TV guides tell us (22)_______ programmes are showing on which channel, and at what time on a day. Many (23) ________ on television are episodes. They are part of a series. These episodes usually last for either 30 minutes or a full hour. At the weekend there are interesting films. You can watch them (24)_______ going to the cinema.", "highlight": "(20)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of numbered blanks from 19 to 24.", "options": ["programme", "television", "channel", "channels"], "correct": 3, "explanation": "several + plural noun: channels.", "tag": "CLOZE", "question": "Question 21. Choose the best option for blank (21).", "passage": "Watching television is an interesting and fun activity. The first television broadcast (19)_____ Australia was in 1956. Back then, the pictures on a TV (20)______ black and white only. Television has changed a lot since then. There are several (21)_______and they show different TV programmes. In Western Australia, the main channels are ABC, Seven, Nine, Ten, and SBS. TV guides tell us (22)_______ programmes are showing on which channel, and at what time on a day. Many (23) ________ on television are episodes. They are part of a series. These episodes usually last for either 30 minutes or a full hour. At the weekend there are interesting films. You can watch them (24)_______ going to the cinema.", "highlight": "(21)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of numbered blanks from 19 to 24.", "options": ["how programmes show are", "what programmes are showing", "where programmes are show", "why programmes showing are"], "correct": 1, "explanation": "Embedded question word order: what programmes are showing.", "tag": "CLOZE", "question": "Question 22. Choose the best option for blank (22).", "passage": "Watching television is an interesting and fun activity. The first television broadcast (19)_____ Australia was in 1956. Back then, the pictures on a TV (20)______ black and white only. Television has changed a lot since then. There are several (21)_______and they show different TV programmes. In Western Australia, the main channels are ABC, Seven, Nine, Ten, and SBS. TV guides tell us (22)_______ programmes are showing on which channel, and at what time on a day. Many (23) ________ on television are episodes. They are part of a series. These episodes usually last for either 30 minutes or a full hour. At the weekend there are interesting films. You can watch them (24)_______ going to the cinema.", "highlight": "(22)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of numbered blanks from 19 to 24.", "options": ["programmes", "characters", "channel", "programme"], "correct": 0, "explanation": "Many + plural noun: programmes.", "tag": "CLOZE", "question": "Question 23. Choose the best option for blank (23).", "passage": "Watching television is an interesting and fun activity. The first television broadcast (19)_____ Australia was in 1956. Back then, the pictures on a TV (20)______ black and white only. Television has changed a lot since then. There are several (21)_______and they show different TV programmes. In Western Australia, the main channels are ABC, Seven, Nine, Ten, and SBS. TV guides tell us (22)_______ programmes are showing on which channel, and at what time on a day. Many (23) ________ on television are episodes. They are part of a series. These episodes usually last for either 30 minutes or a full hour. At the weekend there are interesting films. You can watch them (24)_______ going to the cinema.", "highlight": "(23)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of numbered blanks from 19 to 24.", "options": ["instead of", "because", "so", "and"], "correct": 0, "explanation": "Watch films on TV instead of going to the cinema.", "tag": "CLOZE", "question": "Question 24. Choose the best option for blank (24).", "passage": "Watching television is an interesting and fun activity. The first television broadcast (19)_____ Australia was in 1956. Back then, the pictures on a TV (20)______ black and white only. Television has changed a lot since then. There are several (21)_______and they show different TV programmes. In Western Australia, the main channels are ABC, Seven, Nine, Ten, and SBS. TV guides tell us (22)_______ programmes are showing on which channel, and at what time on a day. Many (23) ________ on television are episodes. They are part of a series. These episodes usually last for either 30 minutes or a full hour. At the weekend there are interesting films. You can watch them (24)_______ going to the cinema.", "highlight": "(24)"}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["What's your favourite programme?", "Which programme don’t you like?", "Do you have a favourite programme?", "What show do you enjoy?"], "correct": 0, "explanation": "like best = favourite.", "tag": "CLOSEST MEANING", "question": "Question 25. What programme do you like best?"}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["How about participating in the international marathon next month?", "Did you join the international marathon last month?", "Let’s watch the international marathon on TV next month!", "What do you think about the international marathon next month?"], "correct": 0, "explanation": "Let's… = How about + V-ing?", "tag": "CLOSEST MEANING", "question": "Question 26. Let's participate in the international marathon next month!"}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["We goes skiing yesterday.", "We went skiing yesterday.", "We gone skiing yesterday.", "We going skiing yesterday."], "correct": 1, "explanation": "\"yesterday\" is past: went skiing.", "tag": "SENTENCE BUILDING", "question": "Question 27. We/ go/ skiing yesterday."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["He is a friend of mine.", "He is a friend mine.", "He is a friend from mine.", "He be a friend of mine."], "correct": 0, "explanation": "a friend of mine.", "tag": "SENTENCE BUILDING", "question": "Question 28. He/ a/ friend/ mine."}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["Enter this street with your bike.", "Do not ride your bike on this road.", "Do not use black bike to ride on this road.", "Ride your bike on the pavements."], "correct": 1, "explanation": "The bike is crossed out: no cycling on this road.", "tag": "SIGNS & NOTICES", "question": "Question 29. What does the sign say?", "notice": "<img src='data:image/jpeg;base64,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' style='max-width:100%;max-height:300px;display:block;margin:0 auto;border-radius:8px;background:#fff'>"}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["You should place your trash on the floor.", "You should keep this area dirty.", "You should put your trash in the bin.", "You can leave your trash anywhere."], "correct": 2, "explanation": "\"Place all trash in the bin.\"", "tag": "SIGNS & NOTICES", "question": "Question 30. What does the notice say?", "notice": "<div style='background:#fff;color:#111;border:4px solid #0c4a6e;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='font-size:64px;text-align:center'>🗑️<\/div><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#0c4a6e'>KEEP THIS AREA CLEAN.<\/div><div style='font-size:1rem;color:#333;margin-top:4px'>Place all trash in the bin.<\/div><\/div>"}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["The food in Tokyo", "The transportation in Tokyo", "The transportation and crowdedness in Tokyo compared to London", "The weather in Tokyo."], "correct": 2, "explanation": "The passage is about crowds and trains in Tokyo, compared with London.", "tag": "READING", "passage": "Tokyo is the capital of Japan. In Tokyo, there are always too many people in the place where you want to go.\nPeople are very polite even when they are often stuck in traffic jams. Tokyo is different from London when you want to walk to a place.\nDuring the day, most people travel to work by train. Tokyo people buy six million train tickets every day. Although they are usually crowded, Japanese trains are very good. They always leave and arrive on time. On a London train, everybody in a seat seems to be asleep whether the journey is long or short.\nThe worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home.", "question": "Question 31. What is the main idea of the passage?", "evidence": ["In Tokyo, there are always too many people in the place where you want to go.", "Tokyo is different from London when you want to walk to a place.", "On a London train, everybody in a seat seems to be asleep whether the journey is long or short."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["rude", "kind", "angry", "noisy"], "correct": 1, "explanation": "polite = kind (well-mannered).", "tag": "READING", "passage": "Tokyo is the capital of Japan. In Tokyo, there are always too many people in the place where you want to go.\nPeople are very polite even when they are often stuck in traffic jams. Tokyo is different from London when you want to walk to a place.\nDuring the day, most people travel to work by train. Tokyo people buy six million train tickets every day. Although they are usually crowded, Japanese trains are very good. They always leave and arrive on time. On a London train, everybody in a seat seems to be asleep whether the journey is long or short.\nThe worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home.", "target": "polite", "targetIn": "People are very polite even when they are often stuck in traffic jams.", "question": "Question 32. The word <span class=\"tgt-word\">“polite”<\/span> is CLOSEST in meaning to .", "evidence": ["People are very polite even when they are often stuck in traffic jams."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["empty", "busy", "noisy", "large"], "correct": 0, "explanation": "crowded ≠ empty.", "tag": "READING", "passage": "Tokyo is the capital of Japan. In Tokyo, there are always too many people in the place where you want to go.\nPeople are very polite even when they are often stuck in traffic jams. Tokyo is different from London when you want to walk to a place.\nDuring the day, most people travel to work by train. Tokyo people buy six million train tickets every day. Although they are usually crowded, Japanese trains are very good. They always leave and arrive on time. On a London train, everybody in a seat seems to be asleep whether the journey is long or short.\nThe worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home.", "target": "crowded", "targetIn": "Although they are usually crowded, Japanese trains are very good.", "question": "Question 33. The word <span class=\"tgt-word\">“crowded”<\/span> is OPPOSITE in meaning to ____.", "evidence": ["Although they are usually crowded, Japanese trains are very good."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["Most people in Tokyo travel to work by train.", "It is very difficult to go around in Tokyo.", "When Japanese people are in traffic jams, they are not polite.", "Trains in Tokyo are very good – they always leave and arrive on time."], "correct": 2, "explanation": "People are very polite even in traffic jams.", "tag": "READING", "passage": "Tokyo is the capital of Japan. In Tokyo, there are always too many people in the place where you want to go.\nPeople are very polite even when they are often stuck in traffic jams. Tokyo is different from London when you want to walk to a place.\nDuring the day, most people travel to work by train. Tokyo people buy six million train tickets every day. Although they are usually crowded, Japanese trains are very good. They always leave and arrive on time. On a London train, everybody in a seat seems to be asleep whether the journey is long or short.\nThe worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home.", "question": "Question 34. Which of the following is NOT TRUE according to the passage?", "evidence": ["During the day, most people travel to work by train.", "In Tokyo, there are always too many people in the place where you want to go.", "They always leave and arrive on time."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["When the nightclubs are closing", "When the trains are full", "At 8.00 am", "At 11.30 am"], "correct": 0, "explanation": "\"about 11.30 when the nightclubs are closing\" (at night, not 11.30 am).", "tag": "READING", "passage": "Tokyo is the capital of Japan. In Tokyo, there are always too many people in the place where you want to go.\nPeople are very polite even when they are often stuck in traffic jams. Tokyo is different from London when you want to walk to a place.\nDuring the day, most people travel to work by train. Tokyo people buy six million train tickets every day. Although they are usually crowded, Japanese trains are very good. They always leave and arrive on time. On a London train, everybody in a seat seems to be asleep whether the journey is long or short.\nThe worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home.", "question": "Question 35. What does the writer think is the worst time to go into the street?", "evidence": ["The worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["Six thousand", "Six hundred thousand", "Six million", "Sixty million"], "correct": 2, "explanation": "\"Tokyo people buy six million train tickets every day.\"", "tag": "READING", "passage": "Tokyo is the capital of Japan. In Tokyo, there are always too many people in the place where you want to go.\nPeople are very polite even when they are often stuck in traffic jams. Tokyo is different from London when you want to walk to a place.\nDuring the day, most people travel to work by train. Tokyo people buy six million train tickets every day. Although they are usually crowded, Japanese trains are very good. They always leave and arrive on time. On a London train, everybody in a seat seems to be asleep whether the journey is long or short.\nThe worst time to be in the street at night is about 11.30 when the nightclubs are closing and everybody wants to go home.", "question": "Question 36. How many train tickets do people in Tokyo buy every day?", "evidence": ["Tokyo people buy six million train tickets every day."]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["he received an award for being the most popular game show host of VTV", "We Are the Soldiers", "He studied in the Soviet Union when he was young", "He attracts a lot of audiences to his shows."], "correct": 2, "explanation": "After his birth: he studied in the Soviet Union when he was young.", "tag": "MISSING SENTENCES", "question": "Question 37. Choose the sentence or phrase that best fits blank (37).", "passage": "Lai Van Sam is one of the most famous MCs in Viet Nam. He was born on June 10th, 1957 in Phu Tho Province. (37) ____________. He has hosted many television programmes such as Who Wants To Be a Millionaire, SV96, Wheel of Fortune, (38) ____________, etc. He was also one of the founders of VTV3. On October 5th, 2008, (39) ____________. Many viewers love him as he is very intelligent and humorous. (40) ____________. He can make people feel relaxed when watching his shows.", "highlight": "(37)", "evidence": ["He was born on June 10th, 1957 in Phu Tho Province."]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["he received an award for being the most popular game show host of VTV", "We Are the Soldiers", "He studied in the Soviet Union when he was young", "He attracts a lot of audiences to his shows."], "correct": 1, "explanation": "A programme name in the list: We Are the Soldiers.", "tag": "MISSING SENTENCES", "question": "Question 38. Choose the sentence or phrase that best fits blank (38).", "passage": "Lai Van Sam is one of the most famous MCs in Viet Nam. He was born on June 10th, 1957 in Phu Tho Province. (37) ____________. He has hosted many television programmes such as Who Wants To Be a Millionaire, SV96, Wheel of Fortune, (38) ____________, etc. He was also one of the founders of VTV3. On October 5th, 2008, (39) ____________. Many viewers love him as he is very intelligent and humorous. (40) ____________. He can make people feel relaxed when watching his shows.", "highlight": "(38)", "evidence": ["He has hosted many television programmes such as"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["he received an award for being the most popular game show host of VTV", "We Are the Soldiers", "He studied in the Soviet Union when he was young", "He attracts a lot of audiences to his shows."], "correct": 0, "explanation": "On October 5th, 2008, he received an award.", "tag": "MISSING SENTENCES", "question": "Question 39. Choose the sentence or phrase that best fits blank (39).", "passage": "Lai Van Sam is one of the most famous MCs in Viet Nam. He was born on June 10th, 1957 in Phu Tho Province. (37) ____________. He has hosted many television programmes such as Who Wants To Be a Millionaire, SV96, Wheel of Fortune, (38) ____________, etc. He was also one of the founders of VTV3. On October 5th, 2008, (39) ____________. Many viewers love him as he is very intelligent and humorous. (40) ____________. He can make people feel relaxed when watching his shows.", "highlight": "(39)", "evidence": ["On October 5th, 2008,"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["he received an award for being the most popular game show host of VTV", "We Are the Soldiers", "He studied in the Soviet Union when he was young", "He attracts a lot of audiences to his shows."], "correct": 3, "explanation": "Viewers love him, so he attracts a lot of audiences to his shows.", "tag": "MISSING SENTENCES", "question": "Question 40. Choose the sentence or phrase that best fits blank (40).", "passage": "Lai Van Sam is one of the most famous MCs in Viet Nam. He was born on June 10th, 1957 in Phu Tho Province. (37) ____________. He has hosted many television programmes such as Who Wants To Be a Millionaire, SV96, Wheel of Fortune, (38) ____________, etc. He was also one of the founders of VTV3. On October 5th, 2008, (39) ____________. Many viewers love him as he is very intelligent and humorous. (40) ____________. He can make people feel relaxed when watching his shows.", "highlight": "(40)", "evidence": ["Many viewers love him as he is very intelligent and humorous."]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== EXAM ENGINE: free navigation, locked answers, one total timer (shared by all exam templates) ===== */
+const Exam = (() => {
+  const E = { S: {}, order: [], N: 0, TOTAL: 0 };
+  let tick = null, cb = {};
+  E.setup = (c) => { cb = c; E.order = LEVELS.flatMap(l => questionsOfLevel(l.id)); E.N = E.order.length; E.TOTAL = Math.round((META.totalMinutes || 45) * 60); };
+  E.answeredCount = () => Object.keys(E.S.ans).length;
+  E.q = (i) => E.order[i === undefined ? E.S.cur : i];
+  E.opts = (i) => { i = i === undefined ? E.S.cur : i; return E.S.optsBy[i] || (E.S.optsBy[i] = buildOptions(E.order[i])); };
+  E.render = () => { cb.render(E.S.cur, E.q(), E.opts(), E.S.ans[E.S.cur] || null); Draft.save(E.S); };
+  E.start = () => {
+    E.S = { cur: 0, score: 0, combo: 0, maxCombo: 0, right: 0, ans: {}, skipped: new Set(), optsBy: {}, elim: {}, x2idx: -1, p5050: 1, pTime: 1, p2x: 1, t: E.TOTAL, t0: Date.now() };
+    clearInterval(tick); const tt = document.getElementById('toast'); if (tt) tt.style.display = 'none';
+    tick = setInterval(() => { E.S.t--; if (E.S.t % 5 === 0) Draft.save(E.S); cb.tick(E.S.t, E.S.t <= Math.min(300, E.TOTAL * .1)); if (E.S.t <= 0) { clearInterval(tick); cb.timeUp && cb.timeUp(); E.finish(); } }, 1000);
+    Guard.begin(() => E.finish()); QTime.reset();
+    const had = Draft.load(E.S); if (had) E.toast('💾 Mở lại bài đang làm dở: đã làm ' + had + '/' + E.N + ' câu.');
+    cb.tick(E.S.t, false); cb.start && cb.start(); E.render(); QTime.show(E.S.cur);
+  };
+  E.stop = () => clearInterval(tick);
+  E.go = (i) => { if (i < 0 || i >= E.N) return; if (!E.S.ans[E.S.cur] && i !== E.S.cur) E.S.skipped.add(E.S.cur); E.S.cur = i; E.render(); toQuestion(); QTime.show(i); };
+  E.pick = (oi) => {
+    const S = E.S, i = S.cur; if (S.ans[i]) return;
+    const ok = !!E.opts()[oi].correct; let pts = 0;
+    if (ok) { pts = 100 + S.combo * 20; if (S.x2idx === i) pts *= 2; S.score += pts; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); S.right++; } else S.combo = 0;
+    S.ans[i] = { pick: oi, ok, pts }; S.skipped.delete(i); QTime.answered(i);
+    cb.answered && cb.answered(i, S.ans[i], E.q(i)); E.render();
+    if (E.answeredCount() === E.N) cb.allDone && cb.allDone();
+  };
+  E.nextOpen = () => { for (let k = 1; k <= E.N; k++) { const j = (E.S.cur + k) % E.N; if (!E.S.ans[j]) return j; } return -1; };
+  E.skipOrNext = () => { const j = E.nextOpen(); if (j < 0) return 'none'; if (j === E.S.cur) return 'self'; E.go(j); return 'ok'; };
+  E.use5050 = () => { const S = E.S; if (S.p5050 <= 0 || S.ans[S.cur]) return false; S.p5050--; const o = E.opts(), ci = o.findIndex(x => x.correct); S.elim[S.cur] = shuffle(o.map((_, i) => i).filter(i => i !== ci)).slice(0, 2); E.render(); return true; };
+  E.addTime = () => { const S = E.S; if (S.pTime <= 0) return false; S.pTime--; S.t += 120; cb.tick(S.t, false); Draft.save(S); return true; };
+  E.use2x = () => { const S = E.S; if (S.p2x <= 0 || S.ans[S.cur] || S.x2idx === S.cur) return false; S.p2x--; S.x2idx = S.cur; E.render(); return true; };
+  E.submit = () => {
+    const un = E.N - E.answeredCount();
+    if (un > 0) { askBox('Bạn còn ' + un + ' câu chưa làm. Nộp bài ngay?\nYou still have ' + un + ' unanswered question(s). Submit now?', () => E.finish()); return false; }
+    E.finish(); return true;
+  };
+  E.finish = () => {
+    clearInterval(tick); Draft.clear(); const S = E.S, missed = [];
+    E.order.forEach((q, i) => { const a = S.ans[i]; if (a && a.ok) return; const o = E.opts(i), ci = o.findIndex(x => x.correct); missed.push({ q: q.question + (q.passage && q.highlight ? ' ' + q.highlight : ''), yours: a ? o[a.pick].text : '(not answered)', correct: o[ci].text, note: q.explanation }); });
+    const wrong = Object.values(S.ans).filter(a => !a.ok).length;
+    const res = { right: S.right, wrong, un: E.N - E.answeredCount(), N: E.N, score: S.score, maxCombo: S.maxCombo, secs: Math.floor((Date.now() - S.t0) / 1000), missed, acc: Math.round(S.right / E.N * 100) };
+    res.wrongList = E.order.map((q, i) => (S.ans[i] && S.ans[i].ok) ? null : 'Q' + (i + 1)).filter(Boolean);
+    QTime.stop(); res.qt = QTime.list(E.N, S.ans); res.guard = Guard.end(); Report.send(res); cb.finish(res);
+  };
+  /* navigator: buttons .nv with states done / skip / cur (styled by each theme) */
+  E.navBuild = (el) => { el.innerHTML = E.order.map((q, i) => '<button class="nv" data-i="' + i + '" title="Question ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>').join(''); el.querySelectorAll('.nv').forEach(b => b.onclick = () => E.go(+b.dataset.i)); };
+  E.navRefresh = (el) => { [...el.children].forEach((b, i) => { b.className = 'nv' + (E.S.ans[i] ? ' done' : E.S.skipped.has(i) ? ' skip' : '') + (i === E.S.cur ? ' cur' : ''); }); groupTabs(el, E.order, E.S.ans, E.S.cur, E.go); showCurrent(el); };
+  E.rulesText = () => '📝 Test rules: ' + E.N + ' questions • ' + Math.round(E.TOTAL / 60) + ' minutes in total. Do the questions in ANY order – use the navigator or Skip ↷ and come back later. Once you choose an answer it is LOCKED; unanswered questions can still be answered until you submit or time runs out. 🔒 Switching to another tab/window or copying text is recorded and reported to your teacher.' + draftRule();
+  E.toast = (t) => { let e = document.getElementById('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; document.body.appendChild(e); } e.textContent = t; e.style.display = 'block'; clearTimeout(E.toast.h); E.toast.h = setTimeout(() => e.style.display = 'none', 2600); };
+  return E;
+})();
+
+
+/* ===== THEME: DJ BEAT MASTER – EXAM MODE ===== */
+const RANKS = [[90, '🏆 LEGENDARY MASTER DJ'], [75, '🔥 BEATMAKER PRO'], [50, '🎵 CLUB DJ'], [0, '🎧 TRAINEE DJ']];
+const P = {};
+function setBgm(on) { ['topVinyl', 'deckVinyl'].forEach(id => $(id).classList.toggle('playing', on)); $('eq').classList.toggle('on', on); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); }
+
+function hud() {
+  const S = Exam.S, q = Exam.q();
+  $('hPlayer').textContent = P.name ? P.name + (P.cls ? ' (' + P.cls + ')' : '') : 'Student';
+  $('hLevel').textContent = levelInfo(q.level).name.replace(/:.*$/, '');
+  $('hScore').textContent = S.score; $('hCombo').textContent = 'x' + S.combo + ' COMBO'; $('hAns').textContent = Exam.answeredCount() + ' / ' + Exam.N;
+  $('bar').style.width = (Exam.answeredCount() / Exam.N * 100) + '%';
+  const done = !!S.ans[S.cur];
+  $('c5050').textContent = S.p5050; $('cTime').textContent = S.pTime; $('c2x').textContent = S.p2x;
+  $('pw5050').disabled = S.p5050 <= 0 || done; $('pwTime').disabled = S.pTime <= 0; $('pw2x').disabled = S.p2x <= 0 || done || S.x2idx === S.cur;
+  Exam.navRefresh($('nav'));
+}
+
+function render(i, q, opts, ans) {
+  $('qcard').classList.toggle('boss', isBossLevel(q.level));
+  $('qTag').textContent = (isBossLevel(q.level) ? '⚡ BOSS • ' : '') + 'Q' + (i + 1) + ' • ' + (q.tag || 'QUESTION');
+  $('qIns').innerHTML = q.instruction || ''; $('qIns').style.display = q.instruction ? 'block' : 'none';
+  const n = $('qNotice'); if (q.notice) { n.innerHTML = '<div style="max-width:380px;width:100%">' + q.notice + '</div>'; n.style.display = 'flex'; } else n.style.display = 'none';
+  const p = $('qPassage'); if (q.passage) { p.innerHTML = passageHtml(q, 'pmk'); p.style.display = 'block'; const m = p.querySelector('mark.pmk, b.tgt-word'); if (m) setTimeout(() => m.scrollIntoView({ block: 'center' }), 60); } else p.style.display = 'none';
+  $('qText').innerHTML = q.question;
+  $('pads').innerHTML = opts.map((o, k) => '<button class="pad ' + 'abcd'[k] + '" data-i="' + k + '"><div class="key">' + LETTERS[k] + '</div><div class="plabel">' + o.text + '</div></button>').join('');
+  const pads = [...$('pads').children]; pads.forEach(b => b.onclick = () => Exam.pick(+b.dataset.i));
+  const fb = $('fb'), ci = opts.findIndex(o => o.correct);
+  if (ans) {
+    pads.forEach(b => b.classList.add('disabled'));
+    if (ans.ok) pads[ans.pick].classList.add('correct'); else { pads[ans.pick].classList.add('wrong'); pads[ci].classList.add('correct'); }
+    fb.className = 'fb show ' + (ans.ok ? 'ok' : 'no');
+    $('fbText').innerHTML = (ans.ok ? '🎉 PERFECT BEAT! +' + ans.pts + ' PTS' : '❌ SCRATCH ERROR! Correct: ' + opts[ci].text) + '<small>' + (q.explanation || '') + (q.evidence ? ' 📌 Evidence is highlighted in yellow in the passage.' : '') + ' 🔒 Locked.</small>';
+    showEvidence(q, $('qPassage'));
+  } else {
+    fb.className = 'fb';
+    (Exam.S.elim[i] || []).forEach(k => pads[k].classList.add('eliminated'));
+  }
+  $('btnPrev').disabled = i === 0; $('btnSkip').textContent = ans ? 'Next question ➜' : 'Skip ↷ (bỏ qua)';
+  hud();
+}
+
+Exam.setup({
+  render,
+  answered: (i, a) => { a.ok ? Sound.correct() : Sound.wrong(); },
+  tick: (t, low) => { $('hTime').textContent = fmtTime(Math.max(0, t)); $('timeBox').classList.toggle('low', low); },
+  allDone: () => { $('btnSubmit').classList.add('pulse'); Exam.toast('✅ All questions answered – press Submit (Nộp bài)!'); },
+  timeUp: () => Exam.toast("⏰ Time's up! Your test is submitted."),
+  finish: (r) => {
+    Sound.stopBgm(); setBgm(false); Sound.win(); show('screenSummary');
+    $('sScore').textContent = r.score; $('sOk').textContent = r.right + ' / ' + r.N; $('sUn').textContent = r.un; $('sAcc').textContent = r.acc + '%'; $('sCombo').textContent = r.maxCombo + 'x'; $('sTime').textContent = fmtTime(r.secs);
+    $('rank').textContent = rankFor(r.acc, RANKS);
+    $('sumTitle').textContent = (P.name ? P.name + (P.cls ? ' (' + P.cls + ')' : '') + "'s " : '') + 'Victory Mix';
+    renderReview($('reviewList'), r.missed, '🌟 PERFECT SESSION! You answered every question correctly!');
+  }
+});
+
+function begin() { Sound.init(); Sound.startBgm('beat'); setBgm(!Sound.muted); $('btnSubmit').classList.remove('pulse'); Exam.navBuild($('nav')); show('screenGame'); Exam.start(); }
+function goHome() { Exam.stop(); Sound.stopBgm(); setBgm(false); show('screenStart'); }
+function initStatic() {
+  $('gTitle').textContent = META.brand || 'DJ KNOWLEDGE'; $('gSub').textContent = META.subtitle || '';
+  $('sBadge').textContent = '🎧 ' + (META.badge || 'DJ KNOWLEDGE LAUNCHPAD'); coverTitle($('sTitle'), META.title || '');
+  $('sLead').textContent = META.lead || 'Hit the right sound pads to build your music track and become the Ultimate Knowledge DJ!';
+  $('lvlCards').innerHTML = LEVELS.map(l => '<div class="lvl"><h4>' + l.name + '</h4><p>' + (l.desc || '') + '</p></div>').join('');
+  $('rules').textContent = Exam.rulesText();
+  if (META.askStudentInfo === false) document.querySelectorAll('.fg').forEach(f => { f.style.display = 'none'; f.querySelector('input').required = false; });
+}
+$('form').onsubmit = (e) => e.preventDefault();
+$('btnStart').onclick = () => { P.name = $('stName').value.trim(); P.cls = $('stClass').value.trim(); begin(); };
+$('btnReplay').onclick = begin; $('btnHome').onclick = $('btnHome2').onclick = goHome;
+$('btnPrev').onclick = () => Exam.go(Exam.S.cur - 1);
+$('btnSkip').onclick = () => { const r = Exam.skipOrNext(); if (r === 'none') Exam.toast('You answered every question – press Submit (Nộp bài).'); else if (r === 'self') Exam.toast('This is your only unanswered question.'); };
+$('btnSubmit').onclick = () => Exam.submit();
+$('pw5050').onclick = () => { if (Exam.use5050()) Sound.tone(850, 'sine', .1, .15); };
+$('pwTime').onclick = () => { if (Exam.addTime()) { Sound.tone(950, 'triangle', .15, .15); Exam.toast('⏳ +2 minutes'); hud(); } };
+$('pw2x').onclick = () => { if (Exam.use2x()) Exam.toast('⚡ 2X points for this question'); };
+$('btnAudio').onclick = () => { const m = Sound.toggle('beat'); $('aIcon').textContent = m ? '🔇' : '🔊'; $('aText').textContent = m ? 'SOUND: OFF' : 'SOUND: ON'; setBgm(!m && !!Sound.timer); };
+window.addEventListener('keydown', (e) => {
+  if (!$('screenGame').classList.contains('active') || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), i = ['1', '2', '3', '4'].includes(k) ? +k - 1 : ['a', 'b', 'c', 'd'].indexOf(k);
+  if (i > -1 && Exam.opts()[i]) Exam.pick(i); else if (e.key === 'ArrowLeft') Exam.go(Exam.S.cur - 1); else if (e.key === 'ArrowRight') Exam.go(Exam.S.cur + 1);
+});
+initStatic();
+</script>
+</body>
+</html>

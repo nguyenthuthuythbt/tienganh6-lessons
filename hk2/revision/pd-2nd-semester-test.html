@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PD - 2nd Semester Test – Grade 6</title>
+  <style>
+    :root {
+      --bg-studio: #0b0f19;
+      --bg-panel: #131a2b;
+      --bg-card: #1a233a;
+      --bg-elevated: #222e4a;
+      --border-subtle: rgba(148, 163, 184, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-amber: #f59e0b;
+      --accent-amber-glow: rgba(245, 158, 11, 0.35);
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-violet: #a78bfa;
+      --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Option Cards (2x2 Grid: Row 1 A & B, Row 2 C & D) */
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .options-list.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 640px) {
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.16s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-elevated);
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+    }
+
+    .option-card.review-correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    .option-card.review-wrong {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #f43f5e;
+      color: #fff1f2;
+    }
+
+    .option-letter {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 2px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent-amber);
+    }
+
+    .option-card.review-correct .option-letter {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+    }
+
+    .option-card.review-wrong .option-letter {
+      background: #f43f5e;
+      color: #ffffff;
+      border-color: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-studio);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.12), transparent 40%);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      overflow-x: clip;
+      line-height: 1.5;
+    }
+
+    /* Custom Thick High-Contrast Scrollbar for Reading & Panels */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 8px;
+      border: 2px solid #0f172a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY STANDARDS (EXTRA LARGE STUDIO SCALE)
+       ========================================================================== */
+    .passage-text {
+      font-size: clamp(22px, 2vw, 28px);
+      line-height: 1.85;
+      color: #f1f5f9;
+      letter-spacing: 0.01em;
+    }
+
+    .question-text {
+      font-size: clamp(26px, 2.5vw, 35px);
+      font-weight: 800;
+      line-height: 1.5;
+      color: #ffffff;
+    }
+
+    .instruction-text {
+      font-size: clamp(19px, 1.6vw, 24px);
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .option-text {
+      font-size: clamp(24px, 2.2vw, 31px);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .options-list.single-col .option-text {
+      font-size: clamp(22px, 1.9vw, 27px);
+      line-height: 1.4;
+    }
+
+    .options-list.single-col .option-card {
+      min-height: 70px;
+      padding: 13px 18px;
+    }
+
+    .options-list.single-col .option-letter {
+      width: 46px;
+      height: 46px;
+      font-size: 22px;
+    }
+
+    /* Pronunciation / Stress Underline Styling */
+    u.phonetic-u {
+      text-decoration: none;
+      border-bottom: 4px solid var(--accent-amber);
+      color: #fde047;
+      font-weight: 800;
+      padding-bottom: 1px;
+      margin: 0 1px;
+    }
+
+    /* Target Keyword Highlight in Question & Passage */
+    .target-kw {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde047;
+      border-bottom: 3px solid #f59e0b;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* Evidence Highlight in Review Mode */
+    .evidence-mark {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(56, 189, 248, 0.35));
+      color: #6ee7b7;
+      border: 2px solid #10b981;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+      animation: pulseEvidence 1.6s infinite alternate;
+    }
+
+    @keyframes pulseEvidence {
+      from { box-shadow: 0 0 8px rgba(16, 185, 129, 0.35); }
+      to { box-shadow: 0 0 20px rgba(16, 185, 129, 0.8); }
+    }
+
+    /* ==========================================================================
+       3. LAYOUT SHELL & STUDIO HEADER
+       ========================================================================== */
+    .app-container {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 14px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 14px 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0b0f19;
+      font-weight: 900;
+      font-size: 20px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 14px var(--accent-amber-glow);
+    }
+
+    .brand-title {
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS (MIN TOUCH TARGET 48x48px)
+       ========================================================================== */
+    .btn {
+      min-height: 50px;
+      min-width: 50px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #0b0f19;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0b0f19;
+      box-shadow: 0 6px 20px var(--accent-amber-glow);
+    }
+    .btn-amber:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-elevated);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    /* ==========================================================================
+       5. START SCREEN (EGG INCUBATOR STAGE)
+       ========================================================================== */
+    .start-stage {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .egg-hero-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .egg-glow-ring {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.4), transparent 70%);
+      animation: breatheGlow 2.6s infinite ease-in-out;
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .egg-float {
+      animation: eggWobble 3s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-4deg) translateY(-4px); }
+      75% { transform: rotate(4deg) translateY(-4px); }
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 1180px;
+    }
+
+    .stage-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stage-card:hover {
+      border-color: var(--accent-amber);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       6. COMPACT TOP NAVIGATOR (1-ROW SCROLLABLE 1..40 PILLS + STAGE TABS)
+       ========================================================================== */
+    .nav-dock {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .stage-tab {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stage-tab.active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .q-grid {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .q-pill {
+      min-width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .q-pill.answered {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .q-pill.unanswered-warn {
+      border-color: #f43f5e;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+      animation: warnBlink 1.2s infinite alternate;
+    }
+
+    @keyframes warnBlink {
+      from { background: rgba(244, 63, 94, 0.15); }
+      to { background: rgba(244, 63, 94, 0.35); }
+    }
+
+    .q-pill.current {
+      border-color: #fbbf24;
+      background: rgba(245, 158, 11, 0.32);
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    }
+
+    .q-pill.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 14px;
+      color: #fbbf24;
+      text-shadow: 0 0 4px #000;
+    }
+
+    /* Review mode pill colors */
+    .q-pill.rev-correct {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .q-pill.rev-wrong {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: #f43f5e;
+      color: #fda4af;
+    }
+
+    /* ==========================================================================
+       7. SPLIT-SCREEN WORKSPACE (LEFT: LIVE EGG HATCHING | RIGHT: QUESTION)
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.85fr) minmax(380px, 1.2fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #left-stage-panel {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      z-index: 20;
+      transition: transform 0.2s ease;
+    }
+
+    @media (max-width: 768px) {
+      #left-stage-panel {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 8px;
+        padding: 12px;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Live Egg Incubator Stage inside Left Split Pane */
+    .live-egg-stage {
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.22), rgba(14, 20, 36, 0.95) 75%);
+      border: 2px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      transition: all 0.35s ease;
+    }
+
+    .live-egg-stage.compact-mode {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #0f172a;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    @keyframes eggCrackShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.06); }
+      40% { transform: rotate(7deg) scale(1.08); }
+      60% { transform: rotate(-5deg) scale(1.05); }
+      80% { transform: rotate(5deg) scale(1.03); }
+    }
+
+    .egg-shake-once {
+      animation: eggCrackShake 0.55s ease;
+    }
+
+    .passage-scroll-box {
+      max-height: 440px;
+      overflow-y: scroll;
+      padding-right: 12px;
+      flex: 1;
+    }
+
+    .passage-scroll-box.expanded {
+      max-height: none;
+    }
+
+    /* Synchronized Blank Badge (1-to-1 Color & Style Match) */
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 14px;
+      margin: 0 4px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.95em;
+      vertical-align: baseline;
+      transition: all 0.2s ease;
+    }
+
+    .blank-active {
+      background: rgba(245, 158, 11, 0.28);
+      border: 3px solid #fbbf24;
+      color: #fde047;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .blank-filled {
+      background: rgba(56, 189, 248, 0.24);
+      border: 2px solid #38bdf8;
+      color: #7dd3fc;
+    }
+
+    .blank-neutral {
+      background: rgba(148, 163, 184, 0.14);
+      border: 2px dashed #64748b;
+      color: #cbd5e1;
+    }
+
+    /* Writing Clue Highlight */
+    .writing-clue {
+      color: #fde047;
+      background: rgba(245, 158, 11, 0.2);
+      border-bottom: 3px solid #f59e0b;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* Explanation Box in Review Mode */
+    .review-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       8. CUSTOM MODAL DIALOG (NO alert() OR confirm())
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-amber);
+      border-radius: 24px;
+      max-width: 580px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile Jump Button */
+    .mobile-jump-btn {
+      display: none;
+    }
+    @media (max-width: 1024px) {
+      .mobile-jump-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- STUDIO HEADER -->
+    <header class="studio-header">
+      <div class="brand-block">
+        <span class="brand-badge feed-name"></span>
+        <div>
+          <h1 class="brand-title">KNOWLEDGE EGG INCUBATOR • GRADE <span class="feed-grade"></span></h1>
+          <p style="color: var(--text-muted); font-size: 15px; font-weight: 600;">
+            <span class="feed-name"></span> • English Practice Studio (<span class="feed-n"></span> Questions)
+          </p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="btn-sfx" class="btn btn-ghost" type="button" title="Toggle Sound Effects">
+          🔊 SFX: ON
+        </button>
+        <button id="btn-home" class="btn btn-ghost hidden" type="button">
+          🏠 HOME
+        </button>
+        <button id="btn-restart" class="btn btn-ghost hidden" type="button">
+          🔄 RESTART
+        </button>
+        <button id="btn-submit-top" class="btn btn-emerald hidden" type="button">
+          ✅ SUBMIT TEST
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SCREEN 1: START SCREEN (EGG INCUBATOR HUB)
+         ====================================================================== -->
+    <section id="screen-start" class="start-stage">
+      <div class="egg-hero-wrap">
+        <div class="egg-glow-ring"></div>
+        <!-- Custom SVG Golden Knowledge Egg -->
+        <svg class="egg-float" width="170" height="190" viewBox="0 0 170 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="eggGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="45%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="85" cy="176" rx="52" ry="10" fill="rgba(0,0,0,0.45)"/>
+          <path d="M85 12C45 12 22 68 22 114C22 152 49 174 85 174C121 174 148 152 148 114C148 68 125 12 85 12Z" fill="url(#eggGrad)" stroke="#FDE047" stroke-width="4"/>
+          <path d="M56 76L72 90L85 78L98 92L114 78" stroke="#78350F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+          <circle cx="62" cy="52" r="9" fill="#FFFBEB" opacity="0.6"/>
+          <circle cx="112" cy="128" r="12" fill="#FDE68A" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <div style="max-width: 820px;">
+        <h2 style="font-size: clamp(28px, 3vw, 40px); font-weight: 900; color: #fff; margin-bottom: 10px;">
+          HATCH YOUR KNOWLEDGE DRAGON!
+        </h2>
+        <p style="font-size: 20px; color: var(--text-secondary); line-height: 1.6;">
+          Complete all <strong><span class="feed-n"></span> questions</strong> across <span class="feed-k"></span> skill stages to warm the Knowledge Egg to <strong>100%</strong>. Choose any stage or question freely, review flagged items anytime, and unlock full highlighted evidence after submission!
+        </p>
+      </div>
+
+      <!-- Stage Preview Grid -->
+      <div class="stage-grid" id="stagePreview"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 6px;">
+        <button id="btn-start" class="btn btn-amber" type="button" style="font-size: 24px; padding: 16px 38px; min-height: 64px;">
+          🥚 START INCUBATING (40 QUESTIONS)
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: EXAM PRACTICE STUDIO & REVIEW WORKSPACE (COMPACT SPLIT VIEW)
+         ====================================================================== -->
+    <main id="screen-exam" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <!-- Result Summary Banner (Visible only in Review Mode after Submit) -->
+      <section id="result-banner" class="hidden panel-box" style="border-color: var(--accent-emerald); background: linear-gradient(135deg, #131a2b, #0f2922); padding: 16px 22px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div id="hatched-pet-svg" style="font-size: 56px;">🐲</div>
+            <div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--accent-emerald); letter-spacing: 0.05em;">
+                INCUBATION COMPLETE • OFFICIAL SCORE REPORT
+              </div>
+              <h2 id="score-headline" style="font-size: clamp(24px, 2.3vw, 34px); font-weight: 900; color: #fff;">
+                Score: 0 / 40 (0.0 / 10)
+              </h2>
+              <p id="score-feedback" style="font-size: 17px; color: var(--text-secondary); margin-top: 2px;">
+                Click any question to inspect the highlighted evidence in the passage!
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button id="btn-filter-all" class="btn btn-primary" type="button">ALL (<span class="feed-n"></span>)</button>
+            <button id="btn-filter-wrong" class="btn btn-danger" type="button">WRONG ONLY (0)</button>
+            <button id="btn-retry-bottom" class="btn btn-amber" type="button">🔄 PLAY AGAIN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Stage Tabs & 1-Row Question Palette -->
+      <nav class="nav-dock" aria-label="Question Navigator">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div class="stage-tabs" id="stage-tabs" style="flex: 1;"></div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--accent-amber); white-space: nowrap;">
+            <span id="answered-count-text">0/40</span> • <span id="unanswered-count-text" style="color: #fda4af;">40 left</span>
+          </div>
+        </div>
+        <div class="q-grid" id="q-grid"></div>
+      </nav>
+
+      <!-- Main Split Workspace: Left Live Egg Hatching (+ Passage if Reading) | Right Active Question -->
+      <section id="workspace-grid" class="workspace-grid">
+        <!-- LEFT PANEL: LIVE EGG STAGE + PASSAGE (for Q29-Q40) -->
+        <article id="left-stage-panel" class="panel-box">
+          <!-- Live Egg Visual Stage (Always Visible so students watch the egg crack & hatch!) -->
+          <div id="live-egg-stage" class="live-egg-stage">
+            <div id="egg-svg-container" style="display:flex; align-items:center; justify-content:center;"></div>
+            <div style="flex: 1; min-width: 180px;">
+              <div id="egg-stage-label" style="font-size: 21px; font-weight: 900; color: var(--accent-amber);">
+                STAGE 0: DORMANT EGG (0%)
+              </div>
+              <div id="egg-sub-label" style="font-size: 16px; color: var(--text-secondary); margin-top: 4px;">
+                Answer questions to warm the egg, crack the shell, and hatch your Knowledge Dragon!
+              </div>
+              <div class="progress-track" style="margin-top: 10px;">
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reading Passage Wrapper (Shown in Left Panel for Q29-Q40) -->
+          <div id="passage-wrapper" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <div>
+                <span id="passage-badge" style="background: rgba(245, 158, 11, 0.2); color: #fde047; padding: 3px 10px; border-radius: 8px; font-weight: 800; font-size: 14px;">
+                  READING PASSAGE
+                </span>
+                <h3 id="passage-title" style="font-size: 21px; font-weight: 900; margin-top: 4px; color: #fff;">
+                  Passage Title
+                </h3>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button id="btn-expand-passage" class="btn btn-ghost" type="button" style="min-height: 40px; font-size: 14px; padding: 4px 12px;">
+                  ↕ Expand
+                </button>
+                <a href="#question-panel" class="btn btn-primary mobile-jump-btn" style="min-height: 40px; font-size: 14px; padding: 4px 12px; text-decoration: none;">
+                  Question ↓
+                </a>
+              </div>
+            </div>
+
+            <div id="passage-content" class="passage-scroll-box passage-text"></div>
+          </div>
+        </article>
+
+        <!-- RIGHT PANEL: TOP PASSAGE (for Q13-Q24) + ACTIVE QUESTION & 4 OPTIONS BELOW -->
+        <article id="question-panel" class="panel-box" style="justify-content: space-between;">
+          <div>
+            <!-- Top Passage Wrapper inside Right Column for Q13-Q24 -->
+            <div id="right-passage-wrapper" class="hidden" style="display: flex; flex-direction: column; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 2px solid var(--border-subtle);">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                <div>
+                  <span id="right-passage-badge" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 3px 10px; border-radius: 8px; font-weight: 800; font-size: 14px;">
+                    PASSAGE
+                  </span>
+                  <h3 id="right-passage-title" style="font-size: 20px; font-weight: 900; margin-top: 4px; color: #fff;">
+                    Passage Title
+                  </h3>
+                </div>
+                <button id="btn-expand-right-passage" class="btn btn-ghost" type="button" style="min-height: 38px; font-size: 14px; padding: 4px 12px;">
+                  ↕ Expand
+                </button>
+              </div>
+              <div id="right-passage-content" class="passage-scroll-box passage-text" style="max-height: 260px;"></div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="q-number-badge" style="background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0b0f19; font-size: 23px; font-weight: 900; padding: 6px 16px; border-radius: 12px;">
+                  Question 1
+                </span>
+                <span id="q-stage-tag" style="color: var(--text-muted); font-size: 17px; font-weight: 700;">
+                  Stage 1 • Phonetics
+                </span>
+              </div>
+
+              <button id="btn-flag" class="btn btn-ghost" type="button" style="min-height: 44px; font-size: 16px; padding: 6px 14px;">
+                ☆ Flag
+              </button>
+            </div>
+
+            <!-- Section Instruction -->
+            <p id="q-instruction" class="instruction-text" style="margin-bottom: 12px;"></p>
+
+            <!-- Question Prompt -->
+            <div id="q-prompt" class="question-text"></div>
+
+            <!-- 4 Options (A, B, C, D) -->
+            <div id="options-list" class="options-list"></div>
+
+            <!-- Review Evidence & Explanation Box (Hidden during exam, shown after Submit) -->
+            <div id="review-box" class="review-box hidden"></div>
+          </div>
+
+          <!-- Bottom Navigation Bar -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+            <button id="btn-prev" class="btn btn-ghost" type="button" style="min-width: 140px;">
+              ⬅ PREV
+            </button>
+
+            <button id="btn-next" class="btn btn-primary" type="button" style="min-width: 140px;">
+              NEXT ➡
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- CUSTOM MODAL DIALOG (NO NATIVE alert/confirm) -->
+  <div id="custom-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title" style="font-size: 26px; font-weight: 900; color: var(--accent-amber);">
+        Confirm Submission
+      </h3>
+      <div id="modal-body" style="font-size: 19px; color: var(--text-secondary); line-height: 1.6;"></div>
+      <div id="modal-actions" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 8px;"></div>
+    </div>
+  </div>
+
+  <script id="game-data" type="application/json">{"meta": {"title": "PD - 2nd Semester Test – Grade 6", "school": "PD", "schoolCode": "PD", "grade": 6, "gradeLabel": "Grade 6", "term": "CKII", "totalMinutes": 60, "askStudentInfo": false, "lead": "PD - 2nd Semester Test – 40 questions in 60 minutes. Do the questions in any order, skip and come back!", "levels": [{"id": 1, "name": "Level 1: Sounds, Words & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notices, Texts & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Meaning, Cues & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "pageTitle": "PD - 2nd Semester Test – Grade 6", "subtitle": "PD - 2nd Semester Test • Grade 6", "badge": "PD - 2ND SEMESTER TEST • GRADE 6", "reportName": "PD - 2nd Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["h<u>ou<\/u>se", "c<u>o<\/u>ld", "kn<u>ow<\/u>", "wind<u>ow<\/u>"], "correct": 0, "explanation": "'ou' in house is /aʊ/; 'o'/'ow' in cold, know, window is /əʊ/.", "tag": "PRONUNCIATION", "question": "Question 1."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["<u>th<\/u>eatre", "a<u>th<\/u>lete", "<u>th<\/u>ink", "clo<u>th<\/u>es"], "correct": 3, "explanation": "'th' in clothes is /ð/; in theatre, athlete, think it is /θ/.", "tag": "PRONUNCIATION", "question": "Question 2."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["robot", "amaze", "future", "palace"], "correct": 1, "explanation": "amaze is stressed on syllable 2; robot, future, palace on syllable 1.", "tag": "WORD STRESS", "question": "Question 3."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["energy", "computer", "agreement", "recycle"], "correct": 0, "explanation": "energy is stressed on syllable 1; computer, agreement, recycle on syllable 2.", "tag": "WORD STRESS", "question": "Question 4."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["repeat", "recycle", "rewrite", "remake"], "correct": 1, "explanation": "Recycle waste paper to save trees.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 5. If we ______ waste paper, we will save a lot of trees."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["will use", "uses", "used", "is using"], "correct": 0, "explanation": "\"in the future\" → will use.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 6. Our house ___________ solar energy and wind power in the future."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["might be cook", "mightn’t to cook", "mightn’t cook", "might to cook"], "correct": 2, "explanation": "might not (mightn't) + base verb: mightn't cook.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 7. I think robots ______ meals better than humans do."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["a", "the", "an", "zero article"], "correct": 1, "explanation": "the Moon (only one).", "tag": "VOCABULARY & GRAMMAR", "question": "Question 8. In the future, we will live on ________ Moon."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["protects", "protected", "protect", "protecting"], "correct": 2, "explanation": "First conditional, plural \"we\": If we protect.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 9. If we ________ our forests, we will help our earth."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["larger", "large", "more large", "largest"], "correct": 3, "explanation": "Superlative: the largest freshwater lake in the world.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 10. Lake Baikal is the _______________ freshwater lake in the world."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["I agree with you.", "Well done!", "Nice to meet you, too.", "That’s a good idea!"], "correct": 0, "explanation": "Reply to an opinion: I agree with you.", "tag": "COMMUNICATION", "question": "Question 11. Min is talking to Linda about living in the countryside.<br>Min: “I think living in the country is better than in the city. \" – Linda: \"_______ \""}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["pick", "do", "wash", "reduce"], "correct": 0, "explanation": "Robots can pick fruit.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 12. Robots can ______ fruit and water plants, but they can’t understand our feelings."}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "options": ["go", "become", "make", "work"], "correct": 2, "explanation": "make your life easier.", "tag": "CLOZE", "question": "Question 13. Choose the best option for blank (13).", "passage": "SMART ROBOTS FOR YOUR HOME!\nDo you want to (13) ________ your life easier? A smart robot can help you clean your house, cook food, and even talk (14) ________ you! Many people now use robots to save their time and do other (15) ________ things. These robots are not only helpful ‘friends’ but also cheap (16) _______. In the future, robots will be in every home.", "highlight": "(13)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "options": ["to", "in", "at", "from"], "correct": 0, "explanation": "talk to someone.", "tag": "CLOZE", "question": "Question 14. Choose the best option for blank (14).", "passage": "SMART ROBOTS FOR YOUR HOME!\nDo you want to (13) ________ your life easier? A smart robot can help you clean your house, cook food, and even talk (14) ________ you! Many people now use robots to save their time and do other (15) ________ things. These robots are not only helpful ‘friends’ but also cheap (16) _______. In the future, robots will be in every home.", "highlight": "(14)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "options": ["reusable", "educational", "boring", "important"], "correct": 3, "explanation": "Save time to do other important things.", "tag": "CLOZE", "question": "Question 15. Choose the best option for blank (15).", "passage": "SMART ROBOTS FOR YOUR HOME!\nDo you want to (13) ________ your life easier? A smart robot can help you clean your house, cook food, and even talk (14) ________ you! Many people now use robots to save their time and do other (15) ________ things. These robots are not only helpful ‘friends’ but also cheap (16) _______. In the future, robots will be in every home.", "highlight": "(15)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "options": ["animals", "machines", "bottles", "scientists"], "correct": 1, "explanation": "Robots are cheap machines.", "tag": "CLOZE", "question": "Question 16. Choose the best option for blank (16).", "passage": "SMART ROBOTS FOR YOUR HOME!\nDo you want to (13) ________ your life easier? A smart robot can help you clean your house, cook food, and even talk (14) ________ you! Many people now use robots to save their time and do other (15) ________ things. These robots are not only helpful ‘friends’ but also cheap (16) _______. In the future, robots will be in every home.", "highlight": "(16)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["b-a-c", "a-c-b", "c-b-a", "c-a-b"], "correct": 0, "explanation": "First (b) → Second (a) → Furthermore (c).", "tag": "TEXT ORDER", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br>Living in a smart home will be very convenient.<br>[ ___ ]<br>a. Second, the security system will monitor the house.<br>b. First, the robot vacuum will clean the floors.<br>c. Furthermore, the smart kitchen will prepare meals based on our likes.", "passage": "Living in a smart home will be very convenient. ______\na. Second, the security system will monitor the house.\nb. First, the robot vacuum will clean the floors.\nc. Furthermore, the smart kitchen will prepare meals based on our likes.", "evidence": ["First, the robot vacuum will clean the floors.", "Second, the security system will monitor the house.", "Furthermore, the smart kitchen will prepare meals based on our likes."]}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["I can’t wait to live in a smart home.", "Smart houses are too expensive.", "I prefer living in a traditional house", "Smart homes are too special for us to live in."], "correct": 0, "explanation": "The text says a smart home is convenient, so the writer can't wait to live in one.", "tag": "TEXT ENDING", "question": "Question 18. Choose the sentence that can end the text (in Question 17) most appropriately.", "passage": "Living in a smart home will be very convenient. ______\na. Second, the security system will monitor the house.\nb. First, the robot vacuum will clean the floors.\nc. Furthermore, the smart kitchen will prepare meals based on our likes.", "evidence": ["Furthermore, the smart kitchen will prepare meals based on our likes."]}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 19 to 24.", "options": ["reduced", "recycled", "repaired", "renewed"], "correct": 1, "explanation": "Glass can be recycled over and over again.", "tag": "CLOZE", "question": "Question 19. Choose the best option for blank (19).", "passage": "Glass is a wonderful substance. It can be (19) _______over and over again. The good thing about glass recycling is that the glass retains its quality. Imagine how many bottles of soda, juice, (20)_______ glass jars are used daily. If we simply put them (21)_______, the environment will suffer greatly. There are many benefits of glass recycling. The first thing is that recycling of glass reduces industrial pollution. (22) ______ industrial pollution (23) ______ not only the environment but also the entire ecosystem. Another benefit is the recycling of glass conserves natural resources. Recycling glass saves on more materials to make new glass; therefore, they save existing (24) _______.", "highlight": "(19)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 19 to 24.", "options": ["and", "so", "but", "because"], "correct": 0, "explanation": "A list: soda, juice and glass jars.", "tag": "CLOZE", "question": "Question 20. Choose the best option for blank (20).", "passage": "Glass is a wonderful substance. It can be (19) _______over and over again. The good thing about glass recycling is that the glass retains its quality. Imagine how many bottles of soda, juice, (20)_______ glass jars are used daily. If we simply put them (21)_______, the environment will suffer greatly. There are many benefits of glass recycling. The first thing is that recycling of glass reduces industrial pollution. (22) ______ industrial pollution (23) ______ not only the environment but also the entire ecosystem. Another benefit is the recycling of glass conserves natural resources. Recycling glass saves on more materials to make new glass; therefore, they save existing (24) _______.", "highlight": "(20)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 19 to 24.", "options": ["in bins", "from the bins", "away bins", "at the bins"], "correct": 0, "explanation": "put them in bins (throw them away).", "tag": "CLOZE", "question": "Question 21. Choose the best option for blank (21).", "passage": "Glass is a wonderful substance. It can be (19) _______over and over again. The good thing about glass recycling is that the glass retains its quality. Imagine how many bottles of soda, juice, (20)_______ glass jars are used daily. If we simply put them (21)_______, the environment will suffer greatly. There are many benefits of glass recycling. The first thing is that recycling of glass reduces industrial pollution. (22) ______ industrial pollution (23) ______ not only the environment but also the entire ecosystem. Another benefit is the recycling of glass conserves natural resources. Recycling glass saves on more materials to make new glass; therefore, they save existing (24) _______.", "highlight": "(21)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 19 to 24.", "options": ["Reducing", "Reduce", "Reduction", "Reduceable"], "correct": 0, "explanation": "Gerund as subject: Reducing industrial pollution.", "tag": "CLOZE", "question": "Question 22. Choose the best option for blank (22).", "passage": "Glass is a wonderful substance. It can be (19) _______over and over again. The good thing about glass recycling is that the glass retains its quality. Imagine how many bottles of soda, juice, (20)_______ glass jars are used daily. If we simply put them (21)_______, the environment will suffer greatly. There are many benefits of glass recycling. The first thing is that recycling of glass reduces industrial pollution. (22) ______ industrial pollution (23) ______ not only the environment but also the entire ecosystem. Another benefit is the recycling of glass conserves natural resources. Recycling glass saves on more materials to make new glass; therefore, they save existing (24) _______.", "highlight": "(22)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 19 to 24.", "options": ["works benefits to", "gives benefits with", "does wonders for", "makes wonders with"], "correct": 2, "explanation": "do wonders for = be very good for.", "tag": "CLOZE", "question": "Question 23. Choose the best option for blank (23).", "passage": "Glass is a wonderful substance. It can be (19) _______over and over again. The good thing about glass recycling is that the glass retains its quality. Imagine how many bottles of soda, juice, (20)_______ glass jars are used daily. If we simply put them (21)_______, the environment will suffer greatly. There are many benefits of glass recycling. The first thing is that recycling of glass reduces industrial pollution. (22) ______ industrial pollution (23) ______ not only the environment but also the entire ecosystem. Another benefit is the recycling of glass conserves natural resources. Recycling glass saves on more materials to make new glass; therefore, they save existing (24) _______.", "highlight": "(23)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 19 to 24.", "options": ["natural charities", "natural resources", "future machines", "future humans"], "correct": 1, "explanation": "save natural resources.", "tag": "CLOZE", "question": "Question 24. Choose the best option for blank (24).", "passage": "Glass is a wonderful substance. It can be (19) _______over and over again. The good thing about glass recycling is that the glass retains its quality. Imagine how many bottles of soda, juice, (20)_______ glass jars are used daily. If we simply put them (21)_______, the environment will suffer greatly. There are many benefits of glass recycling. The first thing is that recycling of glass reduces industrial pollution. (22) ______ industrial pollution (23) ______ not only the environment but also the entire ecosystem. Another benefit is the recycling of glass conserves natural resources. Recycling glass saves on more materials to make new glass; therefore, they save existing (24) _______.", "highlight": "(24)"}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["Mary is the tallest in my group.", "Mary is the taller in my group.", "Mary is as tall as no one in my group.", "Mary is the person who is taller."], "correct": 0, "explanation": "No one is taller than Mary → Mary is the tallest.", "tag": "CLOSEST MEANING", "question": "Question 25. No one in my group is taller than Mary."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["Perhaps we won't see them at the weekend.", "We mustn’t see them at the weekend.", "We aren’t seeing them at the weekend.", "We didn’t be able to see them at the weekend."], "correct": 0, "explanation": "mightn't = perhaps … won't.", "tag": "CLOSEST MEANING", "question": "Question 26. We mightn't see them at the weekend."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence is made from the suggested words.", "options": ["My mother makes a big meal tonight.", "My mother will make a big meal tonight.", "My mother is make a big meal tonight.", "My mother made a big meal tonight."], "correct": 1, "explanation": "Future plan with cue \"make\": will make.", "tag": "SENTENCE BUILDING", "question": "Question 27. My mother/ make/ big meal/tonight."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence is made from the suggested words.", "options": ["If we use buses, we reduce pollution.", "If we use buses, we will reduce pollution.", "If we use buses, reducing pollution.", "If we will use buses, we will reduce pollution."], "correct": 1, "explanation": "First conditional: If + present, will + verb.", "tag": "SENTENCE BUILDING", "question": "Question 28. If/ we/ use/ buses/, we/ reduce/ pollution."}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["You can go straight ahead.", "You can go around.", "You must not turn left.", "You must not turn right."], "correct": 2, "explanation": "No left turn: you must not turn left.", "tag": "SIGNS & NOTICES", "question": "Question 29. What does the sign say?", "notice": "<img src='data:image/jpeg;base64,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' style='max-width:100%;max-height:300px;display:block;margin:0 auto;border-radius:8px;background:#fff'>"}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["Put books back in the correct place.", "Bring books back at the correct time.", "Leave the books on the floor after using them.", "Give books to any shelf, as it does not matter where."], "correct": 0, "explanation": "Return books to the correct shelf.", "tag": "SIGNS & NOTICES", "question": "Question 30. What does the notice say?", "notice": "<img src='data:image/jpeg;base64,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' style='max-width:100%;max-height:300px;display:block;margin:0 auto;border-radius:8px;background:#fff'>"}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["Plastic bags are very beneficial.", "3Rs (Reduce, Reuse, Recycle) are important.", "We should make new products.", "There are different kinds of pollution."], "correct": 1, "explanation": "The passage explains the 3 Rs and why they are important.", "tag": "READING", "passage": "We know that we will pollute the environment if we do not use materials wisely. People have founded many programmes to save materials and protect the environment. 3 Rs is one of them. 3 Rs stands for Reduce, Reuse, and Recycle. Reducing means we reduce the amount of waste we produce. This is the best way to help the environment. If we do not reduce waste, we will pollute our environment more seriously. Reusing is using the items again. For example, plastic bags can be reused if they are still new. We should not throw away reusable things but store and use them for other purposes. Recycling is changing the waste materials into new products. For example, we recycle waste paper to make carton boxes. We should recycle as many things as possible. If we reduce, reuse and recycle our resources, we will save energy and money. Moreover, we will help to prevent pollution and global climate change.", "question": "Question 31. What is the main idea of the passage?", "evidence": ["3 Rs stands for Reduce, Reuse, and Recycle.", "If we reduce, reuse and recycle our resources, we will save energy and money."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["pollute the environment.", "save more energy.", "have more reusable things.", "stop using plastic bags."], "correct": 0, "explanation": "\"If we do not reduce waste, we will pollute our environment more seriously.\"", "tag": "READING", "passage": "We know that we will pollute the environment if we do not use materials wisely. People have founded many programmes to save materials and protect the environment. 3 Rs is one of them. 3 Rs stands for Reduce, Reuse, and Recycle. Reducing means we reduce the amount of waste we produce. This is the best way to help the environment. If we do not reduce waste, we will pollute our environment more seriously. Reusing is using the items again. For example, plastic bags can be reused if they are still new. We should not throw away reusable things but store and use them for other purposes. Recycling is changing the waste materials into new products. For example, we recycle waste paper to make carton boxes. We should recycle as many things as possible. If we reduce, reuse and recycle our resources, we will save energy and money. Moreover, we will help to prevent pollution and global climate change.", "question": "Question 32. If we do not reduce waste, we will _________.", "evidence": ["If we do not reduce waste, we will pollute our environment more seriously."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["created", "closed", "destroyed", "wasted"], "correct": 0, "explanation": "founded = created.", "tag": "READING", "passage": "We know that we will pollute the environment if we do not use materials wisely. People have founded many programmes to save materials and protect the environment. 3 Rs is one of them. 3 Rs stands for Reduce, Reuse, and Recycle. Reducing means we reduce the amount of waste we produce. This is the best way to help the environment. If we do not reduce waste, we will pollute our environment more seriously. Reusing is using the items again. For example, plastic bags can be reused if they are still new. We should not throw away reusable things but store and use them for other purposes. Recycling is changing the waste materials into new products. For example, we recycle waste paper to make carton boxes. We should recycle as many things as possible. If we reduce, reuse and recycle our resources, we will save energy and money. Moreover, we will help to prevent pollution and global climate change.", "target": "founded", "targetIn": "People have founded many programmes to save materials and protect the environment.", "question": "Question 33. The word <span class=\"tgt-word\">“founded”<\/span> is CLOSEST in meaning to ____?", "evidence": ["People have founded many programmes to save materials and protect the environment."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["throw it away quickly.", "create new products like carton boxes.", "make the environment dirtier.", "use plastic bags."], "correct": 1, "explanation": "\"we recycle waste paper to make carton boxes.\"", "tag": "READING", "passage": "We know that we will pollute the environment if we do not use materials wisely. People have founded many programmes to save materials and protect the environment. 3 Rs is one of them. 3 Rs stands for Reduce, Reuse, and Recycle. Reducing means we reduce the amount of waste we produce. This is the best way to help the environment. If we do not reduce waste, we will pollute our environment more seriously. Reusing is using the items again. For example, plastic bags can be reused if they are still new. We should not throw away reusable things but store and use them for other purposes. Recycling is changing the waste materials into new products. For example, we recycle waste paper to make carton boxes. We should recycle as many things as possible. If we reduce, reuse and recycle our resources, we will save energy and money. Moreover, we will help to prevent pollution and global climate change.", "question": "Question 34. We should recycle waste paper to _______________", "evidence": ["For example, we recycle waste paper to make carton boxes."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["increase", "save", "protect", "clean"], "correct": 0, "explanation": "reduce ≠ increase.", "tag": "READING", "passage": "We know that we will pollute the environment if we do not use materials wisely. People have founded many programmes to save materials and protect the environment. 3 Rs is one of them. 3 Rs stands for Reduce, Reuse, and Recycle. Reducing means we reduce the amount of waste we produce. This is the best way to help the environment. If we do not reduce waste, we will pollute our environment more seriously. Reusing is using the items again. For example, plastic bags can be reused if they are still new. We should not throw away reusable things but store and use them for other purposes. Recycling is changing the waste materials into new products. For example, we recycle waste paper to make carton boxes. We should recycle as many things as possible. If we reduce, reuse and recycle our resources, we will save energy and money. Moreover, we will help to prevent pollution and global climate change.", "target": "reduce", "targetIn": "Reducing means we reduce the amount of waste we produce.", "question": "Question 35. The word <span class=\"tgt-word\">“reduce”<\/span> is OPPOSITE in meaning to ____?", "evidence": ["Reducing means we reduce the amount of waste we produce."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["3 Rs stands for Reuse, Reduce, and Recycle.", "Reusing means using items again.", "Recycling does not help local tourism.", "Reducing waste is the best way to help the environment."], "correct": 2, "explanation": "Tourism is not mentioned.", "tag": "READING", "passage": "We know that we will pollute the environment if we do not use materials wisely. People have founded many programmes to save materials and protect the environment. 3 Rs is one of them. 3 Rs stands for Reduce, Reuse, and Recycle. Reducing means we reduce the amount of waste we produce. This is the best way to help the environment. If we do not reduce waste, we will pollute our environment more seriously. Reusing is using the items again. For example, plastic bags can be reused if they are still new. We should not throw away reusable things but store and use them for other purposes. Recycling is changing the waste materials into new products. For example, we recycle waste paper to make carton boxes. We should recycle as many things as possible. If we reduce, reuse and recycle our resources, we will save energy and money. Moreover, we will help to prevent pollution and global climate change.", "question": "Question 36. Which of the following is NOT mentioned according to the passage?", "evidence": ["3 Rs stands for Reduce, Reuse, and Recycle.", "Reusing is using the items again.", "This is the best way to help the environment."]}, {"level": 4, "instruction": "Four phrases / sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks 37 to 40", "options": ["I love looking after the flowers and having breakfast in the garden.", "During the day, it will be very light.", "fresh air and happiness.", "a large living room with big windows."], "correct": 0, "explanation": "After the garden with flowers: I love looking after the flowers.", "tag": "MISSING SENTENCES", "question": "Question 37. Choose the sentence or phrase that best fits blank (37).", "passage": "MY DREAM HOUSE\nMy dream house will be outside the city surrounded by a big garden full of flowers and trees. (37) ______. The house will be a place where I can find peace, (38) ______. It will be a big house with five or six bedrooms, (39) ______. I also love the daytime when relaxing in my dream house. (40) ______. It will have a kitchen full of modern appliances such as cookers, dishwashers, or washing machines so that sometimes my parents will invite our friends and relatives to enjoy dinner. I like my dream house to be not very far from the city center because I like going shopping at the weekend.", "highlight": "(37)", "evidence": ["My dream house will be outside the city surrounded by a big garden full of flowers and trees."]}, {"level": 4, "instruction": "Four phrases / sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks 37 to 40", "options": ["I love looking after the flowers and having breakfast in the garden.", "During the day, it will be very light.", "fresh air and happiness.", "a large living room with big windows."], "correct": 2, "explanation": "a place where I can find peace, fresh air and happiness.", "tag": "MISSING SENTENCES", "question": "Question 38. Choose the sentence or phrase that best fits blank (38).", "passage": "MY DREAM HOUSE\nMy dream house will be outside the city surrounded by a big garden full of flowers and trees. (37) ______. The house will be a place where I can find peace, (38) ______. It will be a big house with five or six bedrooms, (39) ______. I also love the daytime when relaxing in my dream house. (40) ______. It will have a kitchen full of modern appliances such as cookers, dishwashers, or washing machines so that sometimes my parents will invite our friends and relatives to enjoy dinner. I like my dream house to be not very far from the city center because I like going shopping at the weekend.", "highlight": "(38)", "evidence": ["The house will be a place where I can find peace,"]}, {"level": 4, "instruction": "Four phrases / sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks 37 to 40", "options": ["I love looking after the flowers and having breakfast in the garden.", "During the day, it will be very light.", "fresh air and happiness.", "a large living room with big windows."], "correct": 3, "explanation": "five or six bedrooms, a large living room with big windows.", "tag": "MISSING SENTENCES", "question": "Question 39. Choose the sentence or phrase that best fits blank (39).", "passage": "MY DREAM HOUSE\nMy dream house will be outside the city surrounded by a big garden full of flowers and trees. (37) ______. The house will be a place where I can find peace, (38) ______. It will be a big house with five or six bedrooms, (39) ______. I also love the daytime when relaxing in my dream house. (40) ______. It will have a kitchen full of modern appliances such as cookers, dishwashers, or washing machines so that sometimes my parents will invite our friends and relatives to enjoy dinner. I like my dream house to be not very far from the city center because I like going shopping at the weekend.", "highlight": "(39)", "evidence": ["It will be a big house with five or six bedrooms,"]}, {"level": 4, "instruction": "Four phrases / sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks 37 to 40", "options": ["I love looking after the flowers and having breakfast in the garden.", "During the day, it will be very light.", "fresh air and happiness.", "a large living room with big windows."], "correct": 1, "explanation": "About the daytime: during the day, it will be very light.", "tag": "MISSING SENTENCES", "question": "Question 40. Choose the sentence or phrase that best fits blank (40).", "passage": "MY DREAM HOUSE\nMy dream house will be outside the city surrounded by a big garden full of flowers and trees. (37) ______. The house will be a place where I can find peace, (38) ______. It will be a big house with five or six bedrooms, (39) ______. I also love the daytime when relaxing in my dream house. (40) ______. It will have a kitchen full of modern appliances such as cookers, dishwashers, or washing machines so that sometimes my parents will invite our friends and relatives to enjoy dinner. I like my dream house to be not very far from the city center because I like going shopping at the weekend.", "highlight": "(40)", "evidence": ["I also love the daytime when relaxing in my dream house."]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== Đổ đề vào các khuôn dựng từ file gốc của cô (Khu vườn, Tháp, Thành phố mơ ước, Tô màu, Ấp trứng) ===== */
+const FEED = (() => {
+  const F = {};
+  const ORDER = LEVELS.flatMap(l => questionsOfLevel(l.id));
+  const plainText = (s) => { const d = document.createElement('div'); d.innerHTML = String(s || ''); return d.textContent.trim(); };
+  const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  F.sig = (h >>> 0).toString(36);
+  F.title = ('English ' + (META.grade || '') + ' - ' + (META.reportName || META.title || '')).replace('  ', ' ');
+  F.name = META.reportName || META.title || '';
+  F.plain = plainText;
+
+  /* Thứ tự lựa chọn: trộn theo từng máy, mở lại vẫn như cũ */
+  let seed = 0;
+  try { seed = +localStorage.getItem('gs-seed:' + F.sig) || 0; if (!seed) { seed = 1 + Math.floor(Math.random() * 1e9); localStorage.setItem('gs-seed:' + F.sig, seed); } } catch (e) { seed = 12345; }
+  const order = (q, i) => {
+    const a = q.options.map((_, k) => k);
+    if (!META.shuffleOptions || q.noShuffle) return a;
+    let x = (seed + i * 7919) % 2147483647 || 1;
+    for (let k = a.length - 1; k > 0; k--) { x = (x * 48271) % 2147483647; const j = x % (k + 1); [a[k], a[j]] = [a[j], a[k]]; }
+    return a;
+  };
+
+  /* Chặng: đề cương = mỗi cụm kiến thức một chặng; đề thi = tối đa 5 chặng chia đều, chặng cuối là BOSS */
+  const clusters = META.revision ? [...new Set(ORDER.map(groupOf))] : [];
+  const byCluster = clusters.length > 1;
+  const K = byCluster ? clusters.length : Math.min(5, Math.max(1, Math.ceil(ORDER.length / 8)));
+  const stageOf = (q, i) => byCluster ? clusters.indexOf(groupOf(q)) : Math.floor(i * K / ORDER.length);
+
+  const passIds = new Map();
+  F.questions = ORDER.map((q, i) => {
+    const perm = order(q, i);
+    let pid = null;
+    if (q.passage) { if (!passIds.has(q.passage)) passIds.set(q.passage, 'P' + (passIds.size + 1)); pid = passIds.get(q.passage); }
+    const m = q.passage && q.highlight && String(q.highlight).match(/^\((\d+)\)/);
+    return {
+      n: i + 1, src: q, stage: stageOf(q, i), tag: titleCase(q.tag || groupOf(q)),
+      instruction: plainText(q.instruction), stem: q.question, notice: q.notice || '',
+      options: perm.map(k => q.options[k]), answer: perm.indexOf(q.correct),
+      why: q.explanation || '', passageId: pid, blankNo: m ? +m[1] : null,
+      evidenceText: [].concat(q.evidence || []).join(' … ')
+    };
+  });
+
+  F.stages = Array.from({ length: K }, (_, s) => {
+    const qs = F.questions.filter(q => q.stage === s);
+    const boss = !byCluster && K >= 3 && s === K - 1;
+    const topics = byCluster ? clusters[s] : [...new Set(qs.map(q => q.tag))].slice(0, 4).join(', ');
+    const range = qs.length ? qs[0].n + '–' + qs[qs.length - 1].n : '';
+    return { i: s, boss, qs, topics, range, size: qs.length, name: byCluster ? clusters[s] : (boss ? 'BOSS' : 'Stage ' + (s + 1)) };
+  });
+
+  /* Bài đọc: trả về HTML, mỗi trò tự bọc chỗ trống / dẫn chứng / từ khoá bằng class của mình */
+  const rawPass = {}; passIds.forEach((id, text) => rawPass[id] = text);
+  F.passageIds = Object.keys(rawPass);
+  F.passage = (pid, wrap) => {
+    let raw = rawPass[pid];
+    const qs = F.questions.filter(q => q.passageId === pid);
+    let title = '';
+    const nl = raw.indexOf('\n'), first = raw.slice(0, nl).trim();
+    if (nl > 0 && first.length <= 70 && !/[.,:;_]$/.test(first) && !/\(\d+\)/.test(first)) { title = first; raw = raw.slice(nl + 1).replace(/^\n+/, ''); }
+    const blanks = [], marks = [];
+    const spots = (needle, from, to) => { const out = []; if (!needle) return out; for (let k = raw.indexOf(needle, from || 0); k > -1 && k < (to === undefined ? raw.length : to); k = raw.indexOf(needle, k + needle.length)) out.push(k); return out; };
+    qs.forEach(q => {
+      const s = q.src;
+      if (q.blankNo !== null) spots(s.highlight).forEach(k => { const tail = raw.slice(k + s.highlight.length).match(/^\s*_+/); blanks.push({ a: k, b: k + s.highlight.length + (tail ? tail[0].length : 0), n: q.n, no: q.blankNo }); });
+      else spots(s.highlight).forEach(k => marks.push({ a: k, b: k + s.highlight.length, n: q.n, type: 'kw' }));
+      if (s.target) {
+        const c = s.targetIn ? raw.indexOf(s.targetIn) : -1;
+        spots(s.target, c > -1 ? c : 0, c > -1 ? c + s.targetIn.length : undefined).forEach(k => marks.push({ a: k, b: k + s.target.length, n: q.n, type: 'kw' }));
+      }
+      [].concat(s.evidence || []).forEach(e => { const k = raw.indexOf(e); if (k > -1) marks.push({ a: k, b: k + e.length, n: q.n, type: 'ev' }); });
+    });
+    const cuts = new Set([0, raw.length]);
+    marks.concat(blanks).forEach(r => { cuts.add(r.a); cuts.add(r.b); });
+    blanks.forEach(r => [...cuts].forEach(c => { if (c > r.a && c < r.b) cuts.delete(c); }));
+    const pts = [...cuts].sort((a, b) => a - b);
+    let html = '';
+    for (let p = 0; p < pts.length - 1; p++) {
+      const a = pts[p], b = pts[p + 1];
+      const blank = blanks.find(r => r.a === a);
+      let piece = blank ? wrap.blank(blank.n, blank.no, escapeHtml(raw.slice(a, b))) : escapeHtml(raw.slice(a, b)).replace(/\n/g, '<br>');
+      const ids = (type) => [...new Set(marks.filter(r => r.type === type && r.a < b && r.b > a).map(r => r.n))];
+      const kw = ids('kw'), ev = ids('ev');
+      if (kw.length) piece = wrap.kw(kw, piece);
+      if (ev.length) piece = wrap.ev(ev, piece);
+      html += piece;
+    }
+    const nums = qs.map(q => q.n);
+    return { title, html, range: nums.length > 1 ? nums[0] + ' – ' + nums[nums.length - 1] : String(nums[0] || '') };
+  };
+
+  /* Bắt đầu làm bài / nộp bài: ghi nhận rời trang và gửi điểm cho cô (mỗi lượt gửi một lần) */
+  let t0 = Date.now(), sent = false, on = false;
+  F.begin = () => { t0 = Date.now(); sent = false; on = true; Guard.begin(); };
+  F.resume = () => { if (!on) F.begin(); };
+  F.report = (isRight, seconds) => {
+    if (sent) return;
+    sent = true; on = false;
+    const wrongList = F.questions.filter(q => !isRight(q.n)).map(q => 'Q' + q.n);
+    const right = F.questions.length - wrongList.length;
+    Report.send({ right, wrong: wrongList.length, un: 0, N: F.questions.length, score: right * 10, maxCombo: 0, secs: seconds || Math.round((Date.now() - t0) / 1000), wrongList, guard: Guard.end() });
+  };
+  return F;
+})();
+
+</script>
+<script>
+    /* ==========================================================================
+       1. EXAM STAGES, PASSAGES & QUESTION DATA (VERIFIED 100% FROM CVA GRADE 6 TEST)
+       ========================================================================== */
+    const KEYS = ['A', 'B', 'C', 'D'];
+    const TOTAL = FEED.questions.length;
+    const CLUSTERED = META.revision && FEED.stages.length > 1;
+    const STAGE_LIST = FEED.stages.map(s => ({
+      id: 's' + (s.i + 1), ids: s.qs.map(q => q.n), topics: s.topics,
+      label: CLUSTERED ? `${s.name} (${s.size})` : `Stage ${s.i + 1}: ${s.topics.split(', ')[0]} (${s.range})`,
+      range: [s.qs[0].n, s.qs[s.qs.length - 1].n]
+    }));
+    const STAGES = CLUSTERED ? STAGE_LIST : [{ id: "all", label: `ALL (1–${TOTAL})`, ids: FEED.questions.map(q => q.n), range: [1, TOTAL] }].concat(STAGE_LIST);
+    const EXAM_DATA = FEED.questions.map(q => ({
+      num: q.n, stage: CLUSTERED ? FEED.stages[q.stage].name : `Stage ${q.stage + 1} • ${q.tag}`, stageId: 's' + (q.stage + 1),
+      instruction: q.instruction,
+      prompt: (q.notice ? `<div style="background:#fff;color:#111;border-radius:12px;padding:10px;margin:0 auto 12px;max-width:420px;text-align:center">${q.notice}</div>` : '') + q.stem,
+      options: q.options.map((html, k) => ({ key: KEYS[k], html })), correct: KEYS[q.answer], evidence: q.evidenceText, explanation: q.why, passageId: q.passageId
+    }));
+    const PASSAGES = {};
+    FEED.passageIds.forEach(pid => {
+      const info = FEED.passage(pid, { blank: (n, no, s) => s, ev: (ns, s) => s, kw: (ns, s) => s });
+      PASSAGES[pid] = {
+        title: info.title || 'READING PASSAGE', badge: `READING • Q${info.range.replace(' – ', '–Q')}`,
+        render: (activeQ, userAnswers, isSubmitted) => `<p>${FEED.passage(pid, {
+          blank: (n, no) => renderBlank(n, activeQ, userAnswers, isSubmitted, no),
+          ev: (ns, s) => isSubmitted && ns.includes(activeQ) ? `<span class="evidence-mark">${s}</span>` : s,
+          kw: (ns, s) => ns.includes(activeQ) ? `<u><b style="color:#fde047">${s}</b></u>` : s
+        }).html}</p>`
+      };
+    });
+
+    function renderBlank(blankNum, activeQ, userAnswers, isSubmitted, no) {
+      const ans = userAnswers[blankNum];
+      const cls = blankNum === activeQ ? "blank-active" : (ans ? "blank-filled" : "blank-neutral");
+      return `<span id="blank-slot-${blankNum}" class="blank-badge ${cls}">(${no}) ${ans || '______'}</span>`;
+    }
+
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume();
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", gainVal = 0.08) {
+        if (!enabled) return;
+        try {
+          ensureContext();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle: () => {
+          enabled = !enabled;
+          if (enabled) playTone(587.33, 0.12, "triangle", 0.09);
+          return enabled;
+        },
+        click: () => playTone(523.25, 0.08, "sine", 0.06),
+        select: () => playTone(659.25, 0.12, "triangle", 0.08),
+        correct: () => {
+          playTone(587.33, 0.11, "triangle", 0.09);
+          setTimeout(() => playTone(880, 0.18, "triangle", 0.1), 90);
+        },
+        wrong: () => {
+          playTone(260, 0.14, "sawtooth", 0.07);
+          setTimeout(() => playTone(196, 0.22, "sawtooth", 0.07), 110);
+        },
+        warn: () => playTone(246.94, 0.22, "sawtooth", 0.07),
+        hatch: () => {
+          playTone(523.25, 0.14, "triangle", 0.09);
+          setTimeout(() => playTone(659.25, 0.14, "triangle", 0.09), 110);
+          setTimeout(() => playTone(783.99, 0.16, "triangle", 0.09), 220);
+          setTimeout(() => playTone(1046.5, 0.32, "triangle", 0.11), 340);
+        }
+      };
+    })();
+
+    /* ==========================================================================
+       3. APPLICATION STATE & LOCALSTORAGE DRAFT PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = "egg_incubator_" + FEED.sig;
+
+    let state = {
+      screen: "start",          // "start" | "exam"
+      currentQ: 1,              // 1..40
+      activeStage: "all",       // stage id
+      answers: {},              // { 1: "A", 2: "D", ... }
+      flagged: {},              // { 5: true, ... }
+      submitted: false,         // true after user confirms submission
+      warnUnanswered: false,    // highlights unanswered pills if user tried to submit early
+      reviewFilter: "all",      // "all" | "wrong"
+      passageExpanded: false
+    };
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentQ: state.currentQ,
+          answers: state.answers,
+          flagged: state.flagged,
+          submitted: state.submitted
+        }));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.currentQ = parsed.currentQ || 1;
+          state.answers = parsed.answers || {};
+          state.flagged = parsed.flagged || {};
+          state.submitted = Boolean(parsed.submitted);
+        }
+      } catch (e) {}
+    }
+
+    function resetAllState(goHome = false) {
+      FEED.begin();
+      state.currentQ = 1;
+      state.activeStage = "all";
+      state.answers = {};
+      state.flagged = {};
+      state.submitted = false;
+      state.warnUnanswered = false;
+      state.reviewFilter = "all";
+      state.passageExpanded = false;
+      if (goHome) state.screen = "start";
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderApp();
+    }
+
+    /* ==========================================================================
+       4. DOM REFERENCES & MODAL HELPER
+       ========================================================================== */
+    const elScreenStart = document.getElementById("screen-start");
+    const elScreenExam = document.getElementById("screen-exam");
+    const elBtnSfx = document.getElementById("btn-sfx");
+    const elBtnHome = document.getElementById("btn-home");
+    const elBtnRestart = document.getElementById("btn-restart");
+    const elBtnSubmitTop = document.getElementById("btn-submit-top");
+    const elModal = document.getElementById("custom-modal");
+
+    function showModal(title, bodyHtml, buttons = []) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      const actionsEl = document.getElementById("modal-actions");
+      actionsEl.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `btn ${b.className || "btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        });
+        actionsEl.appendChild(btn);
+      });
+      elModal.classList.add("open");
+    }
+
+    function closeModal() {
+      elModal.classList.remove("open");
+    }
+
+    elModal.addEventListener("click", (e) => {
+      if (e.target === elModal) closeModal();
+    });
+
+    /* ==========================================================================
+       5. CORE RENDERING ENGINE
+       ========================================================================== */
+    function renderApp() {
+      if (state.screen === "start") {
+        elScreenStart.classList.remove("hidden");
+        elScreenExam.classList.add("hidden");
+        elBtnHome.classList.add("hidden");
+        elBtnRestart.classList.add("hidden");
+        elBtnSubmitTop.classList.add("hidden");
+        const btnStart = document.getElementById("btn-start");
+        const answeredCount = Object.keys(state.answers).length;
+        if (state.submitted) {
+          btnStart.textContent = "🐲 VIEW SCORE REPORT & EVIDENCE";
+        } else if (answeredCount > 0) {
+          btnStart.textContent = `🥚 RESUME INCUBATING (${answeredCount}/${TOTAL})`;
+        } else {
+          btnStart.textContent = `🥚 START INCUBATING (${TOTAL} QUESTIONS)`;
+        }
+        return;
+      }
+
+      elScreenStart.classList.add("hidden");
+      elScreenExam.classList.remove("hidden");
+      elBtnHome.classList.remove("hidden");
+      elBtnRestart.classList.remove("hidden");
+
+      if (state.submitted) {
+        elBtnSubmitTop.classList.add("hidden");
+      } else {
+        elBtnSubmitTop.classList.remove("hidden");
+      }
+
+      renderIncubatorMeter(Boolean(EXAM_DATA[state.currentQ - 1]?.passageId));
+      renderStageTabs();
+      renderQuestionGrid();
+      renderActiveQuestion();
+      renderResultBanner();
+    }
+
+    function renderIncubatorMeter(hasPassage = false) {
+      const answeredCount = Object.keys(state.answers).length;
+      const remaining = TOTAL - answeredCount;
+      const pct = Math.round((answeredCount / TOTAL) * 100);
+
+      const progressEl = document.getElementById("progress-fill");
+      if (progressEl) progressEl.style.width = `${pct}%`;
+
+      const ansCountEl = document.getElementById("answered-count-text");
+      if (ansCountEl) ansCountEl.textContent = `Answered: ${answeredCount}/${TOTAL}`;
+
+      const unansCountEl = document.getElementById("unanswered-count-text");
+      if (unansCountEl) unansCountEl.textContent = `Remaining: ${remaining}`;
+
+      const liveStage = document.getElementById("live-egg-stage");
+      if (liveStage) {
+        liveStage.classList.toggle("compact-mode", Boolean(hasPassage));
+      }
+
+      const svgContainer = document.getElementById("egg-svg-container");
+      const stageEl = document.getElementById("egg-stage-label");
+      const subEl = document.getElementById("egg-sub-label");
+      const svgSize = hasPassage ? 96 : 190;
+
+      if (state.submitted) {
+        if (svgContainer) {
+          svgContainer.innerHTML = `<div style="font-size:${hasPassage ? "64px" : "120px"}; line-height:1; filter:drop-shadow(0 8px 20px rgba(16,185,129,0.5));">🐲</div>`;
+        }
+        if (stageEl) stageEl.textContent = `EGG HATCHED! • REVIEWING EVIDENCE`;
+        if (subEl) subEl.textContent = `Highlighted keywords in the passage show exact reasons for every answer.`;
+        return;
+      }
+
+      let stageTitle = "STAGE 0: DORMANT EGG (0%)";
+      let subTitle = "Answer questions to warm the egg, crack the shell, and hatch your Knowledge Dragon!";
+      let crackPaths = "";
+      let glowColor = "#FDE047";
+
+      if (pct >= 100) {
+        stageTitle = "STAGE 4: READY TO HATCH! (100%)";
+        subTitle = "All questions completed! Click SUBMIT TEST to hatch your Knowledge Dragon!";
+        glowColor = "#34D399";
+        crackPaths = `
+          <path d="M52 72 L75 94 L62 112 L88 130 L74 148" stroke="#78350F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M118 68 L96 90 L110 108 L86 126" stroke="#78350F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="85" cy="96" r="18" fill="#FEF08A" opacity="0.75"/>
+        `;
+      } else if (pct >= 70) {
+        stageTitle = `STAGE 3: DEEP CRACKS (${pct}%)`;
+        subTitle = `Golden light is shining through the shell! Only ${remaining} question(s) left.`;
+        glowColor = "#FBBF24";
+        crackPaths = `
+          <path d="M52 72 L75 94 L62 112 L88 130" stroke="#78350F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M118 68 L96 90 L110 108" stroke="#78350F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (pct >= 35) {
+        stageTitle = `STAGE 2: SHELL CRACKING (${pct}%)`;
+        subTitle = `The Knowledge Egg is shaking and cracking! Keep going (${answeredCount}/${TOTAL}).`;
+        crackPaths = `
+          <path d="M58 76 L76 94 L66 110 L84 122" stroke="#78350F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (pct > 0) {
+        stageTitle = `STAGE 1: WARMING UP (${pct}%)`;
+        subTitle = `Great start! First tiny crack appeared (${answeredCount}/${TOTAL} answered).`;
+        crackPaths = `
+          <path d="M68 82 L82 96 L74 108" stroke="#78350F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      }
+
+      if (svgContainer) {
+        svgContainer.innerHTML = `
+          <svg width="${svgSize}" height="${Math.round(svgSize * 1.1)}" viewBox="0 0 170 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="liveEggGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="45%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="85" cy="176" rx="52" ry="10" fill="rgba(0,0,0,0.45)"/>
+            <path d="M85 12C45 12 22 68 22 114C22 152 49 174 85 174C121 174 148 152 148 114C148 68 125 12 85 12Z" fill="url(#liveEggGrad)" stroke="${glowColor}" stroke-width="4"/>
+            ${crackPaths}
+            <circle cx="62" cy="52" r="9" fill="#FFFBEB" opacity="0.6"/>
+          </svg>
+        `;
+      }
+      if (stageEl) stageEl.textContent = stageTitle;
+      if (subEl) subEl.textContent = subTitle;
+    }
+
+    function triggerEggPulse() {
+      const svgContainer = document.getElementById("egg-svg-container");
+      if (!svgContainer) return;
+      svgContainer.classList.remove("egg-shake-once");
+      void svgContainer.offsetWidth;
+      svgContainer.classList.add("egg-shake-once");
+    }
+
+    /* đề cương không có thẻ ALL: luôn hiện số câu của cụm đang làm */
+    function shownStage() {
+      if (!CLUSTERED) return state.activeStage;
+      return EXAM_DATA[state.currentQ - 1].stageId;
+    }
+
+    function renderStageTabs() {
+      const container = document.getElementById("stage-tabs");
+      container.innerHTML = "";
+      STAGES.forEach(st => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `stage-tab ${shownStage() === st.id ? "active" : ""}`;
+        btn.textContent = st.label;
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          state.activeStage = st.id;
+          if (st.id !== "all") {
+            state.currentQ = st.ids[0];
+          }
+          renderApp();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById("q-grid");
+      grid.innerHTML = "";
+
+      const stageObj = STAGES.find(s => s.id === shownStage()) || STAGES[0];
+
+      for (const num of stageObj.ids) {
+        const qItem = EXAM_DATA[num - 1];
+        const userAns = state.answers[num];
+        const isCorrect = userAns && userAns === qItem.correct;
+
+        if (state.submitted && state.reviewFilter === "wrong" && isCorrect) {
+          continue;
+        }
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "q-pill";
+        pill.textContent = num;
+
+        if (state.submitted) {
+          pill.classList.add(isCorrect ? "rev-correct" : "rev-wrong");
+        } else {
+          if (userAns) {
+            pill.classList.add(isCorrect ? "rev-correct" : "rev-wrong");
+          } else if (state.warnUnanswered) {
+            pill.classList.add("unanswered-warn");
+          }
+        }
+
+        if (state.flagged[num]) {
+          pill.classList.add("flagged");
+        }
+
+        if (num === state.currentQ) {
+          pill.classList.add("current");
+        }
+
+        pill.addEventListener("click", () => {
+          SoundFX.click();
+          state.currentQ = num;
+          saveDraft();
+          renderApp();
+        });
+
+        grid.appendChild(pill);
+      }
+    }
+
+    function renderActiveQuestion() {
+      const q = EXAM_DATA[state.currentQ - 1];
+      const passageWrapper = document.getElementById("passage-wrapper");
+      const passageContent = document.getElementById("passage-content");
+      const rightPassageWrapper = document.getElementById("right-passage-wrapper");
+      const rightPassageContent = document.getElementById("right-passage-content");
+
+      const hasPassage = Boolean(q.passageId && PASSAGES[q.passageId]);
+      const isRightTopPassage = hasPassage;
+      const isLeftPassage = hasPassage && !isRightTopPassage;
+
+      const selectedKey = state.answers[q.num];
+      const showFeedbackNow = Boolean(selectedKey) || state.submitted;
+
+      // Left panel keeps full Egg Incubator view when passage is placed on the right-top (Q13-Q24 & Q29-Q40)
+      renderIncubatorMeter(isLeftPassage);
+
+      // Left Passage Panel (fallback if any)
+      if (isLeftPassage) {
+        const pObj = PASSAGES[q.passageId];
+        passageWrapper.classList.remove("hidden");
+        document.getElementById("passage-badge").textContent = pObj.badge;
+        document.getElementById("passage-title").textContent = pObj.title;
+        passageContent.innerHTML = pObj.render(q.num, state.answers, showFeedbackNow);
+        if (state.passageExpanded) {
+          passageContent.classList.add("expanded");
+          document.getElementById("btn-expand-passage").textContent = "↕ Collapse";
+        } else {
+          passageContent.classList.remove("expanded");
+          document.getElementById("btn-expand-passage").textContent = "↕ Expand";
+        }
+
+        setTimeout(() => {
+          const targetEl = passageContent.querySelector(".evidence-mark") || passageContent.querySelector(".blank-active");
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }, 60);
+      } else {
+        passageWrapper.classList.add("hidden");
+      }
+
+      // Right-Top Passage Panel (Q13-Q24 & Q29-Q40: Egg on Left, Passage/Sign Top-Right, Question Bottom-Right)
+      if (isRightTopPassage) {
+        const pObj = PASSAGES[q.passageId];
+        rightPassageWrapper.classList.remove("hidden");
+        document.getElementById("right-passage-badge").textContent = pObj.badge;
+        document.getElementById("right-passage-title").textContent = pObj.title;
+        rightPassageContent.innerHTML = pObj.render(q.num, state.answers, showFeedbackNow);
+        if (state.passageExpanded) {
+          rightPassageContent.style.maxHeight = "none";
+          document.getElementById("btn-expand-right-passage").textContent = "↕ Collapse";
+        } else {
+          rightPassageContent.style.maxHeight = "270px";
+          document.getElementById("btn-expand-right-passage").textContent = "↕ Expand";
+        }
+
+        setTimeout(() => {
+          const targetEl = rightPassageContent.querySelector(".evidence-mark") || rightPassageContent.querySelector(".blank-active");
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }, 60);
+      } else {
+        rightPassageWrapper.classList.add("hidden");
+      }
+
+      // Question Header & Prompt
+      document.getElementById("q-number-badge").textContent = `Question ${q.num}`;
+      document.getElementById("q-stage-tag").textContent = q.stage;
+      document.getElementById("q-instruction").textContent = q.instruction;
+      document.getElementById("q-prompt").innerHTML = q.prompt;
+
+      // Flag button state
+      const btnFlag = document.getElementById("btn-flag");
+      if (state.flagged[q.num]) {
+        btnFlag.textContent = "★ Flagged";
+        btnFlag.style.borderColor = "#fbbf24";
+        btnFlag.style.color = "#fde047";
+      } else {
+        btnFlag.textContent = "☆ Flag";
+        btnFlag.style.borderColor = "";
+        btnFlag.style.color = "";
+      }
+
+      // Options A, B, C, D (2x2 Grid by default; 1-column 4 rows when options are long or Q25-Q28)
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+      const hasLongOption = q.options.some(o => o.html.replace(/<[^>]*>/g, "").length > 26);
+      optionsList.classList.toggle("single-col", hasLongOption);
+
+      q.options.forEach(opt => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "option-card";
+
+        if (showFeedbackNow) {
+          if (opt.key === q.correct) {
+            card.classList.add("review-correct");
+          } else if (opt.key === selectedKey) {
+            card.classList.add("review-wrong");
+          }
+        } else if (selectedKey === opt.key) {
+          card.classList.add("selected");
+        }
+
+        card.innerHTML = `
+          <span class="option-letter">${opt.key}</span>
+          <span class="option-text">${opt.html}</span>
+        `;
+
+        if (!state.submitted) {
+          card.addEventListener("click", () => {
+            if (opt.key === q.correct) SoundFX.correct();
+            else SoundFX.wrong();
+            state.answers[q.num] = opt.key;
+            saveDraft();
+            renderApp();
+            triggerEggPulse();
+          });
+        }
+
+        optionsList.appendChild(card);
+      });
+
+      // Instant Key, Evidence & Explanation Box (Shown immediately upon selecting an answer or after Submit)
+      const reviewBox = document.getElementById("review-box");
+      if (showFeedbackNow) {
+        reviewBox.classList.remove("hidden");
+        const isRight = selectedKey === q.correct;
+        const statusBadge = isRight
+          ? `<span style="color:#6ee7b7; font-weight:900;">✅ CORRECT! KEY: ${q.correct}</span>`
+          : `<span style="color:#fda4af; font-weight:900;">❌ WRONG (You chose ${selectedKey || "None"}) • KEY: ${q.correct}</span>`;
+
+        reviewBox.style.borderColor = isRight ? "rgba(16, 185, 129, 0.55)" : "rgba(244, 63, 94, 0.55)";
+        reviewBox.style.background = isRight ? "rgba(16, 185, 129, 0.12)" : "rgba(244, 63, 94, 0.12)";
+
+        reviewBox.innerHTML = `
+          <div style="margin-bottom:8px; font-size:21px;">${statusBadge}</div>
+          ${q.evidence ? `<div style="margin-bottom:6px;"><strong>🔑 Evidence / Từ khóa:</strong> ${q.evidence}</div>` : ''}
+          <div style="color:var(--text-secondary);"><strong>💡 Giải thích:</strong> ${q.explanation}</div>
+        `;
+      } else {
+        reviewBox.classList.add("hidden");
+      }
+
+      // Prev / Next button states
+      document.getElementById("btn-prev").disabled = state.currentQ === 1;
+      document.getElementById("btn-next").disabled = state.currentQ === TOTAL;
+    }
+
+    function renderResultBanner() {
+      const banner = document.getElementById("result-banner");
+      if (!state.submitted) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      banner.classList.remove("hidden");
+      let correctCount = 0;
+      EXAM_DATA.forEach(q => {
+        if (state.answers[q.num] === q.correct) correctCount++;
+      });
+      const wrongCount = TOTAL - correctCount;
+      const score10 = ((correctCount / TOTAL) * 10).toFixed(2);
+
+      document.getElementById("score-headline").textContent = `Score: ${correctCount} / ${TOTAL} (${score10} / 10 pts)`;
+      document.getElementById("btn-filter-wrong").textContent = `WRONG ONLY (${wrongCount})`;
+
+      const petEl = document.getElementById("hatched-pet-svg");
+      if (correctCount >= TOTAL * 0.9) petEl.textContent = "🐉";
+      else if (correctCount >= TOTAL * 0.7) petEl.textContent = "🐲";
+      else if (correctCount >= TOTAL * 0.5) petEl.textContent = "🦅";
+      else petEl.textContent = "🐣";
+    }
+
+    /* ==========================================================================
+       6. SUBMISSION CHECK (BLOCKS OR WARNS UNFINISHED QUESTIONS CLEARLY)
+       ========================================================================== */
+    function finalizeSubmission() {
+      SoundFX.hatch();
+      FEED.report(n => state.answers[n] === EXAM_DATA[n - 1].correct);
+      state.submitted = true;
+      state.warnUnanswered = false;
+      state.activeStage = "all";
+      state.currentQ = 1;
+      saveDraft();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAttemptSubmit() {
+      const missing = [];
+      for (let i = 1; i <= TOTAL; i++) {
+        if (!state.answers[i]) missing.push(i);
+      }
+
+      if (missing.length > 0) {
+        SoundFX.warn();
+        state.warnUnanswered = true;
+        state.activeStage = "all";
+        renderApp();
+
+        const previewList = missing.slice(0, 12).map(n => `#${n}`).join(", ") + (missing.length > 12 ? "..." : "");
+        showModal(
+          "⚠️ Incomplete Test — Cannot Submit Yet",
+          `<p style="margin-bottom:12px;">You still have <strong style="color:#fda4af;">${missing.length} unanswered question(s)</strong>: <strong>${previewList}</strong>.</p>
+           <p>All unfinished question numbers are now glowing red on your navigator bar so you can complete them before submitting!</p>`,
+          [
+            {
+              label: `Jump to Question #${missing[0]}`,
+              className: "btn-amber",
+              onClick: () => {
+                state.currentQ = missing[0];
+                renderApp();
+              }
+            },
+            {
+              label: "Close",
+              className: "btn-ghost"
+            }
+          ]
+        );
+        return;
+      }
+
+      const flaggedList = Object.keys(state.flagged).filter(k => state.flagged[k]);
+      const flagNote = flaggedList.length > 0
+        ? `<p style="color:#fde047; margin-top:8px;">Note: You have ${flaggedList.length} flagged question(s) (${flaggedList.map(n => `#${n}`).join(", ")}).</p>`
+        : "";
+
+      showModal(
+        "🥚 Ready to Hatch & Submit?",
+        `<p>All <strong>${TOTAL} / ${TOTAL}</strong> questions are answered! Once submitted, your Knowledge Egg will hatch and reveal highlighted evidence for every question.</p>${flagNote}`,
+        [
+          {
+            label: "Keep Checking",
+            className: "btn-ghost"
+          },
+          {
+            label: "✅ Confirm Submit",
+            className: "btn-emerald",
+            onClick: () => finalizeSubmission()
+          }
+        ]
+      );
+    }
+
+    /* ==========================================================================
+       7. EVENT LISTENERS & KEYBOARD SHORTCUTS
+       ========================================================================== */
+    document.getElementById("btn-start").addEventListener("click", () => {
+      SoundFX.hatch();
+      if (!state.submitted) FEED.resume();
+      state.screen = "exam";
+      renderApp();
+    });
+
+    elBtnSfx.addEventListener("click", () => {
+      const on = SoundFX.toggle();
+      elBtnSfx.textContent = on ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    });
+
+    elBtnHome.addEventListener("click", () => {
+      SoundFX.click();
+      state.screen = "start";
+      renderApp();
+    });
+
+    function confirmRestart(goHome = false) {
+      showModal(
+        "🔄 Reset Progress?",
+        "<p>This will clear all your answers and reset the Knowledge Egg to 0%. Are you sure?</p>",
+        [
+          { label: "Cancel", className: "btn-ghost" },
+          {
+            label: "Yes, Reset All",
+            className: "btn-danger",
+            onClick: () => {
+              SoundFX.click();
+              resetAllState(goHome);
+            }
+          }
+        ]
+      );
+    }
+
+    elBtnRestart.addEventListener("click", () => confirmRestart(false));
+    document.getElementById("btn-retry-bottom").addEventListener("click", () => confirmRestart(false));
+
+    elBtnSubmitTop.addEventListener("click", handleAttemptSubmit);
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentQ > 1) {
+        SoundFX.click();
+        state.currentQ--;
+        saveDraft();
+        renderApp();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentQ < TOTAL) {
+        SoundFX.click();
+        state.currentQ++;
+        saveDraft();
+        renderApp();
+      }
+    });
+
+    document.getElementById("btn-flag").addEventListener("click", () => {
+      SoundFX.click();
+      const qn = state.currentQ;
+      if (state.flagged[qn]) delete state.flagged[qn];
+      else state.flagged[qn] = true;
+      saveDraft();
+      renderApp();
+    });
+
+    document.getElementById("btn-expand-passage").addEventListener("click", () => {
+      SoundFX.click();
+      state.passageExpanded = !state.passageExpanded;
+      renderActiveQuestion();
+    });
+
+    document.getElementById("btn-expand-right-passage").addEventListener("click", () => {
+      SoundFX.click();
+      state.passageExpanded = !state.passageExpanded;
+      renderActiveQuestion();
+    });
+
+    document.getElementById("btn-filter-all").addEventListener("click", () => {
+      SoundFX.click();
+      state.reviewFilter = "all";
+      renderQuestionGrid();
+    });
+
+    document.getElementById("btn-filter-wrong").addEventListener("click", () => {
+      SoundFX.click();
+      state.reviewFilter = "wrong";
+      const firstWrong = EXAM_DATA.find(q => state.answers[q.num] !== q.correct);
+      if (firstWrong) state.currentQ = firstWrong.num;
+      renderApp();
+    });
+
+    /* Keyboard Navigation (A-D / 1-4 / Left-Right Arrows) */
+    document.addEventListener("keydown", (e) => {
+      if (state.screen !== "exam" || elModal.classList.contains("open")) return;
+      const key = e.key.toUpperCase();
+
+      if (key === "ARROWLEFT" && state.currentQ > 1) {
+        state.currentQ--;
+        saveDraft();
+        renderApp();
+      } else if (key === "ARROWRIGHT" && state.currentQ < TOTAL) {
+        state.currentQ++;
+        saveDraft();
+        renderApp();
+      } else if (!state.submitted && ["A", "B", "C", "D", "1", "2", "3", "4"].includes(key)) {
+        const map = { "1": "A", "2": "B", "3": "C", "4": "D", A: "A", B: "B", C: "C", D: "D" };
+        const chosen = map[key];
+        const qItem = EXAM_DATA[state.currentQ - 1];
+        if (chosen === qItem.correct) SoundFX.correct();
+        else SoundFX.wrong();
+        state.answers[state.currentQ] = chosen;
+        saveDraft();
+        renderApp();
+        triggerEggPulse();
+      }
+    });
+
+    /* Warn before closing tab if exam is in progress and not submitted */
+    window.addEventListener("beforeunload", (e) => {
+      if (state.screen === "exam" && !state.submitted && Object.keys(state.answers).length > 0) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    /* Initialize */
+    window.addEventListener("load", () => {
+      document.querySelectorAll('.feed-name').forEach(e => e.textContent = FEED.name);
+      document.querySelectorAll('.feed-grade').forEach(e => e.textContent = META.grade || '');
+      document.querySelectorAll('.feed-n').forEach(e => e.textContent = TOTAL);
+      document.querySelectorAll('.feed-k').forEach(e => e.textContent = STAGE_LIST.length);
+      const TINTS = ['var(--accent-amber)', 'var(--accent-cyan)', 'var(--accent-emerald)', 'var(--accent-violet)', '#fb7185', '#34d399', '#fbbf24', '#38bdf8'];
+      document.getElementById('stagePreview').innerHTML = STAGE_LIST.map((s, i) => `<div class="stage-card"><div style="color: ${TINTS[i % 8]}; font-weight: 900; font-size: 17px;">STAGE ${i + 1} • ${CLUSTERED ? s.ids.length + ' QUESTIONS' : 'Q' + s.range[0] + '–Q' + s.range[1]}</div><div style="font-size: 20px; font-weight: 800; margin-top: 4px;">${CLUSTERED ? FEED.stages[i].name : s.topics.split(', ')[0]}</div><div style="color: var(--text-muted); font-size: 15px; margin-top: 4px;">${CLUSTERED ? '' : s.topics}</div></div>`).join('');
+      loadDraft();
+      renderApp();
+    });
+  
+    /* ===== PBC-dethi: móc chung cho ui.js ===== */
+    window.PBC_HOOK = {
+      n: () => EXAM_DATA.length,
+      done: i => !!state.answers[i + 1],
+      cur: () => state.currentQ - 1,
+      go: i => { state.currentQ = i + 1; renderApp(); },
+      finish: () => finalizeSubmission(),
+      next: "#btn-next", submit: "#btn-submit-top"
+    };
+  </script>
+</body>
+</html>
